@@ -1,0 +1,13 @@
+# Starts n8n on your own computer. Run: docker compose up   then open http://localhost:5678
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Karachi
+      TZ: Asia/Karachi
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

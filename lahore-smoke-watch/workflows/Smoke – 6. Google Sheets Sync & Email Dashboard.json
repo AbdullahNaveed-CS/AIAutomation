@@ -28,7 +28,7 @@
             {
               "id": "cfg-recipient",
               "name": "recipient",
-              "value": "naveedshahid275@gmail.com",
+              "value": "your-email@example.com",
               "type": "string"
             },
             {

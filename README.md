@@ -1,8 +1,10 @@
 <p align="center"><img src="pictures/banner.svg" alt="AIAutomation: AI agents and environmental data pipelines, by Abdullah Naveed" width="100%"></p>
 
+[![Checks](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml)
+
 **AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, booking clinic visits, handling customer emails and turning raw data into reports. The automations are [n8n](https://n8n.io) workflows you can import and run.
 
-[Lahore Smoke Watch](#lahore-smoke-watch) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Run it yourself](#run-the-automations-yourself) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+[Lahore Smoke Watch](#lahore-smoke-watch) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
 
 ## Lahore Smoke Watch
 
@@ -58,11 +60,18 @@ A free learning website for young people without steady internet or electricity.
 | [**Data analyst**](data-and-messaging-agents) | Send a CSV on Telegram and get cleaning, statistics, outliers, a forecast and a report | Telegram, Gmail, JavaScript |
 | [**Chat agent**](data-and-messaging-agents) | Answers questions about a sales sheet. A learning example from a public tutorial. | OpenAI, Sheets |
 
-## Run the automations yourself
+## Quick start
 
-1. In n8n, open **Workflows → Import from File** and choose a `.json` file.
-2. Add your own accounts and keys. This project has none inside: look for `YOUR_NASA_FIRMS_MAP_KEY` and `YOUR_NREL_API_KEY`.
-3. Point the Google Sheets steps to your own sheets.
+**See something working in one minute, with no keys.** Download the project and open `skill-up-youth/website/offline.html` in a browser. It is the whole learning site in one file.
+
+**Run the automations.** You need [Docker](https://docs.docker.com/get-started/get-docker/).
+
+1. In the project folder, run `docker compose up`, then open `http://localhost:5678`.
+2. In n8n, choose **Import from File** and pick a `.json` file.
+3. Add your own accounts and keys. There are none inside: look for `YOUR_NASA_FIRMS_MAP_KEY`, `YOUR_NREL_API_KEY` and `your-email@example.com`.
+4. Point the Google Sheets steps to your own sheets.
+
+To see results without running anything, open the [saved Lahore data](lahore-smoke-watch/data).
 
 <details>
 <summary><b>More steps for Lahore Smoke Watch</b></summary>
@@ -75,6 +84,17 @@ A free learning website for young people without steady internet or electricity.
 
 </details>
 
+## Where the code is
+
+| Part | Written as | Place |
+|---|---|---|
+| Automations | n8n workflows (JSON) with JavaScript steps | [`lahore-smoke-watch/workflows`](lahore-smoke-watch/workflows), [`business-automation`](business-automation), [`data-and-messaging-agents`](data-and-messaging-agents), [`healthcare-ai`](healthcare-ai) |
+| Learning website | HTML, CSS and JavaScript | [`skill-up-youth/src`](skill-up-youth/src) |
+| Student accounts | PostgreSQL rules for Supabase | [`supabase-setup.sql`](skill-up-youth/supabase-setup.sql) |
+| Site builder and checks | Python | [`build.py`](skill-up-youth/build.py), [`tools/check.py`](tools/check.py) |
+
+GitHub does not count JSON as code, so the language bar does not show the 15 workflows. They are most of the automation work here.
+
 ## What it cannot do
 
 - Causes are **estimates from rules**. In the briefing shown here, 22 of 25 hotspots were "not clear yet". A person must check the place before anyone acts.
@@ -86,4 +106,4 @@ A free learning website for young people without steady internet or electricity.
 
 I am **Abdullah Naveed**, a computer science student from Gujranwala, Pakistan, and the founder of [Skill Up Youth](skill-up-youth), an NGO that gives free courses to young people without steady internet or electricity.
 
-Have an idea, or found a mistake? [Open an issue](https://github.com/AbdullahNaveed-CS/AIAutomation/issues).
+Have an idea, or found a mistake? [Open an issue](https://github.com/AbdullahNaveed-CS/AIAutomation/issues). You can also read [how to help](CONTRIBUTING.md), the [security notes](SECURITY.md) and the [list of changes](CHANGELOG.md).

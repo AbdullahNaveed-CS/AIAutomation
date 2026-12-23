@@ -1383,7 +1383,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "n8n-email",
         "message": "={{ $json.html }}",
         "options": {
@@ -1429,7 +1429,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "n8n-email",
         "message": "={{ $json.html }}",
         "options": {
@@ -1495,7 +1495,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "Data analysis HTML file",
         "emailType": "text",
         "message": "This is the complete HTML file , Download it and open in the browser",
@@ -1619,7 +1619,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "Data analysis CSV file",
         "emailType": "text",
         "message": "This is the complete CSV file after the analysis of your data.",
@@ -1663,7 +1663,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "Automated Anomaly Alerts",
         "emailType": "text",
         "message": "={{ $json.message }}",

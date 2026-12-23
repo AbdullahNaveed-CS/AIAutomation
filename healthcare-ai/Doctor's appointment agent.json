@@ -1065,9 +1065,9 @@
         "operation": "delete",
         "calendar": {
           "__rl": true,
-          "value": "swigerder@gmail.com",
+          "value": "your-email@example.com",
           "mode": "list",
-          "cachedResultName": "swigerder@gmail.com"
+          "cachedResultName": "your-email@example.com"
         },
         "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
         "options": {}
@@ -1085,9 +1085,9 @@
       "parameters": {
         "calendar": {
           "__rl": true,
-          "value": "swigerder@gmail.com",
+          "value": "your-email@example.com",
           "mode": "list",
-          "cachedResultName": "swigerder@gmail.com"
+          "cachedResultName": "your-email@example.com"
         },
         "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
         "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
@@ -1116,9 +1116,9 @@
         "operation": "update",
         "calendar": {
           "__rl": true,
-          "value": "swigerder@gmail.com",
+          "value": "your-email@example.com",
           "mode": "list",
-          "cachedResultName": "swigerder@gmail.com"
+          "cachedResultName": "your-email@example.com"
         },
         "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
         "useDefaultReminders": false,

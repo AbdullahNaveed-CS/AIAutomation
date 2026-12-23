@@ -873,7 +873,7 @@
     },
     {
       "parameters": {
-        "sendTo": "naveedshahid275@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "={{ $json.subject }}",
         "message": "={{ $json.html }}",
         "options": {

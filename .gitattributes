@@ -1,0 +1,4 @@
+# Tell GitHub which files are ready-made or generated, so the language bar shows only the code written here
+skill-up-youth/website/** linguist-generated
+skill-up-youth/vendor/** linguist-vendored
+skill-up-youth/supabase-setup.sql linguist-detectable
