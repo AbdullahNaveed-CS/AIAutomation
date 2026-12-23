@@ -37,6 +37,8 @@ button,.btn{transition:transform .15s}button:hover,.btn:hover{transform:translat
 .score>b{animation:po .7s cubic-bezier(.3,1.9,.5,1) both}@keyframes po{from{transform:scale(0) rotate(-40deg)}}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.conf i{position:absolute;top:-30px;width:12px;height:18px;border-radius:3px;animation:cf var(--d) cubic-bezier(.3,.2,.7,1) forwards}@keyframes cf{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 }
+#tune{position:fixed;right:10px;top:50%;z-index:40;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a2250;box-shadow:0 4px 18px #0a225040}
+@media print{#tune{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -5200,6 +5202,20 @@ const shutMenu = () => { const m = $('#menu'); if (calm) return m.close(); m.que
 $('#mc').onclick = shutMenu; $('#menu').oncancel = e => { e.preventDefault(); shutMenu() };
 $('#nav').onclick = e => { const a = e.target.closest('a'); if (a && a.hash == location.hash) shutMenu() };
 addEventListener('hashchange', turnPage);
+// ---------- Welcome music: about ten seconds, only on a person's first visit ----------
+// Browsers allow sound only after a tap or a key, so it waits for the first one.
+const heard = () => { try { return localStorage.getItem('skillup:tune') } catch { return 1 } };
+if (!heard()) {
+  const a = new Audio(M('welcome.mp3')), b = document.createElement('button'), inLesson = () => /-/.test(location.hash); a.volume = .35; a.preload = 'auto';
+  b.id = 'tune'; b.type = 'button'; b.title = 'Stop the music'; b.setAttribute('aria-label', 'Stop the music'); b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  let on = false;
+  const off = () => { ['click', 'keydown'].forEach(t => removeEventListener(t, start, true)) };
+  const end = () => { off(); b.remove(); if (a.paused) return; const t = setInterval(() => { a.volume = Math.max(0, a.volume - .04); if (!a.volume) { a.pause(); clearInterval(t) } }, 40) };
+  function start() { if (on) return; if (inLesson() || heard()) return off(); on = true;
+    a.play().then(() => { off(); try { localStorage.setItem('skillup:tune', '1') } catch {} document.body.append(b) }).catch(() => on = false) }
+  b.onclick = end; a.onended = end; ['click', 'keydown'].forEach(t => addEventListener(t, start, true));
+  addEventListener('hashchange', () => inLesson() && end()); document.addEventListener('visibilitychange', () => document.hidden && on && end());
+  start() }
 if (HOSTED) begin(); else route();
 }
 </script>

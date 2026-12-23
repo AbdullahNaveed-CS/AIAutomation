@@ -16,7 +16,7 @@ text = safe(''.join(read(f'src/{n}.js') for n in ('logo', 'lessons', 'more', 'mo
 page = read('src/page.html')
 for mark, value in (('/*ANTON*/', font('Anton', 'anton-latin-400-normal.woff2')), ('/*FONT*/', font('Lexend', 'lexend-latin-wght-normal.woff2', 'font-weight:100 900;')), ('/*LESSONS*/', text), ('/*SKULPT*/', python)):
     page = page.replace(mark, value)
-kind = {'mp4': 'video/mp4', 'webp': 'image/webp'}
+kind = {'mp4': 'video/mp4', 'webp': 'image/webp', 'mp3': 'audio/mpeg'}
 inline = {n: f"data:{kind[n.split('.')[-1]]};base64,{b64('media/' + n)}" for n in sorted(os.listdir('media')) if n != 'hero.mp4'}
 inline['hero.mp4'] = inline['hero-small.mp4']
 os.makedirs('website/media', exist_ok=True)
