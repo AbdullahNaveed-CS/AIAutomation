@@ -12,34 +12,19 @@ Every hour it joins free satellite, weather and ground data for a 5 × 5 grid ov
 
 ### The 12-hour forecast beat both simple methods
 
-| Method | Average error (MAE, µg/m³) | RMSE |
-|---|---:|---:|
-| **My model (ridge regression)** | **30.4** | **37.6** |
-| Same hour yesterday (seasonal) | 40.9 | 53.8 |
-| "It stays the same" (persistence) | 48.7 | 61.1 |
+<p align="center"><img src="lahore-smoke-watch/pictures/forecast.svg" alt="Average forecast error in µg/m³. My model 30.4, same hour yesterday 40.9, it stays the same 48.7. Lower is better." width="100%"></p>
 
 The error was **26% lower than the best simple method**. This is one saved run from 18 November 2026: trained on 1,054 hours and tested on the 340 hours after them, in time order. The numbers are in the [data file](lahore-smoke-watch/data).
 
 ### How it works
 
-```mermaid
-flowchart LR
-  A[NASA FIRMS<br/>fires] --> D
-  B[Open-Meteo CAMS<br/>air and weather] --> D
-  C[OpenAQ<br/>ground sensors] --> D
-  E[OpenStreetMap<br/>kilns and factories] --> D
-  D[Find and rank<br/>hotspots] --> G[Officer dashboard]
-  D --> H[Google Sheets<br/>and email briefing]
-  B --> F[12-hour<br/>PM2.5 forecast]
-  F --> G
-  F --> H
-```
+<p align="center"><img src="lahore-smoke-watch/pictures/flow.svg" alt="Fires, weather, ground sensors and maps of factories are checked, compared with the wind and ranked. The results go to a dashboard, an email and Google Sheets." width="100%"></p>
 
 | Workflow | Runs | What it does |
 |---|---|---|
 | 1. Data pipeline and hotspots | Every hour | Checks the data, groups fires, looks upwind and ranks 25 cells |
 | 2. 12-hour forecast | Every 3 hours | Trains the model again and compares it with two simple methods |
-| 3. Kilns and factories | Every week | Maps industrial sites (223 in the saved data) |
+| 3. Kilns and factories | Every week | Maps industrial places (223 in the saved data) |
 | 4. Ground sensors | Every hour | Reads up to 30 active PM2.5 stations |
 | 5. Officer dashboard | When opened | A light page with no scripts, made for weak internet |
 | 6. Sheets and email | 07:00 and 18:00 | Saves six tables and sends a plain-language summary |
@@ -49,19 +34,21 @@ flowchart LR
 <td valign="top"><img src="lahore-smoke-watch/n8n-workflow.png" alt="The hourly pipeline in n8n: collect open data, rank hotspots, store results and send an alert"><br><br>
 <b>The email briefing</b> is written for people who are not scientists. It says what the air is like, where to look first, and how sure the system is.<br><br>
 <b>The pipeline</b> collects, ranks, stores and alerts. If one source fails, it writes that down and carries on.<br><br>
-Read the full idea in the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
+See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
 </tr></table>
 
 ## Other systems
 
+<p align="center"><a href="healthcare-ai"><img src="healthcare-ai/pictures/clinic.svg" alt="How the clinic assistant works, from a patient message to a booked visit" width="100%"></a></p>
+
 | System | What it does | Built with |
 |---|---|---|
 | [**Clinic assistant**](healthcare-ai) | Patients send text, voice, photos or PDFs on Telegram. It checks times and books, moves or cancels visits. | Telegram, Gemini, Calendar, Sheets |
-| [**BrainGuard AI**](healthcare-ai) | Turns an assessment form into a clear record for a clinician to read | AI agent, Sheets, Gmail |
+| [**BrainGuard AI**](healthcare-ai) | Turns eight answers about sleep, memory and mood into general advice. Never a diagnosis. | AI agent, Sheets, Gmail |
 | [**Solar company**](business-automation) | Sorts customer emails, estimates solar output and handles bookings (134 nodes) | Gmail, NREL PVWatts, Calendar |
 | [**Study in the US**](business-automation) | Checks a student's details, then finds matching universities, scholarships and visa steps | Forms, US government data, AI agents |
-| [**Data analyst**](data-and-messaging-agents) | Send a file on Telegram or Gmail and get cleaning, statistics, outliers, forecasts and a report | Telegram, Gmail, JavaScript |
-| [**Chat agent**](data-and-messaging-agents) | Answers questions about sales records, with memory and tools | OpenAI, Sheets |
+| [**Data analyst**](data-and-messaging-agents) | Send a CSV on Telegram and get cleaning, statistics, outliers, a forecast and a report | Telegram, Gmail, JavaScript |
+| [**Chat agent**](data-and-messaging-agents) | Answers questions about a sales sheet. A learning example from a public tutorial. | OpenAI, Sheets |
 
 ## Run it yourself
 
