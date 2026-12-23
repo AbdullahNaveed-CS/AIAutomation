@@ -43,7 +43,7 @@ See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahor
 
 A free learning website for young people without steady internet or electricity. It has five courses, 120 chapters, graded tests and certificates, and an offline copy that opens in a power cut. Students can run Python and build web pages inside it. It is getting ready to launch.
 
-**[▶ Watch the tour with our music](skill-up-youth/pictures/tour-with-music.mp4)** · **[See the project and its code](skill-up-youth)**
+**[See the project and its code](skill-up-youth)**
 
 ## Other systems
 

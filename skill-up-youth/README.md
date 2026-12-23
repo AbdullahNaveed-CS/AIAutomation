@@ -1,6 +1,4 @@
-<p align="center"><a href="pictures/tour-with-music.mp4"><img src="pictures/tour.webp" alt="A tour of the Skill Up Youth website: two students learn on a rooftop at night, then the course cards slide over each other" width="100%"></a></p>
-
-<p align="center"><b><a href="pictures/tour-with-music.mp4">▶ Watch the tour with our music</a></b> (26 seconds)</p>
+<p align="center"><img src="pictures/tour.webp" alt="A tour of the Skill Up Youth website: two students learn on a rooftop at night, then the course cards slide over each other" width="100%"></p>
 
 # Skill Up Youth
 
@@ -58,8 +56,7 @@ The finished site appears in the `website` folder. Open `website/offline.html` i
 |---|---|
 | `src/page.html` | The page, its styles and its code |
 | `src/*.js` | Chapters, test questions and the list of videos |
-| `media/` | The film, the moving pictures and the welcome tune |
-| `music/` | The program that makes our tune, "Lights On" |
+| `media/` | The film and the moving pictures |
 | `film-source/` | The three.js scenes that made the film |
 | `vendor/` | Libraries and fonts made by others |
 | `supabase-setup.sql` | Database rules for student accounts |
@@ -86,7 +83,6 @@ Our students are children, so the site collects as little as possible. An accoun
 - [Skulpt](https://skulpt.org) runs Python in the browser
 - [Supabase](https://supabase.com) keeps accounts
 - [three.js](https://threejs.org) made the 3D film
-- "Lights On" is an original tune made for Skill Up Youth. The site plays 10 seconds of it, once, on a first visit
 - [Lexend](https://www.lexend.com) and Anton are the fonts
 - [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) lists temporary email services
 - The teachers on YouTube. Their videos belong to them, and we only link to them or play them through YouTube.
