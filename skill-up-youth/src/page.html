@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill Up Youth</title>
+<meta name="claude:search" content="A free learning website for young people with five courses, beginner to advanced: digital marketing, automation, Python, website building and English A1 to B2. A short welcome form makes a study plan. Students watch narrated animated chapters, run Python, edit web pages, take graded tests, ask course questions and earn a certificate. It opens with a night rooftop scene in bright flat colours. An offline copy can be downloaded. Also: e-learning site, coding for kids.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONT*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1530);--ink:light-dark(#08183a,#eef4ff);--soft:light-dark(#edf4ff,#152448);--dim:light-dark(#4a5a7d,#aebcdc);--line:light-dark(#c3d3ee,#31457a);--deep:#0a2252;--night:#08183a;--link:light-dark(#0b55c4,#9cc4ff);--good:light-dark(#0b6a4c,#7ce0b0);--bad:light-dark(#b3261e,#ffa79b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lexend,"Segoe UI",Roboto,sans-serif;font-weight:350;overflow-x:clip}
+/*ANTON*/
+h1,.big,.hd{font-family:Anton,Impact,'Arial Narrow',sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.005em;line-height:1.04!important}
+h1,h2,h3{line-height:1.12;font-weight:650;margin:0;text-wrap:balance}
+b,strong{font-weight:600}a{color:var(--link)}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+button,.btn{font:inherit;font-weight:550;min-height:46px;padding:10px 20px;border:0;border-radius:99px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:3px solid #ff7d69;outline-offset:3px}
+pre,.scroll{overflow-x:auto}code{font-family:ui-monospace,Consolas,"Roboto Mono",monospace;font-size:.93em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+[hidden]{display:none!important}
+/* Movement: only position and transparency change, so it stays smooth on small phones */
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{transform:translateY(105%)}}.hero h1 .ln>span{animation:rise 1s cubic-bezier(.2,.8,.2,1) .15s both}.hero h1 .ln+.ln>span{animation-delay:.3s}.hb>*{animation:upin .8s cubic-bezier(.2,.8,.3,1) .7s backwards}.hb>*+*{animation-delay:.85s}.hb>*+*+*{animation-delay:1s}
+.pill{animation:pc 6s steps(1) infinite}.pill img{animation:pi 6s infinite}.pill img:first-child{opacity:0}.pill img:nth-child(2){animation-delay:1.2s}.pill img:nth-child(3){animation-delay:2.4s}.pill img:nth-child(4){animation-delay:3.6s}.pill img:nth-child(5){animation-delay:4.8s}@keyframes pi{0%{opacity:0;transform:translateY(40%) scale(.7)}4%,18%{opacity:1;transform:none}22%,100%{opacity:0;transform:translateY(-40%)}}@keyframes pc{0%{background:#ff7d69}20%{background:#ffcb47}40%{background:#0b55c4}60%{background:#8db4ff}80%{background:#ffa9c6}}
+.run div{animation:rn 26s linear infinite}.mq span{animation:mq 7s linear infinite}@keyframes rn{to{transform:translateX(-50%)}}@keyframes mq{to{transform:translateX(-100%)}}
+.up>*{animation:upin .8s cubic-bezier(.2,.8,.3,1) both}.up>:nth-child(2){animation-delay:.15s}.up>:nth-child(3){animation-delay:.3s}@keyframes upin{from{opacity:0;transform:translateY(34px)}}
+button,.btn{transition:transform .15s}button:hover,.btn:hover{transform:translateY(-2px)}button:active,.btn:active{transform:scale(.96)}
+.ll a i{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.ll a:hover i{transform:scale(1.18) rotate(-8deg)}
+.rv{opacity:0;transform:translateY(40px)}.rv.on{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.3,1);transition-delay:var(--w,0s)}
+.off li svg{animation:fl 5s ease-in-out infinite}.off li:nth-child(2) svg{animation-delay:-1.6s}.off li:nth-child(3) svg{animation-delay:-3.2s}
+.pb i{animation:gr 1.1s cubic-bezier(.2,.8,.3,1) both;transform-origin:0 0}@keyframes gr{from{transform:scaleX(0)}}
+.score>b{animation:po .7s cubic-bezier(.3,1.9,.5,1) both}@keyframes po{from{transform:scale(0) rotate(-40deg)}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.conf i{position:absolute;top:-30px;width:12px;height:18px;border-radius:3px;animation:cf var(--d) cubic-bezier(.3,.2,.7,1) forwards}@keyframes cf{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:10px;padding:14px max(3vw,14px);pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.3,1)}.top.up_{transform:translateY(-110%)}.top:focus-within{transform:none}
+.top>*{pointer-events:auto}.top .logo{margin-inline-end:auto;display:flex;align-items:center;gap:10px;background:#fff;color:#0a2252;text-decoration:none;font-weight:700;font-size:18px;border-radius:99px;padding:6px 20px 6px 14px;min-height:54px}.top .logo img{width:60px;height:auto}
+.top .acc,.mb{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 22px;border-radius:99px;background:#fff;color:#0a2252;text-decoration:none;font-weight:600}.mb{background:#ffcb47;color:#08183a;position:relative;padding-right:60px}.mb i{position:absolute;right:22px;width:24px;height:3px;background:#08183a;top:23px;transition:transform .3s}.mb i+i{top:30px}.mb:hover i{transform:translateX(-5px)}.mb:hover i+i{transform:translateX(5px)}
+@media(max-width:480px){.top .logo span{display:none}.top .logo{padding:6px 14px}.mb{padding:0 54px 0 18px}.top .acc{padding:0 16px}}
+.steps{position:fixed;inset:0;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none}.steps i{transform:scaleY(0);transform-origin:0 0}.steps i:nth-child(1){background:#ff7d69}.steps i:nth-child(2){background:#ffcb47}.steps i:nth-child(3){background:#5fd0c3}.steps i:nth-child(4){background:#8db4ff}.steps i:nth-child(5){background:#ffa9c6}.steps.page{z-index:30;visibility:hidden}.steps.page.on{visibility:visible}
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}.menu::backdrop{background:none}.menu .steps{position:absolute}.menu .steps i{background:#08183a!important;margin-right:-1px}
+.mi{position:relative;height:100%;overflow:auto;display:flex;flex-direction:column;padding:84px 0 24px}.mc{position:absolute;top:14px;right:max(3vw,14px);width:54px;height:54px;min-height:0;padding:0;background:#ffcb47;border-radius:50%}.mc::before,.mc::after{content:"";position:absolute;left:14px;top:25px;width:26px;height:4px;background:#08183a;transform:rotate(45deg)}.mc::after{transform:rotate(-45deg)}
+.menu nav{margin-block:auto}.menu nav a{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;text-align:center;border-top:1.5px solid #ffffff4d;font:400 clamp(30px,min(7.4vw,9.6vh),92px)/1.24 Anton,Impact,sans-serif;text-transform:uppercase}.menu nav a:last-child{border-bottom:1.5px solid #ffffff4d}
+.menu nav .mq{position:absolute;inset:0;background:var(--c);color:#08183a;display:flex;align-items:center;white-space:nowrap;clip-path:inset(50% 0);transition:clip-path .3s cubic-bezier(.2,.8,.3,1)}.menu nav a:hover .mq,.menu nav a:focus-visible .mq,.menu nav a[aria-current] .mq{clip-path:inset(0)}.mq span{display:flex;align-items:center;flex:none;gap:.3em;padding-right:.3em}.mq img{height:1.1em;width:2.2em;object-fit:cover;object-position:50% 38%;border-radius:99px;background:#ffffffa6}
+</style>
+<header class="top" id="top"><a class="logo" href="#home" aria-label="Skill Up Youth, home"><img id="mark" alt="" width="66" height="40"><span>Skill Up Youth</span></a>
+<a class="acc" id="acc" href="#account" hidden>Log in</a><button class="mb" id="mb" aria-haspopup="dialog"><span>Menu</span><i></i><i></i></button></header>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="mi"><button class="mc" id="mc" aria-label="Close the menu"></button><nav id="nav" aria-label="Pages"></nav></div></dialog>
+<div class="steps page" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<main id="home">
+<style>
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;color:#fff;overflow:hidden;background:#08183a}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 60%;transform:scale(calc(1 + var(--s,0)*.14))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#08183ae0,#08183a66 34%,#08183a00 52%,#08183a00 66%,#08183ad9)}
+.hc_{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:clamp(76px,9.5vh,104px) max(3vw,16px) clamp(18px,3.4vh,36px);transform:translateY(calc(var(--s,0)*-12vh));opacity:calc(1 - var(--s,0)*1.1)}
+.hero h1{font-size:clamp(54px,min(9.6vw,16.4vh),210px);line-height:1.02!important;text-align:center;margin:0}.hero h1 .ln{display:block;overflow:hidden;padding-top:.06em}.hero h1 .ln>span{display:inline-flex;align-items:center;gap:.2em;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-block;position:relative;width:1.75em;height:.78em;border-radius:99px;overflow:hidden;background:#ffcb47;flex:none}.pill img{position:absolute;inset:-32% 0 auto;width:100%;height:170%;object-fit:contain;opacity:0}.pill img:first-child{opacity:1}
+.hb{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.hb p{font-size:clamp(16px,1.35vw,20px);line-height:1.5;margin:0 auto 6px 0;max-width:25em;text-shadow:0 1px 14px #08183a}
+.pl{font:400 clamp(24px,min(4.6vw,8vh),70px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;border:3px solid #fff;background:#08183a59;border-radius:99px;padding:.24em .62em .28em;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s}.pl:hover{background:#ffcb47;border-color:#ffcb47;color:#08183a;transform:translateY(-4px)}
+@media(orientation:portrait){.film{top:17%;height:58%;object-position:81% 100%;-webkit-mask-image:linear-gradient(#0000,#000 24%,#000 88%,#0000);mask-image:linear-gradient(#0000,#000 24%,#000 88%,#0000)}.hero::after{display:none}.hero{background:linear-gradient(#050c25,#0b2058 40%)}.hero h1{font-size:min(18vw,13vh);padding-top:1vh}.hero h1 .pill{display:none}.hb{gap:12px}.hb p{flex-basis:100%}.pl{font-size:min(8.4vw,40px)}.menu nav a{font-size:min(12vw,9vh)!important}}
+.over{position:relative;z-index:2;background:var(--bg);border-radius:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 0 0}
+.say_{background:#08183a;color:#fff;border-radius:inherit;padding:clamp(80px,15vh,190px) max(5vw,16px)}.say_ p{font:400 clamp(38px,6.6vw,108px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;max-width:1240px;margin:auto;text-wrap:balance}.say_ span{opacity:.18;transition:opacity .35s}.say_ .on{opacity:1}.say_ b{font-weight:400;color:#ffcb47}
+</style>
+<section class="hero" id="hero"><video class="film" id="film" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="hc_"><h1 aria-label="Lights off. Learning on."><span class="ln" aria-hidden="true"><span>Lights off.</span></span><span class="ln" aria-hidden="true"><span>Learning <span class="pill" id="pill"></span> on.</span></span></h1>
+<div class="hb"><p>Five free courses for young people who cannot get to online lessons. Learn from real teachers, take tests and earn a certificate, online or offline.</p><a class="pl" href="#courses">Courses</a><a class="pl" href="#welcome">My plan</a></div></div></section>
+<div class="over"><section class="say_" id="say"><p>No power. No internet. No money for lessons. <b>None of that should stop you from learning.</b></p></section>
+
+<style>
+.cs{padding:0 max(2vw,10px) 6vh}.cs a{position:sticky;top:clamp(76px,10vh,96px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 3vw;align-items:center;min-height:min(80vh,680px);margin-bottom:5vh;padding:clamp(24px,4vw,64px);border-radius:clamp(24px,3.4vw,52px);color:#08183a;text-decoration:none;overflow:hidden;box-shadow:0 -14px 40px #08183a24}
+.cs h2{font:400 clamp(50px,8.6vw,138px)/1 Anton,Impact,sans-serif;text-transform:uppercase}.cs p{font-size:clamp(17px,1.5vw,21px);margin:18px 0 0;max-width:28em}.cs .go{display:inline-flex;align-items:center;min-height:56px;margin-top:26px;padding:0 28px;border-radius:99px;background:#08183a;color:#fff;font-weight:600;transition:transform .25s}.cs a:hover .go{transform:translateX(10px)}
+.cs img{width:100%;max-height:62vh;object-fit:contain;transform:scale(1.12);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.cs a:hover img{transform:scale(1.2) rotate(-2deg)}
+@media(max-width:760px){.cs a{grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:min(82vh,640px)}.cs picture{grid-row:1;text-align:center}.cs img{height:32vh;transform:none!important}.cs p+p{display:none}}
+.run{overflow:hidden;background:#ffcb47;color:#08183a;padding:.14em 0 .2em;font:400 clamp(54px,10vw,160px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}.run div{display:inline-flex}.run span{display:flex;align-items:center;gap:.24em;padding-right:.24em}.run img{height:.86em;width:1.5em;object-fit:cover;object-position:50% 40%;border-radius:99px;background:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 40px;padding:clamp(50px,9vh,110px) max(5vw,16px);max-width:1340px;margin:auto}.nums b{display:block;font:400 clamp(72px,8.6vw,140px)/1.04 Anton,Impact,sans-serif;color:var(--link)}.nums span{font-size:19px}
+.lapx{position:relative;height:270vh;background:#0a2252;color:#fff}.lapx .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:2vw;padding:80px max(4vw,16px) 30px}.lf{aspect-ratio:640/500;background:url() 0 0/500% 500%;width:100%;max-height:78vh}.lapx h2{font:400 clamp(52px,8vw,134px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase}.lapx h2 em{font-style:normal;color:#ffcb47;display:block}.lapx p{font-size:clamp(16px,1.3vw,19px);max-width:32em}
+@media(max-width:760px){.lapx .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:10px}.lf{max-height:42vh}}
+</style>
+<section class="plan" id="plan" hidden></section>
+<section class="cs" id="courses" aria-label="Courses"></section>
+<div class="run" id="run" aria-hidden="true"></div>
+<section class="nums" id="nums" aria-label="Skill Up Youth in numbers"></section>
+
+<style>
+.off{padding-block:clamp(44px,6vw,84px)}
+.off h2,.ab h2,.ce h2{font:400 clamp(44px,6.4vw,104px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase}
+.off ol{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px}
+.off li svg{height:96px;display:block;margin-bottom:14px}.off h3{font-size:20px}.off li p{margin:8px 0 0}
+.ab{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,84px)}
+.ab .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 64px}
+.ab p{margin:0 0 14px;max-width:38em}.ab ul{margin:0;padding-left:20px}
+.foot .hd{display:block;font-size:17.4vw;line-height:.98!important;text-align:center;white-space:nowrap}.foot{overflow:hidden;background:#ff7d69;color:#08183a;padding-block:26px}.foot .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.foot b{margin-right:auto}.foot a{color:#08183a;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="lapx" id="aw"><div class="pin"><div class="lf" id="lf" role="img" aria-label="A laptop opening, with a gold star on its screen"></div><div><h2>Score 100%. <em>Win a laptop.</em></h2><p id="lr"></p></div></div></section>
+<section class="off"><div class="in"><h2>Learn online or offline</h2>
+<ol>
+<li><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M20 6h50l22 22v62H20z" fill="#5fd0c3"/><path d="M70 6v22h22z" fill="#1f5fb8"/><path d="M56 34v28M43 51l13 13 13-13" stroke="#08183a" stroke-width="7" fill="none"/></svg><h3>Get the offline copy</h3><p>All five courses are inside one file. Save it when you have internet, or ask your teacher for it.</p></li>
+<li><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="6" y="10" width="42" height="76" rx="7" fill="#0a2252"/><rect x="11" y="18" width="32" height="56" fill="#ffcb47"/><rect x="72" y="10" width="42" height="76" rx="7" fill="#0a2252"/><rect x="77" y="18" width="32" height="56" fill="#ff7d69"/><path d="M50 46h18M60 37l9 9-9 9" stroke="#ff7d69" stroke-width="6" fill="none"/></svg><h3>Pass it to a friend</h3><p>Send it by Bluetooth, a memory card, a USB stick or a chat app. Everyone gets the full courses.</p></li>
+<li><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M18 20h84v52H18z" fill="#0a2252"/><path d="M24 26h72v40H24z" fill="#d9fff6"/><path d="M6 74h108l-8 12H14z" fill="#8db4ff"/><path d="M34 36h30M34 46h44M34 56h22" stroke="#1f5fb8" stroke-width="5"/></svg><h3>Open it any time</h3><p>It opens in a normal browser. In a power cut you only need some battery. Turn the screen brightness down to make it last.</p></li>
+</ol><div class="row" id="dl" style="margin-top:28px"><button id="get">Download the offline copy</button><span id="gm" role="status"></span></div><p id="on">The offline copy is for learning. Ticks and certificates are given on the online site.</p></div></section>
+<style>
+.ce{background:#ffcb47;color:#08183a;padding-block:clamp(44px,6vw,84px)}
+.ce .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}.ce p{max-width:34em}
+.ce canvas{transform:perspective(1400px) rotateY(calc((1 - var(--k,1))*-34deg)) rotateX(calc((1 - var(--k,1))*16deg)) scale(calc(.82 + var(--k,1)*.18))}
+canvas.cert{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 34px #08183a47}
+@media(max-width:820px){.ce .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ce"><div class="in"><div><h2>Finish a course, earn your certificate</h2>
+<p>On the online site, watch every video, pass the test after each chapter, then pass the final test with 50 questions. Then your certificate opens. Write your name on it, save it as a picture, then print it or share it.</p></div>
+<canvas class="cert" id="hc" width="1600" height="1130" role="img" aria-label="Sample certificate from Skill Up Youth"></canvas></div></section>
+
+<section class="ab"><div class="in"><h2>For students who cannot get to online courses</h2>
+<div><p>Skill Up Youth is an NGO. It was founded by Abdullah Naveed, with co-founder Ahmer Ishfaq. We make free courses for young people who do not have steady internet, steady electricity or money for chapters.</p>
+<p>Teachers and volunteers can use the courses too:</p>
+<ul><li>Teach one chapter at a time, then let students do the practice in pairs.</li><li>With one device, read aloud and take the test together.</li><li>No device? The writing tasks work on paper.</li></ul></div></div></section>
+<footer class="foot"><div class="in"><b>Learn, skill, grow</b><span id="fl"></span></div><span class="hd" aria-hidden="true">Skill Up Youth</span></footer></div>
+</main>
+
+<style>
+.ch{color:#08183a;padding-block:clamp(98px,13vh,120px) clamp(24px,4vw,48px)}
+.ch h1{font-size:clamp(44px,8vw,124px)}.ch p{margin:10px 0 0;max-width:36em;font-size:18px}.ch a{color:#08183a}
+.ch .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}.ch img{width:clamp(120px,24vw,340px);margin-block:-20px}@media(max-width:600px){.ch .in{grid-template-columns:minmax(0,1fr)!important}.ch img{width:min(56vw,230px);grid-row:1}}
+.ll .lk_ div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--line);font-size:19px;color:var(--dim)}.ll .lk_ i{background:var(--soft);color:var(--dim)}
+.ll{list-style:none;margin:0;padding:20px 0 60px}
+.ll a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px;font-weight:500}
+.ll i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#08183a;font-weight:650}
+.ll span{font-size:15px;font-weight:400;color:var(--dim)}
+.lv{font-size:22px;margin:26px 0 0}.lv+.ll{padding:4px 0 10px}
+.cw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 48px;align-items:center;padding-block:36px 64px}.cw h2{font-size:28px}.cw label,.qf label{display:block;font-weight:600;margin:14px 0 6px}
+.cw input,.qf input,.qf select,.qf textarea,.an textarea{width:100%;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+@media(max-width:820px){.cw{grid-template-columns:minmax(0,1fr)}}
+.say{list-style:none;padding:0!important}.say li{display:flex;gap:12px;align-items:center}.hear{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;background:#ffa9c6;color:#08183a}.mute .hear{display:none}
+details.an2{margin:0 0 14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.qs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,72px);padding-block:36px 72px;align-items:start}@media(max-width:940px){.qs{grid-template-columns:minmax(0,1fr)}}
+.qs h2{font-size:26px;margin-bottom:12px}.qs ul{padding-left:20px}.qf .er,.an .er{color:var(--bad);font-weight:500}
+.qi{border-bottom:1.5px solid var(--line);padding:18px 0;overflow-wrap:anywhere}.qi h3{font-size:18px;line-height:1.35}.qi p{margin:8px 0 0}.qi small{color:var(--dim);font-size:14px}.tag{display:inline-block;color:#08183a;border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:8px}
+.an{margin-top:10px}
+.vid{margin-top:32px;background:#08183a;color:#fff;border-radius:14px;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/7.500;min-height:390px;max-height:560px;width:100%;background:var(--c);color:#08183a;padding:clamp(20px,4vw,52px);display:grid;grid-template-columns:clamp(120px,22vw,270px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;overflow:auto}
+.sart img{width:100%;display:block}.go .sart img{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.stx h2{font-size:clamp(24px,3vw,38px);margin:0 0 14px}.stx>div{font-size:clamp(17px,1.9vw,23px);line-height:1.45;animation:up .4s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.stx p{margin:0}.stx ul,.stx ol{margin:0;padding-left:1.200em}.stx .pair p+p{margin-top:0}.stx pre{background:#08183a;color:#e3efff;padding:16px;border-radius:10px;margin:0;font-size:clamp(14px,1.4vw,18px);line-height:1.45}.stx pre code{overflow-wrap:normal}
+.stx table{border-collapse:collapse;background:#fff;font-size:16px}.stx td,.stx th{border:1px solid #08183a55;padding:4px 10px;text-align:left}.stx .hear{display:none}.stx .pair p{background:#ffffffb8;padding:12px 14px;border-radius:10px}.stx .say,.stx .days{list-style:none;padding:0}.stx a{color:inherit}
+.bar{height:8px;background:#2b3c63}.bar i{display:block;height:100%;width:0;background:#ff7d69}.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}.ctl button{background:#fff;color:#08183a;min-width:92px}.ctl .quiet{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #6d80b3}.ctl span{font-size:15px;margin-left:auto}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr);aspect-ratio:auto;height:470px;align-content:start;padding:18px;gap:10px}.sart img{width:120px}.ctl span{margin:0;width:100%}}
+.af{max-width:480px;padding-block:32px 72px}.af label{display:block;font-weight:600;margin:16px 0 6px}.af input:not([type=checkbox]){width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}.af #code{font-size:26px;letter-spacing:.25em;max-width:280px}.af .big_{width:100%;margin-top:18px}.af .oa button{width:100%;margin-bottom:10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.af .or{text-align:center;color:var(--dim);margin:14px 0}.af .ok_{display:flex;gap:12px;align-items:flex-start;font-weight:400;min-height:44px}.af .ok_ input{width:24px;height:24px;flex:none;margin:2px 0}.af .er{color:var(--bad);font-weight:500;margin:14px 0 0}.af .lk{background:none;color:var(--link);padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:500}.af small{color:var(--dim);font-size:14px}
+.wf{padding-block:32px 72px;max-width:900px}.wf fieldset{margin:0 0 30px}.wf legend,.wf>label{font-size:20px;font-weight:600;margin-bottom:12px;display:block}.wf input[type=text]{width:100%;max-width:460px;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{position:relative;cursor:pointer;min-height:48px;display:flex;align-items:center;padding:10px 18px;border-radius:12px;background:var(--k,var(--soft));color:var(--t,var(--ink));font-weight:500}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.chips label:has(:checked){box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--link)}.chips label:has(:focus-visible){outline:3px solid #ff7d69;outline-offset:7px}
+.wf .note{color:var(--dim);font-size:15px;max-width:62ch}
+.plan{padding-block:30px}.plan h2{font-size:clamp(24px,2.6vw,32px)}.plan p{margin:8px 0 0;max-width:60ch}
+.tc{display:grid;gap:12px;margin-top:32px}.tc a{display:flex;gap:20px;align-items:center;background:#08183a;color:#fff;border-radius:14px;padding:22px;text-decoration:none}.tc svg{flex:none}.tc b{display:block;font-size:20px}.yw{margin-top:32px;aspect-ratio:16/9;max-height:72vh;width:100%;background:#08183a;border-radius:14px;overflow:hidden}.yw iframe{width:100%;height:100%;border:0;border-radius:0}.yi{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;margin:12px 0 10px}#slides .vid{margin-top:20px}
+.ls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-block:36px 64px;align-items:start}
+.ls>*{max-width:66ch}
+@media(max-width:940px){.ls{grid-template-columns:minmax(0,1fr)}}
+.rd h2,.pr h2{font-size:23px;margin:30px 0 8px}.rd p{margin:0 0 14px}.rd ul,.rd ol{padding-left:22px;margin:0 0 16px}.rd li{margin:6px 0}
+.rd pre{background:var(--soft);padding:14px 16px;border-radius:10px;margin:0 0 16px;font-size:15px;line-height:1.5}
+.rd table{border-collapse:collapse;margin:0 0 16px;width:100%;max-width:380px}.rd td,.rd th{border:1px solid var(--line);padding:6px 10px;text-align:left}.rd th{background:var(--soft);font-weight:550}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0 0 16px}.rd .pair p{background:var(--soft);padding:14px 16px;border-radius:10px;margin:0}.pair b{display:block}
+.rd .big{font-size:22px;font-weight:600}
+.rd .days{list-style:none;padding:0}.days li{display:grid;grid-template-columns:7em minmax(0,1fr)}
+.pr>h2:first-child{margin-top:0}.pr>p{margin:0 0 12px}
+.pr textarea{width:100%;display:block;font:15px/1.5 ui-monospace,Consolas,"Roboto Mono",monospace;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);resize:vertical;tab-size:4;font-size:16px}
+.pr textarea.wr{font-family:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}.row small{font-size:14px;color:var(--dim)}
+.out{background:#08183a;color:#d9fff6;border-radius:10px;padding:14px 16px;min-height:84px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Consolas,"Roboto Mono",monospace}.out .er{color:#ffb3a7}
+.ask{display:flex;gap:8px;margin-top:10px}.ask input{flex:1;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:2px solid #ff7d69;border-radius:10px;background:var(--bg);color:var(--ink)}
+.yt{list-style:none;padding:0;margin:0 0 16px}.yt a{display:flex;gap:14px;align-items:center;padding:12px 0;min-height:56px;border-bottom:1.5px solid var(--line);color:var(--ink);text-decoration:none}.yt svg{flex:none}.yt span{font-size:15px;color:var(--dim)}.yt b{display:block;color:var(--ink);font-size:16.5px;line-height:1.35}.yn{font-size:15px;color:var(--dim)}iframe.yf{height:auto;aspect-ratio:16/9;margin:12px 0}
+iframe{width:100%;height:320px;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:block}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.mcq fieldset{margin:0 0 26px}.mcq label{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 16px;margin:8px 0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}.mcq input{width:20px;height:20px;flex:none;accent-color:#0b55c4;margin:0}.mcq label span{overflow-wrap:anywhere;white-space:pre-wrap}.mcq label:has(:checked){box-shadow:inset 0 0 0 2.5px var(--link)}.mcq label.y{box-shadow:inset 0 0 0 3px var(--good);font-weight:600}.mcq label.n{box-shadow:inset 0 0 0 3px var(--bad)}.mcq .why{margin:8px 0 0;font-size:15.5px}.mcq .er{color:var(--bad);font-weight:500;margin:0 0 12px}
+.score:not(:empty){display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border-radius:14px;padding:20px;margin:10px 0 18px}.score>b{font-size:44px;font-weight:700;line-height:1;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:#ff7d69;color:#08183a}.score>b.ok{background:#5fd0c3}.score h3{font-size:21px}.score p{margin:6px 0 0}
+.rs{padding:26px 0;border-bottom:1.5px solid var(--line)}.rh{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}.rh h2{font-size:26px}.rh a{color:var(--ink);text-decoration:none}.pb{height:12px;border-radius:6px;background:var(--soft);margin:12px 0 16px;overflow:hidden}.pb i{display:block;height:100%}
+.rs dl{display:flex;flex-wrap:wrap;gap:10px 44px;margin:0 0 16px}.rs dt{font-size:15px;color:var(--dim)}.rs dd{margin:0;font-size:20px;font-weight:600}.gr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}.gr li{min-height:56px;border-radius:10px;background:var(--soft);display:grid;place-items:center;align-content:center;font-weight:650;line-height:1.2}.gr small{font-size:13px;font-weight:400}.gr .ok{color:#08183a}.gr .no{box-shadow:inset 0 0 0 2px var(--bad)}
+.win{background:#ffcb47;color:#08183a;border-radius:12px;padding:16px 18px;margin:18px 0 0}
+.aw{background:#8db4ff;color:#08183a;padding-block:clamp(40px,5vw,72px)}.aw .in{display:grid;grid-template-columns:clamp(150px,26vw,300px) minmax(0,1fr);gap:28px 56px;align-items:center}.aw h2{font:400 clamp(44px,6vw,92px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase}.aw p{max-width:38em;margin:12px 0 0;font-size:18px}@media(max-width:600px){.aw .in{grid-template-columns:minmax(0,1fr)}.aw .lf{max-width:260px}}
+</style>
+<main id="view" hidden tabindex="-1" style="outline:0"></main>
+
+<script>/*LESSONS*/</script>
+<script>/*SKULPT*/</script>
+<script>/*SUPA*/</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+// What a student has done stays in this browser only. The site also works if saving is blocked.
+let mem = {}, KEY = 'skillup', push = () => {};
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch {} };
+const load = key => { KEY = key; mem = read(key) || {}; mem.done ||= {}; mem.seen ||= {}; mem.right ||= {}; mem.text ||= {}; mem.sc ||= {}; mem.fin ||= {}; mem.asked ||= {}; mem.vw ||= {}; mem.qs = read('skillup:board') || mem.qs || [] };
+load('skillup');
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); localStorage.setItem('skillup:board', JSON.stringify(mem.qs)) } catch {} push() };
+
+const M = n => MEDIA[n] || 'media/' + n;
+const art = c => `<picture><source srcset="${M(c.id + '.webp')}" media="(prefers-reduced-motion:reduce)"><img src="${M(c.id + '-move.webp')}" alt="" width="440" height="440"></picture>`;
+const isDone = (c, i) => !OFFLINE && mem.done[c.id + '-' + (i + 1)];
+const count = c => c.lessons.filter((l, i) => isDone(c, i)).length;
+const next = c => { const i = c.lessons.findIndex((l, i) => !isDone(c, i)); return i < 0 ? 0 : i };
+
+const PAGES = [...COURSES.map(c => [c.id, c.name, c.colour, c.id, `${c.lessons.length} chapters`]), ['questions', 'Questions', '#5fd0c3', 'english', 'Ask and help'], ['results', 'My results', '#ffcb47', 'python', 'See your grades']];
+$('#nav').innerHTML = PAGES.map(([id, n, k, a, s]) => { const x = `<span>${s}<img src="${M(a + '.webp')}" alt=""></span>`; return `<a href="#${id}">${n}<div class="mq" aria-hidden="true" style="--c:${k}">${x.repeat(6)}</div></a>` }).join('');
+$('#fl').innerHTML = PAGES.map(([id, n]) => `<a href="#${id}">${n}</a> `).join('');
+$('#fl').style.cssText = 'display:flex;flex-wrap:wrap;gap:0 22px';
+
+const home = () => { drawCert($('#hc'), COURSES[2], '', 'Date'); logo.decode().then(() => drawCert($('#hc'), COURSES[2], '', 'Date'), () => 0); document.fonts?.load('600 20px Lexend').then(() => drawCert($('#hc'), COURSES[2], '', 'Date')); $('#courses').innerHTML = COURSES.map(c => { const n = count(c), t = c.lessons.length;
+  return `<a href="#${c.id}" style="background:${c.colour}"><h2>${c.name}</h2><p>${c.about}</p><p>${c.end}</p><span class="go">${passed(c) ? 'Finished. See your certificate' : n == t ? 'Take the final test' : n ? `Continue: ${n} of ${t} chapters done` : `Start: ${t} chapters`}</span>${art(c)}</a>`.replace('<h2>', '<div><h2>').replace('</span>', '</span></div>') }).join('') };
+
+const view = $('#view');
+$('#mark').src = MARK;
+const logo = new Image; logo.src = LOGO;
+// The certificate is drawn, so it can be saved as a picture with no internet.
+const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const drawCert = (cv, c, name, date) => {
+  const g = cv.getContext('2d'), W = 1600, H = 1130, F = 'Lexend, "Segoe UI", Roboto, sans-serif', ink = '#08183a';
+  const poly = (col, ...p) => { g.fillStyle = col; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill() };
+  const dot = (col, x, y, r) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() };
+  const text = (s, x, y, size, weight, col = ink, max = 1240) => { g.fillStyle = col; do g.font = `${weight} ${size}px ${F}`; while (g.measureText(s).width > max && (size -= 2) > 16); g.fillText(s, x, y) };
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  // corner shapes in the five course colours
+  dot('#5fd0c3', 0, 0, 250); dot('#ffcb47', 0, 0, 170); dot('#ff7d69', 0, 0, 90);
+  dot('#ffa9c6', W, 0, 250); dot('#8db4ff', W, 0, 170); dot('#0a2252', W, 0, 90);
+  dot('#8db4ff', 0, H, 250); dot('#ff7d69', 0, H, 170); dot('#ffcb47', 0, H, 90);
+  dot('#ffcb47', W, H, 250); dot('#5fd0c3', W, H, 170); dot('#ffa9c6', W, H, 90);
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(64, 64, W - 128, H - 128, 28); g.fill();
+  g.strokeStyle = '#0a2252'; g.lineWidth = 5; g.beginPath(); g.roundRect(64, 64, W - 128, H - 128, 28); g.stroke();
+  g.strokeStyle = c.colour; g.lineWidth = 3; g.beginPath(); g.roundRect(80, 80, W - 160, H - 160, 18); g.stroke();
+  // logo
+  if (logo.complete && logo.naturalWidth) g.drawImage(logo, 662, 96, 276, 166);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  text('Certificate of completion', 800, 350, 72, 700);
+  text('This certificate is proudly given to', 800, 412, 28, 350);
+  text(name || 'Your name here', 800, 510, 78, 700, name ? '#0b55c4' : '#7486ad', 1200);
+  g.fillStyle = c.colour; g.fillRect(400, 540, 800, 7);
+  text('for finishing every chapter and passing the final test in', 800, 604, 28, 350);
+  text(c.id == 'english' ? 'English, A1 to B2 chapters' : c.name + ', beginner to advanced', 800, 672, 46, 650);
+  text(c.lessons.length + ' chapters  •  ' + (passed(c) ? 'Final test grade ' + grade(mem.fin[c.id].b) + '  •  ' : '') + date, 800, 726, 26, 400, '#4a5a7d');
+  // rosette
+  poly('#0a2252', [752, 880], [724, 1006], [768, 984], [796, 1016], [800, 880]); poly('#1f5fb8', [848, 880], [876, 1006], [832, 984], [804, 1016], [800, 880]);
+  g.fillStyle = c.colour; g.beginPath(); for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r = i % 2 ? 84 : 98; g.lineTo(800 + r * Math.cos(a), 856 + r * Math.sin(a)) } g.fill();
+  dot('#fff', 800, 856, 68); dot(ink, 800, 856, 60);
+  g.fillStyle = '#ffcb47'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 17 : 40; g.lineTo(800 + r * Math.cos(a), 858 + r * Math.sin(a)) } g.fill();
+  [[400, 'Abdullah Naveed', 'Founder'], [1200, 'Ahmer Ishfaq', 'Co-founder']].forEach(([x, n, r]) => {
+    text(n, x, 896, 38, 600, '#0a2252', 400); g.fillStyle = ink; g.fillRect(x - 190, 916, 380, 3); text(r + ', Skill Up Youth', x, 956, 24, 400, '#4a5a7d') });
+};
+const certUI = c => {
+  const cv = $('#cc'), who = $('#who'), full = !!who;
+  mem.date ||= {};
+  const draw = () => drawCert(cv, c, full ? (who.value.trim()) : '', full ? mem.date[c.id] : 'Date');
+  if (full) { who.value = mem.name || '';
+    who.oninput = () => { mem.name = who.value; save(); draw() };
+    $('#sv').onclick = () => {
+      if (!who.value.trim()) { $('#svm').textContent = 'Please write your name first.'; who.focus(); return }
+      const filename = `Skill Up Youth ${c.name} certificate.png`;
+      cv.toBlob(async b => { try {
+        const d = window.claude?.use ? await Promise.race([claude.use('downloads'), new Promise(r => setTimeout(r, 6000, null))]) : 0;
+        if (d) await d.save({ filename, data: b });
+        else if (d === null) { $('#svm').textContent = 'Saving is not available here. Take a screenshot, or use the offline file.'; return }
+        else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000) }
+        $('#svm').textContent = 'Look for the picture in your downloads.';
+      } catch { $('#svm').textContent = 'The picture was not saved. Try again, or take a screenshot.' } }) } }
+  draw(); logo.decode().then(draw, () => 0); document.fonts?.load('600 20px Lexend').then(() => cv.isConnected && draw());
+};
+
+// Question board: kept on this device. Personal details and off-topic chat are refused.
+const check = s => {
+  const t = s.toLowerCase();
+  if (s.trim().length < 12) return 'Please write a full sentence, so others can understand.';
+  if (/[^\s@]+@[^\s@]+\.\w+/.test(t) || /(\+|00)?\d[\d\s().-]{7,}\d/.test(t)) return 'Please remove the phone number or email. Never share these here.';
+  if (/(https?:|www\.)/.test(t) || /(^|\s)@\w{3,}/.test(t)) return 'Please remove the link or account name.';
+  if (/\b(whats ?app|snap ?chat|insta(gram)?|tik ?tok|telegram|facebook|discord)\b/.test(t) && /\b(my|your|add|ur|follow|message|text)\b/.test(t)) return 'Please do not ask for or share personal accounts.';
+  if (/\b(where (do|are) (you|u) (live|from|stay)|how old (are|r) (you|u)|(your|ur|my) (phone|number|address|home|house|photo|pic|picture|age|password|school name|parents?|family)|are you (a )?(boy|girl|single|alone)|what (do|did|are|r) (you|u) (eat|eating|do|doing|wear|wearing|like)|(boy|girl) ?friend|meet me|i live (in|at|near)|send (me )?(a |your )?(photo|pic|picture|selfie|money))\b/.test(t)) return 'This looks personal. Ask only about the chapters. Keep private things private.';
+  if (/\b(stupid|idiot|ugly|hate you|shut up|loser|dumb)\b/.test(t)) return 'Please use kind words.';
+  return '';
+};
+const RULES = '<ul><li>Ask only about the courses.</li><li>Do not ask what others eat, like or do, or where they live.</li><li>Never write a phone number, address, photo or password.</li><li>Be kind. Every question is a good question.</li><li>If a message makes you uncomfortable, tell an adult you trust.</li></ul>';
+let filter = '';
+const board = () => {
+  mem.qs ||= [];
+  view.innerHTML = `<div class="ch" style="background:#5fd0c3"><div class="in"><div><h1>Questions</h1><p>Stuck on a chapter? Ask here. If you know an answer, help someone else.</p></div></div></div>
+<div class="in qs"><section class="qf"><h2>Ask a question</h2><form id="qform" novalidate><label for="qc">Which chapter is it about?</label><select id="qc"><option value="">Choose a chapter</option>${COURSES.map(c => `<optgroup label="${c.name}">${c.lessons.map((l, i) => `<option value="${c.id}-${i + 1}">${i + 1}. ${esc(l.t)}</option>`).join('')}</optgroup>`).join('')}</select>
+<label for="qt">Your question</label><textarea id="qt" rows="4" maxlength="400"></textarea><p class="er" id="qe" role="alert"></p><button>Check and post</button></form>
+<h2 style="margin-top:32px">The rules</h2>${RULES}<p><small>Questions are saved on this device, so everyone who uses it can read and answer them. They are not sent over the internet. To ask someone else, press Copy and send it to your teacher. The automatic check can miss things, so a teacher should look at the board too.</small></p></section>
+<section><h2>Questions and answers</h2><label for="qfil" style="font-weight:600">Show</label> <select id="qfil" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)"><option value="">All courses</option>${COURSES.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select><div id="ql"></div></section></div>`;
+  const list = () => {
+    const tag = id => { const c = COURSES.find(c => c.id == id.split('-')[0]), n = id.split('-')[1]; return `<span class="tag" style="background:${c.colour}">${c.name}${n ? ', chapter ' + n : ''}</span>` };
+    const mine = mem.qs.map((q, i) => ({ ...q, i })).filter(q => COURSES.some(c => c.id == q.c.split('-')[0]) && q.c.startsWith(filter)).reverse();
+    $('#ql').innerHTML = mine.map(q => `<div class="qi">${tag(q.c)}<h3>${esc(q.t)}</h3>${q.a.map(a => `<p>${esc(a)}</p>`).join('') || '<p><small>No answer yet.</small></p>'}
+<form class="an" data-i="${q.i}" hidden><textarea rows="2" maxlength="600" aria-label="Your answer"></textarea><p class="er" role="alert"></p><button>Check and post</button></form>
+<div class="row"><button class="quiet" data-do="answer" data-i="${q.i}">Answer</button><button class="quiet" data-do="copy" data-i="${q.i}">Copy</button><button class="quiet" data-do="remove" data-i="${q.i}">Remove</button></div></div>`).join('')
+    + FAQ.filter(f => f[0].startsWith(filter)).map(f => `<div class="qi">${tag(f[0])}<h3>${esc(f[1])}</h3><p>${esc(f[2])}</p><p><small>Answered by Skill Up Youth</small></p></div>`).join('') };
+  $('#qfil').value = filter; $('#qfil').onchange = e => { filter = e.target.value; list() };
+  $('#qform').onsubmit = e => { e.preventDefault(); const c = $('#qc').value, t = $('#qt').value.trim(), m = c ? check(t) : 'Choose the chapter your question is about.';
+    $('#qe').textContent = m; if (m) return; mem.qs.push({ c, t, a: [] }); save(); filter = $('#qfil').value = ''; $('#qt').value = ''; list() };
+  $('#ql').onsubmit = e => { e.preventDefault(); const f = e.target, t = $('textarea', f).value.trim(), m = check(t); $('.er', f).textContent = m; if (m) return; mem.qs[f.dataset.i].a.push(t); save(); list() };
+  $('#ql').onclick = async e => { const b = e.target.closest('[data-do]'); if (!b) return; const q = mem.qs[b.dataset.i];
+    if (b.dataset.do == 'answer') { const f = $('form', b.closest('.qi')); f.hidden = !f.hidden; if (!f.hidden) $('textarea', f).focus() }
+    if (b.dataset.do == 'copy') { try { await navigator.clipboard.writeText(`Skill Up Youth question (${q.c.replace('-', ', chapter ')}): ${q.t}`); b.textContent = 'Copied' } catch { b.textContent = 'Copy is blocked' } }
+    if (b.dataset.do == 'remove') { if (b.textContent == 'Remove') { b.textContent = 'Press again to remove'; return } mem.qs.splice(b.dataset.i, 1); save(); list() } };
+  list();
+};
+const course = c => (view.innerHTML = `<div class="ch" style="background:${c.colour}"><div class="in"><div><h1>${c.name}</h1><p>${c.about} ${c.end}</p><p><a class="btn" style="background:#08183a;color:#fff" href="#${c.id}-${next(c) + 1}">${count(c) ? 'Continue' : 'Start chapter 1'}</a></p></div>${art(c)}</div></div>
+<div class="in">${[...new Set(c.lessons.map(l => l.lv))].map(v => `<h2 class="lv">${v}</h2><ol class="ll">${c.lessons.map((l, i) => l.lv != v ? '' : !isOpen(c, i) ? `<li class="lk_"><div><i>${i + 1}</i>${l.t}<svg width="26" height="30" viewBox="0 0 26 30" role="img" aria-label="Closed"><rect x="2" y="13" width="22" height="16" rx="4" fill="currentColor"/><path d="M7 13V9a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="4" fill="none"/></svg></div></li>` : `<li><a href="#${c.id}-${i + 1}"><i style="background:${c.colour}">${i + 1}</i>${l.t}${isDone(c, i) ? '<svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Finished"><circle cx="17" cy="17" r="17" fill="#12805c"/><path d="M9 17.500l6 6 11-12" stroke="#fff" stroke-width="4" fill="none"/></svg>' : '<span></span>'}</a></li>`).join('')}</ol>`).join('')}
+<h2 class="lv">Final test</h2><ol class="ll">${OFFLINE || count(c) == c.lessons.length ? `<li><a href="#${c.id}-final"><i style="background:${c.colour}">50</i>50 questions from the whole course<span>${mem.fin[c.id] && !OFFLINE ? grade(mem.fin[c.id].b) : ''}</span></a></li>` : '<li class="lk_"><div><i>50</i>It opens when every chapter has its tick<span></span></div></li>'}</ol>
+<section class="cw"><canvas class="cert" id="cc" width="1600" height="1130" role="img" aria-label="${c.name} certificate"></canvas><div><h2>Your certificate</h2>
+${passed(c) ? '<p>You did it! Write your name as you want to see it.</p><label for="who">Full name</label><input id="who" maxlength="40" autocomplete="off"><div class="row"><button id="sv">Save as a picture</button></div><p id="svm" role="status"></p>' : OFFLINE ? '<p>This is the offline copy, for learning. Finish the course on the online site to get your ticks and your certificate.</p>' : `<p>Finish all ${c.lessons.length} chapters, then pass the final test with ${PASS}% or more. You have finished ${count(c)}.</p><p>A chapter gets its tick when you watch the whole video and pass its test. Then the next chapter opens.</p>`}</div></section></div>`, certUI(c));
+
+// ---------- Tests ----------
+// United States letter grades, from the percent of right answers.
+const GRADES = [[97, 'A+'], [93, 'A'], [90, 'A−'], [87, 'B+'], [83, 'B'], [80, 'B−'], [77, 'C+'], [73, 'C'], [70, 'C−'], [67, 'D+'], [63, 'D'], [60, 'D−'], [0, 'F']];
+const grade = pct => GRADES.find(g => pct >= g[0])[1];
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+// Takes questions this student has not had yet. When all are used, it starts again without the last test's questions.
+const test = (box, pool, n, id, done, need) => {
+  let had = mem.asked[id] || [], fresh = pool.map((q, i) => i).filter(i => !had.includes(i));
+  if (fresh.length < n) { had = had.slice(-n); fresh = pool.map((q, i) => i).filter(i => !had.includes(i)) }
+  const set = mix(fresh).slice(0, n).map(i => ({ i, q: pool[i], o: mix(pool[i][1].map((t, k) => ({ t, ok: k == pool[i][2] }))) }));
+  box.innerHTML = `<form class="mcq" novalidate>${set.map((s, a) => `<fieldset><legend>${a + 1}. ${esc(s.q[0])}</legend>${s.o.map((o, k) => `<label><input type="radio" name="t${a}" value="${k}"><span>${esc(o.t)}</span></label>`).join('')}<p class="why"></p></fieldset>`).join('')}<p class="er" role="alert"></p><button>Check my answers</button><div class="score" role="status"></div></form>`;
+  const f = $('form', box), sets = [...f.querySelectorAll('fieldset')];
+  f.onsubmit = e => { e.preventDefault(); if (f.dataset.over) return;
+    const got = set.map((s, a) => f.elements['t' + a].value), open = got.findIndex(v => v === '');
+    if (open >= 0) { $('.er', f).textContent = `Answer every question first. Number ${open + 1} is still empty.`; sets[open].scrollIntoView({ block: 'center' }); return }
+    f.dataset.over = 1; $('.er', f).textContent = ''; let good = 0;
+    set.forEach((s, a) => { const ok = s.o[got[a]].ok; good += ok; const ls = sets[a].querySelectorAll('label'); ls[got[a]].className = ok ? 'y' : 'n'; if (!ok) ls[s.o.findIndex(o => o.ok)].className = 'y';
+      $('.why', sets[a]).textContent = (ok ? 'Correct. ' : 'Not right. The right answer is marked. ') + s.q[3]; sets[a].querySelectorAll('input').forEach(x => x.disabled = true) });
+    const pct = Math.round(good / n * 100), ok = good >= need; mem.asked[id] = [...had, ...set.map(s => s.i)];
+    $('button', f).hidden = true;
+    $('.score', f).innerHTML = `<b class="${ok ? 'ok' : ''}">${grade(pct)}</b><div><h3>${good} of ${n} right, ${pct}%</h3><p>${ok ? (pct == 100 ? 'Perfect. Every answer is right.' : 'You passed. Take another test if you want a better grade.') : `You need ${need} right to pass. Look at the marked answers, read the chapter again, then take a different test.`}</p><div class="row"><button type="button" class="${ok ? 'quiet' : ''}">Take a different test</button></div></div>`;
+    $('.score button', f).onclick = () => { test(box, pool, n, id, done, need); box.scrollIntoView({ block: 'start' }) };
+    done(pct, ok); if (ok) confetti(); $('.score', f).scrollIntoView({ block: 'center' }) };
+};
+const PASS = 80, passed = c => !OFFLINE && mem.fin[c.id]?.b >= PASS;
+const average = c => { const s = c.lessons.map((l, i) => mem.sc[c.id + '-' + (i + 1)]?.b); const k = s.filter(x => x != null); return k.length ? k.reduce((a, b) => a + b, 0) / k.length : null };
+const award = c => count(c) == c.lessons.length && average(c) >= 99 && mem.fin[c.id]?.b == 100;
+const isOpen = (c, i) => OFFLINE || i == 0 || isDone(c, i) || isDone(c, i - 1);
+const LAPTOP = '<div class="lf open" role="img" aria-label="An open laptop"></div>';
+const LAPTOP_RULE = 'Get 100% in the final test of a course, with an average of 99% or more in its chapter tests, and you can win a free laptop from Skill Up Youth. Our team checks every result first.';
+const finalTest = c => {
+  const pool = c.lessons.flatMap(l => l.q), b = mem.fin[c.id];
+  view.innerHTML = `<div class="ch" style="background:${c.colour}"><div class="in"><div><a href="#${c.id}">${c.name}</a><h1>Final test</h1><p>50 questions from the whole course. You need ${PASS}% (40 right) for the certificate.${b ? ` Your best so far: ${b.b}%, grade ${grade(b.b)}.` : ''}</p></div>${art(c)}</div></div>
+<div class="in" style="max-width:860px;padding-block:30px 72px"><div id="tst"></div><p id="fin" role="status"></p><div class="row"><a class="btn" id="nx" href="#${c.id}" ${passed(c) ? '' : 'hidden'}>Get my certificate</a><a class="btn quiet" href="#results">My results</a></div></div>`;
+  test($('#tst'), pool, 50, c.id + '-final', (pct, ok) => { if (OFFLINE) { $('#fin').textContent = 'This is the offline copy, so the result is not saved.'; return save() }
+    const s = mem.fin[c.id] ||= { b: 0, n: 0 }; s.n++; s.b = Math.max(s.b, pct); if (ok) (mem.date ||= {})[c.id] ||= today(); save(); $('#nx').hidden = !passed(c);
+    $('#fin').textContent = award(c) ? 'Amazing! You have reached the laptop level. Look at My results.' : ok ? 'You passed. Your certificate is ready.' : '' }, 40);
+};
+const results = () => view.innerHTML = `<div class="ch" style="background:#8db4ff"><div class="in"><div><h1>My results</h1><p>${OFFLINE ? 'The offline copy does not save results. Take the tests on the online site to get grades, ticks and certificates.' : 'Your best grade for every chapter and every final test.'}</p></div></div></div>
+<div class="in" style="padding-block:20px 60px">${COURSES.map(c => { const n = count(c), t = c.lessons.length, av = average(c), f = mem.fin[c.id]; return `<section class="rs"><div class="rh"><h2><a href="#${c.id}">${c.name}</a></h2><span>${n} of ${t} chapters</span></div><div class="pb"><i style="width:${n / t * 100}%;background:${c.colour}"></i></div>
+<dl><div><dt>Chapter average</dt><dd>${av == null ? 'None yet' : `${Math.floor(av)}%, ${grade(Math.floor(av))}`}</dd></div><div><dt>Final test</dt><dd>${f ? `${f.b}%, ${grade(f.b)}` : 'Not taken'}</dd></div><div><dt>Certificate</dt><dd>${passed(c) ? `<a href="#${c.id}">Ready</a>` : 'Not yet'}</dd></div></dl>
+<ol class="gr">${c.lessons.map((l, i) => { const s = mem.sc[c.id + '-' + (i + 1)]; return `<li title="${esc(l.t)}"${s ? ` style="background:${s.b >= 83 ? c.colour : 'none'}"` : ''} class="${s ? s.b >= 83 ? 'ok' : 'no' : ''}"><small>${i + 1}</small>${s ? grade(s.b) : '<span aria-label="not taken">·</span>'}</li>` }).join('')}</ol>${award(c) ? '<p class="win"><b>Laptop level reached.</b> Show this page to the Skill Up Youth team, so they can check your result.</p>' : ''}</section>` }).join('')}</div>
+<section class="aw"><div class="in">${LAPTOP}<div><h2>Win a free laptop</h2><p>${LAPTOP_RULE}</p></div></div></section>`;
+
+// YouTube videos are extra: they need internet and do not count for the tick.
+const link = id => id.startsWith('PL') ? 'https://www.youtube.com/playlist?list=' + id : 'https://www.youtube.com/watch?v=' + id;
+const tube = (c, l) => `<h2>Watch more on YouTube</h2><p class="yn">These are extra and need internet. Your tick comes from the video at the top and the chapter test.</p><ul class="yt">${videosFor(c, l).map(v => `<li><a href="${link(v[0])}" target="_blank" rel="noopener"${HOSTED ? ` data-y="${v[0]}"` : ''}><svg width="44" height="32" viewBox="0 0 44 32" aria-hidden="true"><rect width="44" height="32" rx="8" fill="#0a2252"/><path d="M17 8l13 8-13 8z" fill="#fff"/></svg><span><b>${esc(v[1])}</b>${v[2] == 'YouTube teacher' ? '' : esc(v[2])}</span></a></li>`).join('')}</ul>`;
+const lesson = (c, i) => {
+  const l = c.lessons[i], key = c.id + '-' + (i + 1), p = l.p, last = i == c.lessons.length - 1;
+  view.innerHTML = `<div class="ch" style="background:${c.colour};padding-bottom:26px"><div class="in"><div><a href="#${c.id}">${c.name}</a>, chapter ${i + 1} of ${c.lessons.length}<h1 style="font-size:clamp(38px,6vw,88px);margin-top:8px">${l.t}</h1></div></div></div>
+<div class="in" id="real" hidden></div><div class="in" id="slides"><section class="vid" id="vid" style="--c:${c.colour}" aria-label="Video chapter"><div class="stage" id="stage"><div class="sart">${art(c)}</div><div class="stx" id="stx"></div></div>
+<div class="bar"><i id="vb"></i></div><div class="ctl"><button id="vp">Play</button><button id="vk" class="quiet">Back</button><button id="vm" class="quiet" aria-pressed="false">Sound on</button><span id="vt"></span></div></section></div>
+<div class="in ls"><article class="rd"><h2 style="margin-top:0">Read</h2>${l.h}</article><section class="pr"><h2>Practise</h2><p id="task">${p.task}</p>
+<textarea id="ed" aria-labelledby="task" ${p.k == 'write' ? 'class="wr"' : 'spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"'} rows="${Math.min(18, p.code.split('\n').length + 1)}"></textarea>
+<div class="row">${p.k == 'py' ? '<button id="run">Run</button>' : ''}<button id="reset" class="quiet">Start again</button><small>${p.k == 'write' ? 'Your notes stay on this device.' : 'Your changes stay on this device.'}</small></div>
+${p.k == 'py' ? '<div class="out" id="out" role="log" aria-label="What the program shows">Press Run to see what the program shows.</div><form class="ask" id="ask" hidden><input id="ans" aria-label="Type your answer" autocomplete="off" placeholder="Type your answer"><button>Enter</button></form>' : p.k == 'html' ? '<iframe id="fr" sandbox="" title="Your web page"></iframe>' : ''}
+${p.ans ? `<details class="an2"><summary>Show an example answer</summary><p>${esc(p.ans)}</p></details>` : ''}${tube(c, l)}<p style="margin-top:14px"><a href="#questions">Ask a question about this chapter</a></p><h2 id="test">Chapter test</h2><p>6 questions about this chapter only. You need 5 right to pass. If you do not pass, you get a new test with different questions.</p><div id="tst"></div>
+<p id="fin" role="status">${isDone(c, i) ? 'You have finished this chapter.' : ''}</p>
+<div class="row"><a class="btn" id="nx" href="#${last ? c.id + '-final' : c.id + '-' + (i + 2)}"${OFFLINE || isDone(c, i) ? '' : ' hidden'}>${last ? 'Go to the final test' : 'Next chapter'}</a>${i ? `<a class="btn quiet" href="#${c.id}-${i}">Chapter before</a>` : ''}</div></section></div>`;
+
+  view.querySelectorAll('.hear').forEach(b => b.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-GB'; u.rate = .85; u.voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('en')) || null; speechSynthesis.speak(u) });
+  mem.at = key;
+  view.querySelectorAll('[data-y]').forEach(a => a.onclick = e => { if (!navigator.onLine) return; e.preventDefault(); const id = a.dataset.y, f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + (id.startsWith('PL') ? 'videoseries?list=' + id : id); f.allow = 'fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = $('b', a).textContent; f.className = 'yf'; a.replaceWith(f) });
+  const ed = $('#ed'); ed.value = mem.text[key] ?? p.code;
+  const show = () => { if (p.k == 'html') $('#fr').srcdoc = '<meta name="viewport" content="width=device-width">' + ed.value };
+  show();
+  let wait;
+  ed.oninput = () => { mem.text[key] = ed.value; clearTimeout(wait); wait = setTimeout(() => { save(); if (ed.isConnected) show() }, 300) };
+  ed.onkeydown = e => { // a new line keeps the spaces, and adds four after a colon
+    if (p.k == 'py' && e.key == 'Enter' && !e.isComposing) { e.preventDefault();
+      const line = ed.value.slice(0, ed.selectionStart).split('\n').pop();
+      ed.setRangeText('\n' + line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : ''), ed.selectionStart, ed.selectionEnd, 'end'); ed.oninput() } };
+  $('#reset').onclick = () => { ed.value = p.code; delete mem.text[key]; clearTimeout(wait); save(); show(); ed.focus() };
+  if (p.k == 'py') $('#run').onclick = () => run(ed.value);
+
+  const seen = () => { if (OFFLINE) return; mem.seen[key] = 1; save(); finish() };
+  player(c, l, key, seen);
+  if (!OFFLINE && REAL[l.t]) teacher(REAL[l.t], key, seen);
+  test($('#tst'), l.q, 6, key, (pct, ok) => { if (!OFFLINE) { const s = mem.sc[key] ||= { b: 0, n: 0 }; s.n++; s.b = Math.max(s.b, pct); if (ok) mem.right[key] = 1; } save(); finish(ok) }, 5);
+  const finish = ok => {
+    const f = $('#fin'); if (OFFLINE) return;
+    if (!mem.right[key]) { f.textContent = ''; return }
+    if (!mem.seen[key]) { f.textContent = 'You passed the test. Now watch the video at the top to the end to get your tick and open the next chapter.'; return }
+    if (ok === false && isDone(c, i)) return;
+    mem.done[key] = 1; save(); $('#nx').hidden = false;
+    f.textContent = count(c) == c.lessons.length ? 'Well done! You have finished every chapter. The final test is open.' : 'Well done. This chapter has its tick, and the next one is open.' };
+};
+
+// The real YouTube lesson. On the site's own address it plays here, and it counts as watched when 90% of it was really played.
+// Inside Claude the page may not show YouTube, so there it opens in YouTube. If a video fails, the slide lesson takes over.
+let api;
+const youtube = () => api ||= new Promise((ok, no) => { if (window.YT?.Player) return ok(); window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { api = null; no() }; document.head.append(s); setTimeout(no, 15000) });
+const teacher = (clips, key, ended) => {
+  const box = $('#real'), slides = $('#slides'); box.hidden = false;
+  const by = v => `${esc(v[4])}${v[3] ? `, by ${esc(v[3])}` : ''}`;
+  if (!HOSTED) {
+    box.innerHTML = `<div class="tc">${clips.map(v => `<a href="https://www.youtube.com/watch?v=${v[0]}${v[1] ? '&t=' + secs(v[1]) + 's' : ''}" target="_blank" rel="noopener"><svg width="84" height="60" viewBox="0 0 44 32" aria-hidden="true"><rect width="44" height="32" rx="8" fill="#ff7d69"/><path d="M17 8l13 8-13 8z" fill="#fff"/></svg><span><b>Watch the teacher on YouTube</b>${by(v)}${v[2] ? `. From ${v[1]} to ${v[2]}` : ''}</span></a>`).join('')}</div><p class="yn">Then play the short summary below to the end. It counts for your tick.</p>`; return }
+  slides.hidden = true;
+  box.innerHTML = `<div class="yw"><div id="yp"></div></div><div class="yi"><b id="yn"></b><span id="ys" role="status"></span></div><div class="bar" style="border-radius:4px;overflow:hidden;background:var(--soft)"><i id="yb"></i></div><p class="yn"><button type="button" class="lk" id="yx" style="background:none;color:var(--link);padding:0;text-decoration:underline">Video not working? Use the slide lesson</button></p>`;
+  let at = 0, pl, tm, dead = false; const step = 5, got = (mem.vw ||= {})[key] ||= clips.map(() => []);
+  const swap = () => { dead = true; clearInterval(tm); try { pl?.destroy() } catch {} box.hidden = true; slides.hidden = false };
+  $('#yx').onclick = swap;
+  const len = () => { const v = clips[at], full = pl.getDuration?.() || 0; return [secs(v[1]), secs(v[2]) || full] };
+  const paint = () => { const v = clips[at]; $('#yn').innerHTML = (clips.length > 1 ? `Part ${at + 1} of ${clips.length}: ` : '') + by(v); const [a, b] = len(); if (!b) return; const pc = Math.min(100, got[at].length / Math.max(1, Math.floor((b - a) / step)) * 100);
+    $('#yb').style.width = pc + '%'; $('#ys').textContent = mem.seen[key] ? 'Watched' : `Watched ${Math.floor(pc)}%`; return pc };
+  const tick = () => { if (dead || !box.isConnected) return clearInterval(tm); if (pl.getPlayerState?.() != 1) return; const [a, b] = len(), t = pl.getCurrentTime(); if (t < a || (b && t > b)) return;
+    const k = Math.floor((t - a) / step); if (!got[at].includes(k)) got[at].push(k); if (paint() >= 90) full() };
+  const full = () => { if (at + 1 < clips.length && !mem.seen[key]) { if ($('#ys').dataset.n != at) { $('#ys').dataset.n = at; save() } return }
+    if (clips.every((v, i) => i == at || got[i].length) && !mem.seen[key]) { ended(); paint() } };
+  const go = () => { const v = clips[at], o = { videoId: v[0], startSeconds: secs(v[1]) }; if (v[2]) o.endSeconds = secs(v[2]); return o };
+  const old = stop; stop = () => { old(); clearInterval(tm); dead = true; try { pl?.destroy() } catch {} };
+  youtube().then(() => { if (dead) return; const v = clips[0], vars = { playsinline: 1, rel: 0, cc_load_policy: 1, start: secs(v[1]) }; if (v[2]) vars.end = secs(v[2]);
+    pl = new YT.Player('yp', { videoId: v[0], host: 'https://www.youtube-nocookie.com', playerVars: vars, events: { onReady: () => { paint(); tm = setInterval(tick, 1000) }, onError: swap,
+      onStateChange: e => { if (e.data == 0 && at + 1 < clips.length && (paint() || 0) >= 90) { at++; pl.loadVideoById(go()); paint() } else if (e.data == 0) { const pc = paint(); if (!mem.seen[key] && pc < 90) $('#ys').textContent = `Watched ${Math.floor(pc)}%. Go back to the parts you skipped.` } save() } } }) }, swap);
+};
+
+// The video: the chapter plays as moving slides, read aloud by the device's own English voice.
+// Without a voice, the slides move on at reading speed. There is no "skip", so reaching the end means it was watched.
+const player = (c, l, key, ended) => {
+  const box = document.createElement('div'); box.innerHTML = l.h;
+  const steps = [{ h: l.t, html: `<p>${c.name}, chapter ${c.lessons.indexOf(l) + 1}</p>`, say: l.t + '.' }]; let h = '';
+  const put = (html, say, min = 0) => steps.push({ h, html, say: say.replace(/→/g, ' becomes ').replace(/\s+/g, ' ').trim(), min });
+  [...box.children].forEach(e => {
+    if (e.tagName == 'H2') return h = e.textContent;
+    if (/^[UO]L$/.test(e.tagName)) { const s = [...e.children].map(x => x.textContent.trim().replace(/([^.!?:])$/, '$1.'));
+      for (let i = 0; i < s.length; i += 3) { const n = e.cloneNode(true); [...n.children].forEach((x, k) => { if (k < i || k >= i + 3) x.remove() }); if (n.tagName == 'OL') n.start = (e.start || 1) + i; put(n.outerHTML, s.slice(i, i + 3).join(' ')) } return }
+    if (e.tagName == 'PRE') return put(e.outerHTML, 'Look at this code.', 3000 + e.textContent.length * 45);
+    if (e.tagName == 'TABLE') return put(e.outerHTML, 'Look at this table.', 3000 + e.textContent.length * 60);
+    put(e.outerHTML, [...(e.matches('.pair') ? e.children : [e])].map(x => { const b = e.matches('.pair') && x.querySelector('b'); return b ? b.textContent + ': ' + x.textContent.slice(b.textContent.length) : x.textContent }).join(' '));
+  });
+  h = 'Your turn'; put('<p>Now read the chapter, do the practice and take the test below.</p>', 'Now read the chapter, do the practice and take the test below.');
+  let at = 0, on = false, mute = false, run = 0, tm;
+  const syn = window.speechSynthesis, voice = () => syn?.getVoices().find(v => v.lang.startsWith('en'));
+  const show = () => { const s = steps[at]; $('#stx').innerHTML = `${s.h ? `<h2>${s.h}</h2>` : ''}<div>${s.html}</div>`; $('#stage').scrollTop = 0; $('#vb').style.width = at / steps.length * 100 + '%'; $('#vt').textContent = mem.seen[key] && !OFFLINE ? 'Watched' : `Part ${at + 1} of ${steps.length}` };
+  const halt = () => { on = false; run++; clearTimeout(tm); syn?.cancel(); const b = $('#vp'); if (b) { b.textContent = 'Play'; $('#stage').classList.remove('go') } };
+  const go = () => {
+    const me = ++run, s = steps[at], from = Date.now(); clearTimeout(tm); syn?.cancel(); show();
+    const next = () => { if (me != run) return; run++; clearTimeout(tm); syn?.cancel(); at++;
+      if (at < steps.length) return go();
+      halt(); at = 0; $('#vb').style.width = '100%'; $('#vp').textContent = 'Watch again'; $('#vt').textContent = 'Finished'; ended() };
+    const read = Math.max(2400, s.say.split(' ').length * 400, s.min || 0), v = !mute && voice();
+    if (!v) { tm = setTimeout(next, read); return }
+    const parts = s.say.match(/[^.!?]+[.!?]*/g) || [s.say]; let k = 0;
+    const speak = () => { if (me != run) return; if (k >= parts.length) { tm = setTimeout(next, Math.max(500, (s.min || 0) - (Date.now() - from))); return }
+      const u = new SpeechSynthesisUtterance(parts[k++]); u.voice = v; u.lang = v.lang; u.rate = .92; let d = 0;
+      const after = () => { if (d++ || me != run) return; clearTimeout(tm); speak() }; u.onend = u.onerror = after;
+      tm = setTimeout(after, 4000 + u.text.length * 160); syn.speak(u) }; // carries on if the voice gets stuck
+    speak() };
+  $('#vp').onclick = () => { if (on) return halt(); on = true; $('#vp').textContent = 'Pause'; $('#stage').classList.add('go'); go() };
+  $('#vk').onclick = () => { at = Math.max(0, at - 1); on ? go() : show() };
+  $('#vm').onclick = () => { mute = !mute; $('#vm').textContent = mute ? 'Sound off' : 'Sound on'; $('#vm').setAttribute('aria-pressed', mute); if (on) go() };
+  stop = halt; show();
+};
+
+// Python runs inside the page with Skulpt, so no internet is needed.
+let turn = 0, stop = () => {};
+const run = src => {
+  const me = ++turn, out = $('#out'), ask = $('#ask'), ans = $('#ans');
+  out.textContent = ''; ask.hidden = true;
+  const put = (s, cls) => { if (me != turn) return; const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = s; out.append(e) };
+  Sk.configure({ __future__: Sk.python3, output: s => put(s), execLimit: 4000, killableWhile: true, killableFor: true,
+    read: f => { if (Sk.builtinFiles?.files[f] === undefined) throw 'File not found: ' + f; return Sk.builtinFiles.files[f] },
+    inputfunTakesPrompt: true,
+    inputfun: q => new Promise(done => { put(q); if (me != turn) return; ask.hidden = false; ans.value = ''; ans.focus();
+      ask.onsubmit = e => { e.preventDefault(); ask.hidden = true; put(ans.value + '\n'); Sk.execStart = new Date; done(ans.value) } }) });
+  Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, src, true)).then(() => { if (me == turn && !out.textContent) put('The program finished. It did not print anything.') },
+    e => { const m = String(e); put(/TimeLimit|time limit/i.test(m) ? 'Stopped: the program ran for too long. Does your loop have an end?' : m.replace(/ of <stdin>/g, '').replace(/ on line (\d+)/, '. Look at line $1.'), 'er') });
+};
+
+// Welcome questions. The answers stay in this browser; nothing is sent to anyone.
+const AGES = ['Under 10', '10 to 12', '13 to 15', '16 to 18', 'Over 18'];
+const LEVELS = ['I am new to this', 'I know the basics'];
+const GOALS = ['Do better at school', 'Get a job one day', 'Start something of my own', 'Just for fun'];
+const TIMES = ['10 minutes', '20 minutes', '30 minutes or more'];
+const welcome = () => {
+  const me = mem.me || {}, one = (n, a) => `<div class="chips">${a.map((x, i) => `<label><input type="radio" name="${n}" id="${n}${i}" value="${i}"${me[n] === i ? ' checked' : ''}>${x}</label>`).join('')}</div>`;
+  view.innerHTML = `<div class="ch" style="background:#8db4ff"><div class="in"><div><h1>${mem.me ? 'Your answers' : 'Welcome! Tell us about you'}</h1><p>Six quick questions, and we make a study plan for you. You can skip any of them.</p></div></div></div>
+<div class="in"><form class="wf" id="wf"><fieldset><legend>How old are you?</legend>${one('age', AGES)}</fieldset>
+<label for="school">What is your school’s name?</label><input type="text" id="school" maxlength="80" autocomplete="off"><div style="height:30px"></div>
+<fieldset><legend>What do you want to learn? Choose one or more.</legend><div class="chips">${COURSES.map(c => `<label style="--k:${c.colour};--t:#08183a"><input type="checkbox" name="like" id="like-${c.id}" value="${c.id}"${me.like?.includes(c.id) ? ' checked' : ''}>${c.name}</label>`).join('')}</div></fieldset>
+<fieldset><legend>How much do you know already?</legend>${one('level', LEVELS)}</fieldset>
+<fieldset><legend>Why do you want to learn?</legend>${one('goal', GOALS)}</fieldset>
+<fieldset><legend>How much time do you have each day?</legend>${one('time', TIMES)}</fieldset>
+<p class="note">Your answers are private. They stay on this device, and only make your plan. They are not used for advertising.</p>
+<div class="row"><button>Make my plan</button><button type="button" class="quiet" id="skip">Skip</button>${mem.me ? '<button type="button" class="quiet" id="wipe">Delete my answers</button>' : ''}</div></form></div>`;
+  $('#school').value = me.school || '';
+  const home_ = () => { save(); location.hash == '#home' ? route() : location.hash = 'home' };
+  $('#wf').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => f.has(k) ? +f.get(k) : undefined;
+    mem.me = { age: n('age'), school: $('#school').value.trim(), like: f.getAll('like'), level: n('level'), goal: n('goal'), time: n('time') }; home_() };
+  $('#skip').onclick = () => { mem.me ||= {}; home_() };
+  if ($('#wipe')) $('#wipe').onclick = () => { mem.me = {}; home_() };
+};
+const plan = () => {
+  const me = mem.me || {}, box = $('#plan'), likes = (me.like || []).map(id => COURSES.find(c => c.id == id)).filter(Boolean);
+  box.hidden = false;
+  if (!likes.length) { box.innerHTML = '<div class="in"><h2>Not sure where to start?</h2><p>Answer six quick questions and get a study plan.</p><div class="row"><a class="btn" href="#welcome">Make my plan</a></div></div>'; return }
+  const c = likes.find(c => !passed(c)) || likes[0];
+  const at = next(c);
+  const why = ['It can help you at school.', 'It is a skill that many jobs need.', 'You can use it for your own idea.', 'Enjoy it, and go at your own speed.'][me.goal];
+  const pace = ['Do one chapter over three or four days: video, then practice, then the test.', 'Do one chapter every two days: video first, then practice and the test.', 'Try one chapter a day.'][me.time];
+  box.innerHTML = `<div class="in"><h2>Your plan: ${likes.length > 1 ? 'begin with ' : ''}${c.name}</h2><p>${[why, pace].filter(Boolean).join(' ')}${likes.length > 1 ? ' After that: ' + likes.filter(x => x != c).map(x => x.name).join(', ') + '.' : ''}${me.level == 1 ? ' You know the basics, so the first chapters will go fast. Pass each test and move on.' : ''}${me.age === 0 ? ' Ask an adult to sit with you for the first chapters.' : ''}</p>
+<div class="row"><a class="btn" href="#${c.id}-${at + 1}">Open chapter ${at + 1}</a><a class="btn quiet" href="#welcome">Change my answers</a></div></div>`;
+};
+
+// ---------- Accounts (only on the site's own web address) ----------
+let user = null, want = '', mode = 'signup', mail = '', note = '', sb = null, oauth = [];
+if (HOSTED) sb = supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } });
+const say_ = e => { const t = (e?.code || '') + ' ' + (e?.message || e || '');
+  if (/temporary email/i.test(t)) return 'Temporary emails are not allowed. Please use your real email address.';
+  if (/invalid_credentials|invalid login/i.test(t)) return 'The email or password is not right. Please try again.';
+  if (/otp_expired|expired|invalid token|token has/i.test(t)) return 'That code is wrong or too old. Check it, or ask for a new one.';
+  if (/rate_limit|rate limit|security purposes/i.test(t)) return 'Too many tries. Please wait a few minutes, then try again.';
+  if (/weak_password|password should/i.test(t)) return 'Please choose a stronger password: at least 8 characters, with letters and numbers.';
+  if (/same_password/i.test(t)) return 'Please choose a password that is different from the old one.';
+  if (/email_address_invalid|validate email|invalid format/i.test(t)) return 'Please check the email address.';
+  if (/not_authorized|not authorized|sending/i.test(t)) return 'We could not send the email. Please tell your teacher.';
+  if (/fetch|network/i.test(t)) return 'No connection. Check your internet, then try again.';
+  return 'Something went wrong. Please try again.' };
+const shared = () => ({ done: mem.done, seen: mem.seen, right: mem.right, sc: mem.sc, fin: mem.fin, date: mem.date || {}, name: mem.name || '' });
+let sent = '', pt;
+const upload = async () => { if (!user) return; const id = user.id, d = shared(), s = JSON.stringify(d); if (s == sent) return;
+  const { error } = await sb.from('progress').upsert({ user_id: id, data: d, consent_at: mem.agree, updated_at: new Date().toISOString() }); if (!error && user?.id == id) sent = s };
+if (HOSTED) { push = () => { clearTimeout(pt); pt = setTimeout(upload, 1500) }; addEventListener('online', upload) }
+// Join what is saved online with what is on this device, so no tick is lost.
+const enter = async session => {
+  user = session?.user || null; sent = ''; clearTimeout(pt);
+  $('#acc').textContent = user ? 'Account' : 'Log in';
+  if (!user) return load('skillup');
+  load('skillup:' + user.id);
+  const { data, error } = await sb.from('progress').select('data,consent_at').eq('user_id', user.id).maybeSingle();
+  if (error) { mem.agree ||= user.user_metadata?.agreed_at; return }
+  const d = data?.data || {};
+  for (const k of ['done', 'seen', 'right']) mem[k] = { ...d[k], ...mem[k] };
+  for (const k of ['sc', 'fin']) for (const [id, v] of Object.entries(d[k] || {})) if (!mem[k][id] || v.b > mem[k][id].b) mem[k][id] = v;
+  mem.date = { ...mem.date, ...d.date }; mem.name ||= d.name || ''; mem.agree = data?.consent_at || mem.agree || user.user_metadata?.agreed_at; save();
+};
+const arrive = async s => { await enter(s); mode = user && !mem.agree ? 'agree' : 'login'; note = '';
+  const to = mode == 'agree' ? 'account' : want || (mem.me ? 'home' : 'welcome'); if (mode != 'agree') want = ''; location.hash == '#' + to ? route() : location.hash = to };
+const AGREE = 'I am 13 or older, or my parent or guardian has said yes.';
+const account = () => {
+  if (user && !['new', 'agree'].includes(mode)) mode = 'me'; else if (!user && ['me', 'new', 'agree'].includes(mode)) mode = 'login';
+  const H = { signup: ['Create your account', 'It is free. Your ticks and certificates are saved, and you can use any device.'], login: ['Log in', 'Welcome back.'], code: ['Enter your code', ''], forgot: ['Forgot your password?', 'We will email you a code.'], rcode: ['Enter your code', ''], new: ['Choose a new password', ''], agree: ['One last thing', ''], me: ['Your account', ''] }[mode];
+  const em = '<label for="em">Email</label><input id="em" type="email" autocomplete="email" required>',
+    pw = (l, a) => `<label for="pw">${l}</label><input id="pw" type="password" autocomplete="${a}" minlength="8" required>`,
+    ag = `<label class="ok_"><input type="checkbox" id="ag" required><span>${AGREE}</span></label>`,
+    go = t => `<button class="big_" id="go">${t}</button>`, lk = (m, t) => `<button type="button" class="lk" data-m="${m}">${t}</button>`,
+    oa = oauth.length ? `<div class="oa">${oauth.map(([id, n]) => `<button type="button" data-o="${id}">Continue with ${n}</button>`).join('')}</div><p class="or">or use your email</p>` : '',
+    code = `<p>We sent a code to <b>${esc(mail)}</b>. It can take a minute. Look in the spam folder too.</p><label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>`;
+  const B = {
+    signup: oa + em + pw('Password (at least 8 characters)', 'new-password') + ag + go('Send me a code') + `<p>Already have an account? ${lk('login', 'Log in')}</p><p><small>Temporary email addresses are not accepted. We save your email, your ticks and the name on your certificate, and nothing is used for advertising.</small></p>`,
+    login: oa + em + pw('Password', 'current-password') + go('Log in') + `<p>${lk('forgot', 'Forgot your password?')}</p><p>New here? ${lk('signup', 'Create an account')}</p>`,
+    code: code + go('Finish sign up') + `<p>${lk('resend', 'Send a new code')}</p><p>${lk('signup', 'Use another email')}</p>`,
+    forgot: em + go('Send me a code') + `<p>${lk('login', 'Back to log in')}</p>`,
+    rcode: code + go('Continue') + `<p>${lk('forgot', 'Send a new code')}</p>`,
+    new: pw('New password (at least 8 characters)', 'new-password') + go('Save password'),
+    agree: '<p>We need this before you start.</p>' + ag + go('Start learning') + `<p>${lk('out', 'Log out')}</p>`,
+    me: `<p>You are logged in as <b>${esc(user?.email || '')}</b>.</p><div class="row"><a class="btn" href="#home">Go to my courses</a><button type="button" class="quiet" data-m="out">Log out</button></div><p style="margin-top:36px"><button type="button" class="lk" data-m="del" style="color:var(--bad)">Delete my account</button></p>` }[mode];
+  view.innerHTML = `<div class="ch" style="background:#8db4ff"><div class="in"><div><h1>${H[0]}</h1><p>${want && !user && ['signup', 'login'].includes(mode) ? 'Please log in or create an account to open the chapter.' : H[1]}</p></div></div></div><div class="in"><form class="af" id="af">${B}<p class="er" id="ae" role="alert">${esc(note)}</p></form></div>`;
+  note = ''; if ($('#em')) $('#em').value = mail;
+  const f = $('#af'), err = t => { if ($('#ae')) $('#ae').textContent = t }, to = (m, t = '') => { mode = m; note = t; account() };
+  const busy = async fn => { const b = $('#go'); if (b) b.disabled = true; err(''); try { await fn() } catch (e) { err(say_(e)) } finally { if (b) b.disabled = false } };
+  const ok = r => { if (r.error) throw r.error; return r.data };
+  f.onsubmit = e => { e.preventDefault(); busy(async () => {
+    const pass = $('#pw')?.value, token = $('#code')?.value.replace(/\D/g, ''); if ($('#em')) mail = $('#em').value.trim().toLowerCase();
+    if (mode == 'signup') { const d = ok(await sb.auth.signUp({ email: mail, password: pass, options: { data: { agreed_at: new Date().toISOString() } } }));
+      if (d.session) return arrive(d.session); if (d.user && !d.user.identities?.length) return to('login', 'This email already has an account. Please log in.'); to('code') }
+    else if (mode == 'login') { const r = await sb.auth.signInWithPassword({ email: mail, password: pass });
+      if (r.error?.code == 'email_not_confirmed') { ok(await sb.auth.resend({ type: 'signup', email: mail })); return to('code') } await arrive(ok(r).session) }
+    else if (mode == 'code') await arrive(ok(await sb.auth.verifyOtp({ email: mail, token, type: 'email' })).session);
+    else if (mode == 'forgot') { ok(await sb.auth.resetPasswordForEmail(mail)); to('rcode') }
+    else if (mode == 'rcode') { const d = ok(await sb.auth.verifyOtp({ email: mail, token, type: 'recovery' })); await enter(d.session); to('new') }
+    else if (mode == 'new') { ok(await sb.auth.updateUser({ password: pass })); await arrive((await sb.auth.getSession()).data.session) }
+    else if (mode == 'agree') { mem.agree = new Date().toISOString(); sent = ''; save(); await upload(); mode = 'login'; const t = want || (mem.me ? 'home' : 'welcome'); want = ''; location.hash = t }
+  }) };
+  f.onclick = e => { const o = e.target.closest('[data-o]')?.dataset.o, m = e.target.closest('[data-m]')?.dataset.m;
+    if (o) busy(async () => { try { sessionStorage.setItem('want', want) } catch {} ok(await sb.auth.signInWithOAuth({ provider: o, options: { redirectTo: location.origin + location.pathname } })) });
+    else if (m == 'resend') busy(async () => { ok(await sb.auth.resend({ type: 'signup', email: mail })); err('A new code is on its way.') });
+    else if (m == 'out') busy(async () => { await upload(); await sb.auth.signOut({ scope: 'local' }); await enter(null); mode = 'login'; location.hash = 'home' });
+    else if (m == 'del') { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Press again to delete your account and all ticks for ever'; return }
+      busy(async () => { const k = KEY; ok(await sb.rpc('delete_my_account')); await sb.auth.signOut({ scope: 'local' }); await enter(null); try { localStorage.removeItem(k) } catch {} mode = 'signup'; location.hash = 'home' }) }
+    else if (m) { if ($('#em')) mail = $('#em').value.trim(); to(m) } };
+};
+const begin = async () => {
+  $('#acc').hidden = false;
+  const q = new URLSearchParams(location.search), hq = new URLSearchParams(location.hash.slice(1)), bad = q.get('error_description') || hq.get('error_description'), back = q.has('code');
+  if (!bad && !back) route();
+  fetch(SUPA_URL + '/auth/v1/settings', { headers: { apikey: SUPA_KEY } }).then(r => r.json()).then(s => { oauth = [['google', 'Google'], ['github', 'GitHub']].filter(([id]) => s.external?.[id]); if ($('#af') && ['signup', 'login'].includes(mode) && !$('#pw')?.value) { note = $('#ae').textContent; if ($('#em')) mail = $('#em').value; account() } }).catch(() => 0);
+  const { data } = await sb.auth.getSession();
+  if (bad || back) history.replaceState(null, '', location.pathname);
+  if (bad || (back && !data.session)) { mode = 'login'; note = bad ? say_(bad) : 'The login did not finish. Please try again.'; location.hash = 'account'; return }
+  if (back) { try { want = sessionStorage.getItem('want') || ''; sessionStorage.removeItem('want') } catch {} return arrive(data.session) }
+  if (data.session) { await enter(data.session); if (!mem.agree) { mode = 'agree'; return location.hash == '#account' ? route() : location.hash = 'account' } if (location.hash == '#account' && want) { location.hash = want; want = '' } else route() }
+  sb.auth.onAuthStateChange((ev, s) => { if (ev == 'SIGNED_OUT' && user) setTimeout(async () => { await enter(null); route() }) });
+};
+
+// Speaker buttons show only when the device has an English voice.
+const voices = () => document.body.classList.toggle('mute', !window.speechSynthesis?.getVoices().some(v => v.lang.startsWith('en')));
+voices(); window.speechSynthesis?.addEventListener?.('voiceschanged', voices);
+
+// Sections glide in as they are reached. Without this script, or with movement turned off, everything is simply there.
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !window.IntersectionObserver;
+const watcher = calm ? null : new IntersectionObserver(es => { let n = 0; es.forEach(e => { if (!e.isIntersecting) return; e.target.style.setProperty('--w', Math.min(n++, 8) * .07 + 's'); e.target.classList.add('on'); watcher.unobserve(e.target) }) }, { rootMargin: '0px 0px -6% 0px' });
+const glide = () => { if (!watcher) return; watcher.disconnect();
+  document.querySelectorAll('.nums div,.off li,.off h2,.ce .in > div,.aw .in > *,.ab .in > *,.plan .in > *,.rs,.ll li,.lv,.wf fieldset,.qi,.vid,.yw,.tc').forEach(e => { if (!e.offsetParent || e.classList.contains('on')) return; e.classList.add('rv'); watcher.observe(e) }) };
+const confetti = () => { if (calm) return; const b = document.createElement('div'); b.className = 'conf'; const r = (a, z) => a + Math.random() * (z - a);
+  b.innerHTML = Array.from({ length: 60 }, (x, i) => `<i style="left:${r(0, 100)}%;background:${COURSES[i % 5].colour};--x:${r(-120, 120)}px;--r:${r(-900, 900)}deg;--d:${r(1.8, 3.6)}s;animation-delay:${r(0, .5)}s"></i>`).join('');
+  document.body.append(b); setTimeout(() => b.remove(), 4500) };
+
+const route = () => { show_(); glide();
+  if (!calm && !view.hidden) $('.ch .in', view)?.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.3,1)' }) };
+const show_ = () => {
+  stop(); turn++;
+  const h = location.hash.slice(1), [id, n] = h.split('-'), c = COURSES.find(c => c.id == id);
+  const ask = h == 'questions', res = h == 'results', hi = h == 'welcome' || (!h && !mem.me && (!HOSTED || user));
+  if (HOSTED && (h == 'account' || (!user && (c && n || hi || res)))) { if (h != 'account') want = h; $('#home').hidden = true; view.hidden = false; account(); document.title = 'Log in | Skill Up Youth'; scrollTo(0, 0); return }
+  $('#home').hidden = !!c || ask || hi || res; view.hidden = !c && !ask && !hi && !res;
+  document.querySelectorAll('#nav a').forEach(a => a.hash == '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (hi) { welcome(); document.title = 'Welcome | Skill Up Youth'; scrollTo(0, 0); return }
+  if (res) { results(); document.title = 'My results | Skill Up Youth'; scrollTo(0, 0); view.focus({ preventScroll: true }); return }
+  if (ask) { board(); if (mem.at && $(`#qc option[value="${mem.at}"]`)) $('#qc').value = mem.at; document.title = 'Questions | Skill Up Youth'; scrollTo(0, 0); view.focus({ preventScroll: true }); return }
+  if (!c) { home(); plan(); if (h == 'courses') $('#courses').scrollIntoView(); else scrollTo(0, 0); document.title = 'Skill Up Youth'; return }
+  let l = c.lessons[n - 1], shut = '';
+  if (l && !isOpen(c, n - 1)) { shut = `Chapter ${n} is still closed. Finish chapter ${next(c) + 1} first.`; l = 0 }
+  if (n == 'final' && !OFFLINE && count(c) < c.lessons.length) shut = 'The final test opens when every chapter has its tick.';
+  if (n == 'final' && !shut) finalTest(c); else l ? lesson(c, n - 1) : course(c);
+  if (shut) { const m = document.createElement('p'); m.className = 'win'; m.setAttribute('role', 'status'); m.textContent = shut; $('.ch + .in').prepend(m) }
+  document.title = (l ? l.t : c.name) + ' | Skill Up Youth';
+  scrollTo(0, 0); view.focus({ preventScroll: true });
+};
+$('#lr').textContent = LAPTOP_RULE;
+if (OFFLINE) $('#dl').hidden = $('#aw').hidden = true;
+$('#get').onclick = async () => { const m = $('#gm'); m.textContent = 'Getting it ready...';
+  if (HOSTED) { const a = document.createElement('a'); a.href = 'offline.html'; a.download = 'Skill Up Youth offline.html'; document.body.append(a); a.click(); a.remove(); m.textContent = 'Look for it in your downloads.'; return }
+  try { const d = window.claude?.use ? await Promise.race([claude.use('downloads'), new Promise(r => setTimeout(r, 8000, null))]) : null;
+    if (!d) throw 0; const r = await fetch('offline.html'); if (!r.ok) throw 0;
+    await d.save({ filename: 'Skill Up Youth offline.html', data: await r.blob() }); m.textContent = 'Look for it in your downloads.' }
+  catch { m.textContent = 'It could not be saved here. Please ask your teacher for the offline file.' } };
+// ---------- Film, menu and scroll scenes ----------
+const film = $('#film'), slow = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
+film.poster = M('hero.webp');
+if (!calm && !slow) { film.src = M(innerWidth > 900 ? 'hero.mp4' : 'hero-small.mp4');
+  new IntersectionObserver(([e]) => e.isIntersecting && !document.hidden ? film.play().catch(() => 0) : film.pause()).observe($('#hero')) }
+$('#pill').innerHTML = COURSES.map(c => `<img src="${M(c.id + '.webp')}" alt="">`).join('');
+$('#run').innerHTML = `<div>${`<span>${COURSES.map(c => `${c.name}<img src="${M(c.id + '.webp')}" alt="" style="background:${c.colour}">`).join('')}</span>`.repeat(2)}</div>`;
+const total = COURSES.reduce((n, c) => n + c.lessons.length, 0), asks = COURSES.reduce((n, c) => n + c.lessons.reduce((m, l) => m + l.q.length, 0), 0);
+$('#nums').innerHTML = [[COURSES.length, 'free courses'], [total, 'chapters, from beginner to advanced'], [asks, 'test questions'], [0, 'rupees to pay']].map(([n, t]) => `<div><b data-n="${n}">${n.toLocaleString('en')}</b><span>${t}</span></div>`).join('');
+const words = $('#say p'); words.childNodes.forEach(n => { const s = document.createElement(n.nodeType == 3 ? 'i' : 'b'); s.style.fontStyle = 'normal'; s.innerHTML = n.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ') + ' '; n.replaceWith(s) });
+const lit = [...words.querySelectorAll('span')];
+document.head.append(Object.assign(document.createElement('style'), { textContent: `div.lf{background-image:url("${M('laptop.webp')}")}div.lf.open{background-position:100% 100%}` }));
+const frame = k => { const i = Math.round(k * 24); $('#lf').style.backgroundPosition = `${i % 5 * 25}% ${Math.floor(i / 5) * 25}%` };
+const clamp = x => Math.min(1, Math.max(0, x));
+if (calm) { lit.forEach(w => w.className = 'on'); frame(1); $('#aw').style.height = 'auto' }
+else {
+  let was = 0, due = 0;
+  const scene = () => { due = 0; const y = scrollY, h = innerHeight; $('#top').classList.toggle('up_', y > was && y > 260); was = y;
+    if ($('#home').hidden) return;
+    $('#hero').style.setProperty('--s', clamp(y / h).toFixed(3));
+    const a = $('#say').getBoundingClientRect(), k = clamp((h * .82 - a.top) / (a.height * .8)); lit.forEach((w, i) => w.classList.toggle('on', i < k * lit.length));
+    const b = $('#aw').getBoundingClientRect(); if (b.top < h && b.bottom > 0) frame(clamp((-b.top + h * .25) / (b.height - h * 1.1)));
+    const c = $('#hc').parentElement.getBoundingClientRect(); $('#hc').style.setProperty('--k', clamp((h - c.top) / (h * .85)).toFixed(3)) };
+  addEventListener('scroll', () => due ||= requestAnimationFrame(scene), { passive: true }); scene();
+  // big numbers count up once
+  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(), bs = [...document.querySelectorAll('#nums b')]; const f = t => { const k = clamp((t - t0) / 1500), z = 1 - (1 - k) ** 3; bs.forEach(b => b.textContent = Math.round(b.dataset.n * z).toLocaleString('en')); if (k < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) }), { threshold: .3 }).observe($('#nums')) }
+// Coloured steps cover the page, the page changes behind them, and they leave.
+const sweep = (box, open, ms = 340) => [...box.children].map((e, i) => e.animate(open ? [{ transform: 'scaleY(0)', transformOrigin: '0 100%' }, { transform: 'scaleY(1)', transformOrigin: '0 100%' }] : [{ transform: 'scaleY(1)', transformOrigin: '0 0' }, { transform: 'scaleY(0)', transformOrigin: '0 0' }], { duration: ms, delay: i * 45, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' }));
+let trip = 0;
+const turnPage = () => { const me = ++trip, s = $('#steps'), menu = $('#menu'); if (location.hash == '#courses' && !$('#home').hidden && !menu.open) return $('#courses').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  if (calm) { if (menu.open) menu.close(); return route() }
+  s.classList.add('on'); sweep(s, true); if (menu.open) menu.close();
+  setTimeout(() => { if (me != trip) return; route(); sweep(s, false, 460); setTimeout(() => me == trip && s.classList.remove('on'), 760) }, 540) };
+$('#mb').onclick = () => { const m = $('#menu'); m.showModal(); if (calm) return m.querySelectorAll('.steps i').forEach(e => e.style.transform = 'none');
+  sweep($('.steps', m), true); m.querySelectorAll('nav a').forEach((a, i) => a.animate([{ opacity: 0, transform: 'perspective(700px) rotateX(-80deg)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 240 + i * 55, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' })) };
+const shutMenu = () => { const m = $('#menu'); if (calm) return m.close(); m.querySelectorAll('nav a').forEach(a => a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' })); sweep($('.steps', m), false, 300); setTimeout(() => { m.close(); m.querySelectorAll('nav a').forEach(a => a.getAnimations().forEach(x => x.cancel())) }, 480) };
+$('#mc').onclick = shutMenu; $('#menu').oncancel = e => { e.preventDefault(); shutMenu() };
+$('#nav').onclick = e => { const a = e.target.closest('a'); if (a && a.hash == location.hash) shutMenu() };
+addEventListener('hashchange', turnPage);
+if (HOSTED) begin(); else route();
+}
+</script>
+</body>
+</html>

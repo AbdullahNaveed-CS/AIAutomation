@@ -1,0 +1,75 @@
+<body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import { T, C, mat, mesh, box, ball, cap, cyl, limb, make, env, tex, rnd, shot, laptop } from './kit.js';
+const W = +new URLSearchParams(location.search).get('w') || 1280, H = Math.round(W * 9 / 16), D = 9, r = make(W, H); r.toneMappingExposure = 1.25;
+const s = new T.Scene, cam = new T.PerspectiveCamera(33, W / H, .1, 300);
+s.background = tex(8, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); [[0, '#040b22'], [.3, '#0b2466'], [.5, '#2f55b8'], [.62, '#a565a0'], [.74, '#ff9a78']].forEach(a => g.addColorStop(...a)); c.fillStyle = g; c.fillRect(0, 0, w, h) });
+s.fog = new T.Fog(0x4a4f94, 24, 105); env(r, s, .16);
+const moon = new T.DirectionalLight(0x9db9ff, 1.5); moon.position.set(-14, 20, 8); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -11, right: 11, top: 11, bottom: -8, far: 60 }); moon.shadow.radius = 5; moon.shadow.bias = -.0006; s.add(moon);
+const rim = new T.DirectionalLight(0xff8a6a, 1.5); rim.position.set(8, 4, -16); s.add(rim);
+// stars and moon
+{ const n = 420, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = rnd(-90, 90); p[i * 3 + 1] = rnd(12, 62); p[i * 3 + 2] = -110 } const g = new T.BufferGeometry; g.setAttribute('position', new T.BufferAttribute(p, 3)); s.add(new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: .8 }))) }
+const mo = new T.Mesh(ball(4.4), new T.MeshBasicMaterial({ color: 0xfff1cf, fog: false })); mo.position.set(-23, 24, -100); s.add(mo);
+const halo = new T.Sprite(new T.SpriteMaterial({ fog: false, transparent: true, depthWrite: false, blending: T.AdditiveBlending, map: tex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, 'rgba(255,236,190,.55)'); g.addColorStop(1, 'rgba(255,236,190,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256) }) })); halo.scale.set(34, 34, 1); halo.position.copy(mo.position); s.add(halo);
+// city: windows go out in the power cut, then come back in a wave
+const towns = []; const wall = [0x24408c, 0x2d4c9c, 0x1d3475, 0x3b4d99, 0x4a4390];
+for (let i = 0; i < 120; i++) { const z = rnd(-78, -13), x = rnd(-1, 1) * (17 - z * .62), w = rnd(2.4, 5), d = rnd(2.4, 4.500), h = rnd(3, 9) + (z < -40 ? rnd(0, 9) : 0) - (z > -24 ? 2.5 : 0);
+  const cols = Math.round(w * 1.3), rows = Math.max(2, Math.round(h * 1.05)), lit = []; for (let k = 0; k < cols * rows; k++) lit.push(rnd() < .62 ? ['#ffd884', '#ffc04d', '#ffe9b8', '#ffb46b'][Math.floor(rnd(0, 4))] : 0);
+  const draw = on => tex(cols * 32, rows * 32, (c, cw, ch) => { c.fillStyle = on ? '#000' : '#fff'; c.fillRect(0, 0, cw, ch); lit.forEach((l, k) => { const X = (k % cols) * 32 + 8, Y = Math.floor(k / cols) * 32 + 6; c.fillStyle = on ? (l || '#000') : '#5b6fae'; c.fillRect(X, Y, 16, 19) }) });
+  const col = wall[Math.floor(rnd(0, 5))], side = new T.MeshStandardMaterial({ color: col, map: draw(0), emissiveMap: draw(1), emissive: 0xffffff, emissiveIntensity: 0, roughness: .9 }), top = new T.MeshStandardMaterial({ color: col, roughness: .9 });
+  const b = new T.Mesh(new T.BoxGeometry(w, h, d), [side, side, top, top, side, side]); b.position.set(x, h / 2 - 8, z); s.add(b); towns.push({ m: side, at: (x + 60) / 120, j: rnd(0, .5) });
+  if (z > -40 && rnd() < .5) { const tk = new T.Mesh(cyl(.5, .5, .9, 20), new T.MeshStandardMaterial({ color: 0x35539f, roughness: .8 })); tk.position.set(x + rnd(-.6, .6), h - 7.5, z); s.add(tk) } }
+// roof
+const roof = new T.Group; s.add(roof);
+const tile = tex(1024, 1024, (c, w) => { c.fillStyle = '#5a4a78'; c.fillRect(0, 0, w, w); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { c.fillStyle = ['#a8688a', '#9d608a', '#b27290', '#a06a94'][(x * 3 + y * 5) % 4]; c.fillRect(x * 128 + 3, y * 128 + 3, 122, 122) } });
+mesh(new T.BoxGeometry(17, 1, 8), new T.MeshStandardMaterial({ map: tile, roughness: .85 }), 2, -.5, .5, roof);
+const par = mat(0x3d5bb5, { roughness: .8 }); mesh(box(17, .85, .4, .08), par, 2, .42, -3.300, roof); mesh(box(.4, .85, 7.5, .08), par, 10.3, .42, .5, roof); mesh(box(17.3, .14, .62, .05), mat(0x6d8be0), 2, .9, -3.3, roof);
+// rug
+const rug = tex(1024, 640, (c, w, h) => { c.fillStyle = '#ff6a55'; c.fillRect(0, 0, w, h); c.lineWidth = 26; c.strokeStyle = '#ffc02e'; c.strokeRect(40, 40, w - 80, h - 80); c.strokeStyle = '#0a2252'; c.lineWidth = 12; c.strokeRect(78, 78, w - 156, h - 156); for (let i = 0; i < 7; i++) { c.save(); c.translate(152 + i * 120, h / 2); c.rotate(Math.PI / 4); c.fillStyle = i % 2 ? '#45cdbd' : '#ffc02e'; c.fillRect(-46, -46, 92, 92); c.fillStyle = '#0a2252'; c.fillRect(-20, -20, 40, 40); c.restore() } });
+mesh(box(6.7, .07, 4, .03), new T.MeshStandardMaterial({ map: rug, roughness: .95 }), 3.1, .035, .7, roof);
+// student
+const kid = (o) => { const g = new T.Group, skin = mat(o.skin, { roughness: .55, clearcoat: .1 }), top = mat(o.top, { roughness: .8, clearcoat: 0 }), leg = mat(o.leg, { roughness: .85, clearcoat: 0 }), hair = mat(o.hair, { roughness: .5 });
+  limb([-.3, .32, 0], [-.95, .3, .85], .24, leg, g); limb([-.95, .3, .85], [.18, .22, 1.05], .2, leg, g); limb([.3, .32, 0], [.95, .3, .85], .24, leg, g); limb([.95, .3, .85], [-.18, .24, .85], .2, leg, g);
+  for (const x of [-.35, .35]) { const f = mesh(cap(.15, .28), mat(o.shoe), x, .2, 1.15, g); f.rotation.z = Math.PI / 2 }
+  const b = new T.Group; g.add(b); mesh(new T.LatheGeometry([[0, .15], [.5, .18], [.58, .45], [.53, .95], [.46, 1.35], [.3, 1.6], [.17, 1.68], [0, 1.7]].map(p => new T.Vector2(...p)), 40), top, 0, 0, 0, b).scale.z = .8;
+  mesh(cyl(.15, .17, .3), skin, 0, 1.75, .02, b);
+  const h = new T.Group; h.position.set(0, 2.3, .06); b.add(h); mesh(ball(.56), skin, 0, 0, 0, h).scale.set(1, 1.05, .97); mesh(ball(.1), skin, 0, -.06, .55, h);
+  for (const x of [-1, 1]) { const e = mesh(ball(.068), new T.MeshPhysicalMaterial({ color: 0x140d18, roughness: .08 }), x * .2, .05, .515, h); e.scale.set(1, 1.25, .5); mesh(ball(.02), new T.MeshBasicMaterial({ color: 0xffffff }), x * .2 + .025, .085, .555, h); mesh(ball(.1), mat(0xff7a6a, { roughness: .9, transparent: true, opacity: .3 }), x * .31, -.13, .425, h).scale.set(1, .7, .3); mesh(ball(.11), skin, x * .56, -.02, 0, h).scale.set(.6, 1, .8);
+    const br = mesh(cap(.02, .13), hair, x * .2, .2, .52, h); br.rotation.z = Math.PI / 2 - x * .16 }
+  const sm = new T.Mesh(new T.TorusGeometry(.12, .021, 10, 30, Math.PI * .8), mat(0x8c2f33)); sm.position.set(0, -.15, .52); sm.rotation.z = Math.PI * 1.1; h.add(sm);
+  if (o.girl) { const c = mesh(new T.SphereGeometry(.625, 40, 28, 0, 6.3, 0, 1.75), hair, 0, .07, -.07, h); c.rotation.x = -.42; mesh(ball(.5), hair, 0, -.18, -.26, h).scale.set(1.15, 1.35, .72); limb([.0, -.1, -.6], [.1, -1.05, -.5], .17, hair, h); mesh(new T.TorusGeometry(.17, .06, 12, 24), mat(C.sun), .03, -.42, -.57, h).rotation.x = 1.5 }
+  else { const c = mesh(new T.SphereGeometry(.615, 40, 28, 0, 6.3, 0, 1.45), hair, 0, .09, -.06, h); c.rotation.x = -.3; for (let i = 0; i < 9; i++) mesh(ball(rnd(.15, .21)), hair, rnd(-.32, .32), rnd(.46, .6), rnd(-.2, .33), h) }
+  g.b = b; g.h = h; g.top = top; g.skin = skin; return g };
+const arm = (g, side, el, ha) => { limb([side * .45, 1.38, .04], el, .155, g.top, g.b); limb(el, ha, .115, g.skin, g.b); mesh(ball(.145), g.skin, ...ha, g.b) };
+const girl = kid({ girl: 1, skin: 0xc98256, top: C.coral, leg: 0x2347a8, hair: 0x1d1220, shoe: C.white }); girl.position.set(1.72, .06, .15); girl.rotation.y = .74; roof.add(girl); arm(girl, 1, [.82, .82, .5], [.5, .72, 1.12]); arm(girl, -1, [-.8, .8, .42], [-.42, .55, .98]);
+const boy = kid({ skin: 0x9a5c3a, top: C.sun, leg: 0x178f84, hair: 0x120c12, shoe: C.coral }); boy.position.set(4.52, .06, .15); boy.rotation.y = -.74; roof.add(boy); arm(boy, -1, [-.84, .95, .55], [-.55, 1.02, 1.12]); arm(boy, 1, [.8, .8, .42], [.44, .55, .98]);
+// laptop on a low table
+mesh(box(2.3, .14, 1.35, .06), mat(0xd98b4a, { roughness: .6 }), 3.12, .56, 1.35, roof); for (const [x, z] of [[-1, -.5], [1, -.5], [-1, .5], [1, .5]]) mesh(cyl(.07, .06, .5), mat(0xb56a32), 3.12 + x, .29, 1.35 + z, roof);
+const scr = tex(700, 440, (c, w, h) => { c.fillStyle = '#eaf6ff'; c.fillRect(0, 0, w, h) });
+const lap = laptop(1.95, scr); lap.scale.setScalar(.47); lap.position.set(3.12, .63, 1.38); lap.rotation.y = Math.PI; roof.add(lap);
+{ const lg = mesh(ball(.12), new T.MeshBasicMaterial({ color: 0x45cdbd, toneMapped: false }), 0, .98, -.06, lap.lid); lg.scale.z = .15 }
+const glow = new T.PointLight(0xbfe4ff, 17, 8, 1.7); glow.position.set(3.12, 1.3, .92); roof.add(glow);
+const spot = new T.PointLight(0xffc98a, 5, 7, 1.8); spot.position.set(-1.2, 1.1, 1.6); roof.add(spot);
+// books, lantern, plants, ball
+[[C.blue, 1.2, .2], [C.mint, 1.05, .17], [C.sun, 1.12, .22], [C.pink, .92, .16]].reduce((y, [c, w, h], i) => { const b = new T.Group; b.position.set(6.05, y + h / 2, 1.75); b.rotation.y = [.2, -.15, .35, .05][i]; roof.add(b); mesh(box(w, h, .8, .03), mat(c), 0, 0, 0, b); mesh(box(w - .06, h - .07, .8, .01), mat(0xfff8ea, { roughness: .9 }), .06, 0, .025, b); return y + h }, .02);
+const lan = new T.Group; lan.position.set(-.55, 0, 1.75); roof.add(lan); mesh(cyl(.34, .38, .14), mat(C.coral), 0, .07, 0, lan); mesh(cyl(.25, .25, .56), new T.MeshPhysicalMaterial({ color: 0xffe2a8, emissive: 0xffa53c, emissiveIntensity: 2.1, roughness: .2 }), 0, .42, 0, lan); mesh(cyl(.3, .34, .13), mat(C.coral), 0, .76, 0, lan); mesh(new T.TorusGeometry(.2, .025, 10, 30, Math.PI), mat(C.sun), 0, .83, 0, lan);
+const plant = (x, z, k, c) => { const g = new T.Group; g.position.set(x, 0, z); g.scale.setScalar(k); roof.add(g); mesh(cyl(.42, .3, .62), mat(c), 0, .31, 0, g); for (let i = 0; i < 15; i++) { const l = mesh(ball(.3), mat([0x2f9e62, 0x3fbf74, 0x24835a][i % 3], { roughness: .7 }), 0, 0, 0, g), a = i * 2.4, R = .16 + (i % 5) * .075; l.scale.set(.3, 1.5, .1); l.position.set(Math.cos(a) * R, 1.0 + rnd(-.1, .22), Math.sin(a) * R); l.rotation.set(Math.sin(a) * .62, -a, -Math.cos(a) * .62) } return g };
+const pl = [plant(8.2, -2.1, 1.35, C.coral), plant(7.0, -2.5, 1, C.sun), plant(-2.2, -2.4, 1.2, C.mint), plant(9.1, -.6, .85, C.sky)];
+// water tank
+{ const t = new T.Group; t.position.set(8.4, .9, -4.2); s.add(t); for (const [x, z] of [[-.9, -.9], [.9, -.9], [-.9, .9], [.9, .9]]) mesh(cyl(.08, .08, 2.4), mat(0x24408c), x, .4, z, t); mesh(cyl(1.3, 1.3, 2, 40), mat(0x2f6fe8, { roughness: .6 }), 0, 2.5, 0, t); for (const y of [1.8, 2.5, 3.2]) { const q = mesh(new T.TorusGeometry(1.31, .06, 10, 50), mat(0x5a8df5), 0, y, 0, t); q.rotation.x = Math.PI / 2 } mesh(new T.SphereGeometry(1.32, 40, 16, 0, 6.3, 0, 1.57), mat(0x2f6fe8, { roughness: .6 }), 0, 3.5, 0, t).scale.y = .32 }
+// string of bulbs
+const bulbs = []; { const a = new T.Vector3(-5.8, 5, -3.2), b = new T.Vector3(9.9, 5.4, -3.2); for (const p of [a, b]) mesh(cyl(.06, .07, p.y), mat(0x16264f), p.x, p.y / 2, p.z, roof); const pt = k => new T.Vector3().lerpVectors(a, b, k).add(new T.Vector3(0, -Math.sin(k * Math.PI) * 1.35, 0)); const cu = new T.CatmullRomCurve3(Array.from({ length: 30 }, (x, i) => pt(i / 29))); roof.add(new T.Mesh(new T.TubeGeometry(cu, 80, .022, 6), mat(0x0a1430)));
+  for (let i = 1; i < 14; i++) { const m = new T.MeshBasicMaterial({ color: 0x222222, toneMapped: false }), p = pt(i / 14), o = new T.Mesh(ball(.13), m); o.position.copy(p).y -= .17; roof.add(o); const h = new T.Sprite(new T.SpriteMaterial({ map: halo.material.map, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); h.scale.setScalar(1.5); h.position.copy(o.position); roof.add(h); bulbs.push({ m, h, c: new T.Color([C.sun, 0xff7a5e, C.mint, C.pink, 0x9fc2ff][i % 5]), at: i / 14 }) } }
+// letters that rise out of the laptop
+const glyph = ['A', '</>', '?', '+', 'B', '{ }', '#', '=', '@'].map((g, i) => { const c = ['#ffc02e', '#5fe3d2', '#ff9fc0', '#ffffff', '#ff8d78'][i % 5], sp = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: tex(256, 160, (x) => { x.font = '900 118px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = c; x.shadowBlur = 26; x.fillStyle = c; x.fillText(g, 128, 84); x.shadowBlur = 0; x.fillText(g, 128, 84) }) })); sp.scale.set(.78, .49, 1); roof.add(sp); return { sp, k: i / 9, a: rnd(0, 6.3) } });
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) };
+const power = (t, at, j) => { const on = 1.5 + at * 2.3 + j, v = sm(on, on + .12, t) * (1 - .8 * (sm(on + .14, on + .18, t) - sm(on + .22, on + .3, t))), cut = 7.0 + j * .5; return v * (1 - sm(cut, cut + .1, t) + .5 * (sm(cut + .16, cut + .2, t) - sm(cut + .28, cut + .34, t))) };
+window.frame = (i, fps = 24) => { const t = (i / fps) % D, a = t / D * Math.PI * 2;
+  cam.position.set(-1.5 + Math.sin(a) * 1.3, 3.5 + Math.cos(a) * .28, 13.2 - Math.sin(a) * .5); cam.lookAt(.55 + Math.sin(a) * .22, 2.35, -1);
+  towns.forEach(b => b.m.emissiveIntensity = 1.75 * power(t, b.at, b.j)); bulbs.forEach(b => { const p = power(t, .35 + b.at * .5, 0); b.m.color.setHex(0x1a2447).lerp(b.c, p); b.h.material.opacity = p * .8; b.h.material.color.copy(b.c) });
+  girl.b.scale.y = 1 + Math.sin(a * 3) * .008; boy.b.scale.y = 1 + Math.sin(a * 3 + 2) * .008; girl.h.rotation.set(.3 + Math.sin(a * 2) * .04, -.2 + Math.sin(a) * .16, .07 * Math.sin(a * 2 + 1)); boy.h.rotation.set(.27 + Math.sin(a * 2 + 2) * .05, .2 - Math.sin(a + 1) * .15, -.07 * Math.sin(a * 2));
+  glow.intensity = 17 + Math.sin(a * 5) * 1.5; pl.forEach((p, k) => p.rotation.z = Math.sin(a * 2 + k) * .02);
+  glyph.forEach(g => { const k = (t / D + g.k) % 1; g.sp.position.set(3.12 + Math.sin(g.a + k * 5) * (.3 + k * .95), 1.6 + k * 4.4, .8 - k * 1.2); g.sp.material.opacity = sm(0, .12, k) * (1 - sm(.62, 1, k)); g.sp.material.rotation = Math.sin(g.a + k * 6) * .25 });
+  r.render(s, cam) };
+window.grab = (i, q) => { frame(i); return shot(r, 'image/jpeg', q || .93) }; frame(0); window.ready = 1;
+</script>

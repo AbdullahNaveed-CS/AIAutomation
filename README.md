@@ -1,8 +1,8 @@
 <p align="center"><img src="pictures/banner.svg" alt="AIAutomation: AI agents and environmental data pipelines, by Abdullah Naveed" width="100%"></p>
 
-**AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, answering patients, handling customer emails and turning raw data into reports. Every system here is an [n8n](https://n8n.io) workflow you can import and run.
+**AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, booking clinic visits, handling customer emails and turning raw data into reports. The automations are [n8n](https://n8n.io) workflows you can import and run.
 
-[Lahore Smoke Watch](#lahore-smoke-watch) · [Other systems](#other-systems) · [Run it yourself](#run-it-yourself) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+[Lahore Smoke Watch](#lahore-smoke-watch) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Run it yourself](#run-the-automations-yourself) · [Limits](#what-it-cannot-do) · [About me](#about-me)
 
 ## Lahore Smoke Watch
 
@@ -37,6 +37,14 @@ The error was **26% lower than the best simple method**. This is one saved run f
 See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
 </tr></table>
 
+## Skill Up Youth
+
+<p align="center"><a href="skill-up-youth"><img src="skill-up-youth/pictures/tour.webp" alt="A tour of the Skill Up Youth website" width="100%"></a></p>
+
+A free learning website for young people without steady internet or electricity. It has five courses, 120 chapters, graded tests and certificates, and an offline copy that opens in a power cut. Students can run Python and build web pages inside it. It is getting ready to launch.
+
+**[See the project and its code](skill-up-youth)**
+
 ## Other systems
 
 <p align="center"><a href="healthcare-ai"><img src="healthcare-ai/pictures/clinic.svg" alt="How the clinic assistant works, from a patient message to a booked visit" width="100%"></a></p>
@@ -50,7 +58,7 @@ See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahor
 | [**Data analyst**](data-and-messaging-agents) | Send a CSV on Telegram and get cleaning, statistics, outliers, a forecast and a report | Telegram, Gmail, JavaScript |
 | [**Chat agent**](data-and-messaging-agents) | Answers questions about a sales sheet. A learning example from a public tutorial. | OpenAI, Sheets |
 
-## Run it yourself
+## Run the automations yourself
 
 1. In n8n, open **Workflows → Import from File** and choose a `.json` file.
 2. Add your own accounts and keys. This project has none inside: look for `YOUR_NASA_FIRMS_MAP_KEY` and `YOUR_NREL_API_KEY`.
@@ -76,6 +84,6 @@ See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahor
 
 ## About me
 
-I am **Abdullah Naveed**, a computer science student from Gujranwala, Pakistan, and the founder of [Skill Up Youth](https://github.com/AbdullahNaveed-CS), an NGO that gives free courses to young people without steady internet or electricity.
+I am **Abdullah Naveed**, a computer science student from Gujranwala, Pakistan, and the founder of [Skill Up Youth](skill-up-youth), an NGO that gives free courses to young people without steady internet or electricity.
 
 Have an idea, or found a mistake? [Open an issue](https://github.com/AbdullahNaveed-CS/AIAutomation/issues).

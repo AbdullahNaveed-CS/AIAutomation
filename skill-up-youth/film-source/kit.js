@@ -1,0 +1,24 @@
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+export { T };
+export const C = { navy: 0x0a2252, ink: 0x08183a, blue: 0x0b5fe0, sky: 0x8db4ff, coral: 0xff6a55, sun: 0xffc02e, mint: 0x45cdbd, pink: 0xff94b8, cream: 0xfff3dc, white: 0xffffff };
+export const mat = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: .48, clearcoat: .25, clearcoatRoughness: .5, ...o });
+export const mesh = (g, m, x = 0, y = 0, z = 0, p) => { const o = new T.Mesh(g, m.isMaterial ? m : mat(m)); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p?.add(o); return o };
+export const box = (w, h, d, r = .06) => new RoundedBoxGeometry(w, h, d, 5, r);
+export const ball = r => new T.SphereGeometry(r, 40, 28);
+export const cap = (r, l) => new T.CapsuleGeometry(r, l, 10, 24);
+export const cyl = (a, b, h, n = 48) => new T.CylinderGeometry(a, b, h, n);
+// a limb from point a to point b
+export const limb = (a, b, r, m, p) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A), o = mesh(cap(r, d.length()), m, 0, 0, 0, p); o.position.copy(A.add(B).multiplyScalar(.5)); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return o };
+export const make = (w, h, alpha) => { const r = new T.WebGLRenderer({ antialias: true, alpha, preserveDrawingBuffer: true }); r.setSize(w, h); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement); return r };
+export const env = (r, s, k) => { const g = new T.PMREMGenerator(r); s.environment = g.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = k };
+export const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t };
+let seed = 7; export const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a) };
+export const shot = (r, type = 'image/png', q = .95) => r.domElement.toDataURL(type, q);
+export const laptop = (open, screen) => { const g = new T.Group, al = mat(0xdfe6f5, { metalness: .55, roughness: .32 }); mesh(box(3, .13, 2, .06), al, 0, .07, 0, g);
+  const kt = tex(900, 560, (c, w, h) => { c.fillStyle = '#cfd8ec'; c.fillRect(0, 0, w, h); c.fillStyle = '#16264f'; for (let y = 0; y < 5; y++) for (let x = 0; x < 13; x++) { c.beginPath(); c.roundRect(40 + x * 63.500, 34 + y * 58, 54, 48, 8); c.fill() } c.fillStyle = '#b9c5df'; c.beginPath(); c.roundRect(290, 352, 320, 180, 16); c.fill() });
+  const k = mesh(new T.PlaneGeometry(2.8, 1.8), new T.MeshStandardMaterial({ map: kt, roughness: .6 }), 0, .142, 0, g); k.rotation.x = -Math.PI / 2; k.castShadow = false;
+  const lid = new T.Group; lid.position.set(0, .13, -.98); g.add(lid); mesh(box(3, 1.95, .09, .045), al, 0, .98, 0, lid);
+  const s = mesh(new T.PlaneGeometry(2.8, 1.74), new T.MeshBasicMaterial({ map: screen, toneMapped: false }), 0, .99, .05, lid); s.castShadow = false;
+  lid.rotation.x = Math.PI / 2 - open; g.lid = lid; g.screen = s; return g };
