@@ -397,7 +397,7 @@
           "parameters": [
             {
               "name": "api_key",
-              "value": "5eIym4Vam0Ob6DD7nEl2nr8fnscB4OnulUQCh3tb"
+              "value": "YOUR_NREL_API_KEY"
             },
             {
               "name": "lat",
