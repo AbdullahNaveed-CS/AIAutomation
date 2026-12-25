@@ -9,7 +9,7 @@ It turns a river forecast into a relief plan with camps, routes, boats and suppl
 > [!WARNING]
 > **Practice data only. Do not use it for a real flood.** The borders, the river line and the total number of people are real. The flood, villages, roads, hospitals, schools and every score are invented. Always follow NDMA and PDMA. In danger in Sindh, call Rescue **1122** or PDMA **1736**.
 
-[See it move](#see-it-move) · [How it works](#how-it-works) · [Start](#start-in-5-minutes) · [Real data](#use-real-data) · [How it decides](#how-it-decides) · [Limits](#what-it-cannot-do-yet)
+**[Open the live demo](https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html)** · [See it move](#see-it-move) · [How it works](#how-it-works) · [Start](#start-in-5-minutes) · [Real data](#use-real-data) · [How it decides](#how-it-decides) · [Limits](#what-it-cannot-do-yet)
 
 ## See it move
 
@@ -93,3 +93,5 @@ Copy `settings/dadu.toml`, for example to `muzaffargarh.toml`. Change the border
 ## Data and thanks
 
 Borders: [geoBoundaries](https://www.geoboundaries.org) (CC BY 4.0). River line: [Natural Earth](https://www.naturalearthdata.com). People: Pakistan census 2023. The downloaders are written for Open-Meteo and GloFAS, UNOSAT flood maps, WorldPop, OpenStreetMap, ESA WorldCover and Copernicus DEM. Water, food and toilets follow the Sphere minimum standards.
+
+[Back to all projects](../README.md)

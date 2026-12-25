@@ -1,5 +1,7 @@
 <p align="center"><img src="pictures/banner.svg" alt="Healthcare AI: prototypes for booking visits and checking healthy habits" width="100%"></p>
 
+# Healthcare AI
+
 > [!IMPORTANT]
 > These are prototypes. They do not diagnose or treat anyone, and they are not ready for real patients. In an emergency, call your local emergency number.
 
@@ -17,8 +19,8 @@ A patient can book a visit on Telegram in their own language, by typing or speak
 
 | File | What it is | Nodes |
 |---|---|---:|
-| `Doctor's appointment agent real.json` | The newer version, for appointments | 47 |
-| `Doctor's appointment agent.json` | The first version, with Gemini | 46 |
+| `Doctor's appointment agent.json` | The newer version, for appointments | 47 |
+| `Doctor's appointment agent (first version).json` | The first version, with Gemini | 46 |
 
 ## BrainGuard AI
 

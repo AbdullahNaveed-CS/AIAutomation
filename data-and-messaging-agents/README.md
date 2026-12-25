@@ -1,5 +1,7 @@
 <p align="center"><img src="pictures/banner.svg" alt="Data and messaging agents: send a file in a chat, get a full report back" width="100%"></p>
 
+# Data and messaging agents
+
 These agents bring data analysis to people who do not use data tools. Send a CSV file on Telegram, and a report comes back in the same chat.
 
 ## Data analyst

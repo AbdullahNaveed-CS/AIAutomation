@@ -1,8 +1,10 @@
 <p align="center"><img src="pictures/banner.svg" alt="Lahore Smoke Watch: a map of 25 cells over Lahore with real PM2.5 readings from 18 November 2026" width="100%"></p>
 
+# Lahore Smoke Watch
+
 Lahore Smoke Watch looks for the **source** of smoke, not only the level. Every hour it joins free satellite, weather and ground data, ranks 25 areas and tells people where to look first.
 
-[Results](#results) · [How it works](#how-it-works) · [Set it up](#set-it-up) · [Limits](#limits) · [Research proposal](Abdullah_Naveed_Research_Proposal_Final.pdf)
+[See it as a web page](https://shiny-gaufre-6596f3.netlify.app/lahore-smoke-watch/index.html) · [Results](#results) · [How it works](#how-it-works) · [Set it up](#set-it-up) · [Limits](#limits) · [Research proposal](Abdullah_Naveed_Research_Proposal_Final.pdf)
 
 ## Results
 

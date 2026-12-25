@@ -1,10 +1,40 @@
-<p align="center"><img src="pictures/banner.svg" alt="AIAutomation: AI agents and environmental data pipelines, by Abdullah Naveed" width="100%"></p>
+<p align="center"><a href="https://shiny-gaufre-6596f3.netlify.app/"><img src="pictures/banner.svg" alt="AIAutomation by Abdullah Naveed: a city by a river at sunset, where every building is one project" width="100%"></a></p>
 
-[![Checks](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml)
+<p align="center">
+<a href="https://shiny-gaufre-6596f3.netlify.app/"><img src="pictures/button-website.svg" alt="Open the live website"></a>
+<a href="https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html"><img src="pictures/button-flood.svg" alt="Try the flood demo"></a>
+<a href="https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html"><img src="pictures/button-course.svg" alt="Start a free course"></a>
+</p>
 
-**AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, planning flood relief, booking clinic visits, handling customer emails and turning raw data into reports. Most of the automations are [n8n](https://n8n.io) workflows you can import and run.
+<p align="center"><a href="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml"><img src="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg" alt="Checks"></a></p>
 
-[Lahore Smoke Watch](#lahore-smoke-watch) · [Flood Decision System](#pakistan-flood-decision-system) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+I build tools that answer a real question in Pakistan. Where is the smoke coming from? Who needs help first in a flood? How can someone learn when the power is off?
+
+The flood and smoke tools show how sure they are, and they leave the last decision to a person.
+
+## Projects
+
+<table>
+<tr><td width="50%" valign="top"><a href="flood-decision-system"><img src="flood-decision-system/pictures/banner.svg" alt="Pakistan Flood Decision System" width="100%"></a><br>Turns a river forecast into a relief plan with camps, routes and boats. <b><a href="https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html">Live demo</a></b></td>
+<td width="50%" valign="top"><a href="lahore-smoke-watch"><img src="lahore-smoke-watch/pictures/banner.svg" alt="Lahore Smoke Watch" width="100%"></a><br>Finds where the smoke in Lahore may come from, every hour. <b><a href="https://shiny-gaufre-6596f3.netlify.app/lahore-smoke-watch/index.html">Results</a></b></td></tr>
+<tr><td valign="top"><a href="solar-automation"><img src="solar-automation/pictures/banner.svg" alt="Solar automation" width="100%"></a><br>Reads customer emails, estimates solar output and books visits.</td>
+<td valign="top"><a href="healthcare-ai"><img src="healthcare-ai/pictures/banner.svg" alt="Healthcare AI" width="100%"></a><br>Books clinic visits by text or voice, in the patient's language.</td></tr>
+<tr><td valign="top"><a href="data-and-messaging-agents"><img src="data-and-messaging-agents/pictures/banner.svg" alt="Data and messaging agents" width="100%"></a><br>Send a CSV on Telegram and get a full report back.</td>
+<td valign="top"><a href="study-abroad-consultancy"><img src="study-abroad-consultancy/pictures/banner.svg" alt="Study abroad consultancy" width="100%"></a><br>Matches students with universities from official US data.</td></tr>
+<tr><td colspan="2" align="center"><a href="skill-up-youth"><img src="skill-up-youth/pictures/tour.webp" alt="Skill Up Youth: two students learn on a rooftop at night" width="70%"></a><br><b>Skill Up Youth:</b> five free courses that also work in a power cut. <b><a href="https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html">Open the website</a></b></td></tr>
+</table>
+
+[Flood system](#pakistan-flood-decision-system) · [Smoke Watch](#lahore-smoke-watch) · [Agents](#ai-agents) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+
+## Pakistan Flood Decision System
+
+<p align="center"><a href="flood-decision-system"><img src="flood-decision-system/pictures/home.webp" alt="A 3D model of Dadu district turns while flood water spreads over it day by day" width="100%"></a></p>
+
+A flood forecast says that water is coming. This system answers the next question: **who needs help first, and how do we reach them?** It finds the people in danger, the roads and hospitals that may be cut off, and plans camps, boats and supplies. Officials get an animated dashboard, and the public gets a simple Urdu page.
+
+It is a prototype for Dadu, Sindh. **The flood shown here is invented for practice.** The borders, the river line and the total number of people are real.
+
+**[Open the live demo](https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html)** · [See the code](flood-decision-system)
 
 ## Lahore Smoke Watch
 
@@ -39,25 +69,7 @@ The error was **26% lower than the best simple method**. This is one saved run f
 See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
 </tr></table>
 
-## Pakistan Flood Decision System
-
-<p align="center"><a href="flood-decision-system"><img src="flood-decision-system/pictures/home.webp" alt="A 3D model of Dadu district turns while flood water spreads over it day by day" width="100%"></a></p>
-
-A flood forecast says that water is coming. This system answers the next question: **who needs help first, and how do we reach them?** It finds the people in danger, the roads and hospitals that may be cut off, and plans camps, boats and supplies. Officials get an animated dashboard, and the public gets a simple Urdu page.
-
-It is a prototype for Dadu, Sindh. **The flood shown here is invented for practice.** The borders, the river line and the total number of people are real.
-
-**[See it move, and see the code](flood-decision-system)**
-
-## Skill Up Youth
-
-<p align="center"><a href="skill-up-youth"><img src="skill-up-youth/pictures/tour.webp" alt="A tour of the Skill Up Youth website" width="100%"></a></p>
-
-A free learning website for young people without steady internet or electricity. It has five courses, 120 chapters, graded tests and certificates, and an offline copy that opens in a power cut. Students can run Python and build web pages inside it. It is getting ready to launch.
-
-**[See the project and its code](skill-up-youth)**
-
-## Other systems
+## AI agents
 
 <p align="center"><a href="healthcare-ai"><img src="healthcare-ai/pictures/clinic.svg" alt="How the clinic assistant works, from a patient message to a booked visit" width="100%"></a></p>
 
@@ -65,14 +77,14 @@ A free learning website for young people without steady internet or electricity.
 |---|---|---|
 | [**Clinic assistant**](healthcare-ai) | Patients send text, voice, photos or PDFs on Telegram. It checks times and books, moves or cancels visits. | Telegram, Gemini, Calendar, Sheets |
 | [**BrainGuard AI**](healthcare-ai) | Turns eight answers about sleep, memory and mood into general advice. Never a diagnosis. | AI agent, Sheets, Gmail |
-| [**Solar company**](business-automation) | Sorts customer emails, estimates solar output and handles bookings (134 nodes) | Gmail, NREL PVWatts, Calendar |
-| [**Study in the US**](business-automation) | Checks a student's details, then finds matching universities, scholarships and visa steps | Forms, US government data, AI agents |
+| [**Solar automation**](solar-automation) | Sorts customer emails, estimates solar output and handles bookings (134 nodes) | Gmail, NREL PVWatts, Calendar |
+| [**Study abroad consultancy**](study-abroad-consultancy) | Checks a student's details, then finds matching universities, scholarships and visa steps | Forms, US government data, AI agents |
 | [**Data analyst**](data-and-messaging-agents) | Send a CSV on Telegram and get cleaning, statistics, outliers, a forecast and a report | Telegram, Gmail, JavaScript |
 | [**Chat agent**](data-and-messaging-agents) | Answers questions about a sales sheet. A learning example from a public tutorial. | OpenAI, Sheets |
 
 ## Quick start
 
-**See something working in one minute, with no keys.** Download the project and open `skill-up-youth/website/offline.html` in a browser. It is the whole learning site in one file.
+**See it working now, with nothing to install.** Open the [live website](https://shiny-gaufre-6596f3.netlify.app/). No internet later? Download the project and open `skill-up-youth/website/offline.html`. It is the whole learning site in one file.
 
 **Run the automations.** You need [Docker](https://docs.docker.com/get-started/get-docker/).
 
@@ -98,11 +110,12 @@ To see results without running anything, open the [saved Lahore data](lahore-smo
 
 | Part | Written as | Place |
 |---|---|---|
-| Automations | n8n workflows (JSON) with JavaScript steps | [`lahore-smoke-watch/workflows`](lahore-smoke-watch/workflows), [`business-automation`](business-automation), [`data-and-messaging-agents`](data-and-messaging-agents), [`healthcare-ai`](healthcare-ai) |
+| Automations | n8n workflows (JSON) with JavaScript steps | [`lahore-smoke-watch/workflows`](lahore-smoke-watch/workflows), [`solar-automation`](solar-automation), [`study-abroad-consultancy`](study-abroad-consultancy), [`data-and-messaging-agents`](data-and-messaging-agents), [`healthcare-ai`](healthcare-ai) |
 | Flood model, planner and server | Python | [`flood-decision-system/flood`](flood-decision-system/flood) |
 | Flood dashboard | HTML, CSS and JavaScript | [`flood-decision-system/website`](flood-decision-system/website) |
 | Learning website | HTML, CSS and JavaScript | [`skill-up-youth/src`](skill-up-youth/src) |
 | Student accounts | PostgreSQL rules for Supabase | [`supabase-setup.sql`](skill-up-youth/supabase-setup.sql) |
+| Portfolio website | HTML and CSS | [`index.html`](index.html) |
 | Site builder and checks | Python | [`build.py`](skill-up-youth/build.py), [`tools/check.py`](tools/check.py) |
 
 GitHub does not count JSON as code, so the language bar does not show the 15 workflows. They are most of the automation work here.

@@ -6,7 +6,7 @@
 
 Skill Up Youth is an NGO in Gujranwala, Pakistan. This is our free learning website for young people who do not have steady internet, steady electricity or money for lessons.
 
-[What students get](#what-students-get) · [How far we are](#how-far-we-are) · [Build the site](#build-the-site) · [Set up login](#set-up-login) · [Safety](#keeping-students-safe)
+**[Open the website](https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html)** · [What students get](#what-students-get) · [How far we are](#how-far-we-are) · [Build the site](#build-the-site) · [Set up login](#set-up-login) · [Safety](#keeping-students-safe)
 
 ## What students get
 
