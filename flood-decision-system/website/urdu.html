@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سیلاب: میرا علاقہ</title><link rel="stylesheet" href="public.css"><style>body{margin:0;background:#fff}</style></head>
+<body><main class="aw" id="aw">صفحہ کھل رہا ہے…</main>
+<noscript><p dir="rtl">مدد کے لیے 1122 یا 1736 پر فون کریں۔</p></noscript>
+<script src="public.js"></script>
+<script>
+/* Light page for slow phones: no map, no fonts to download. The server gives the opened shelters at /public/shelters. */
+(async () => {
+  const el = document.getElementById('aw');
+  try {
+    const P = await (await fetch('data/public.json')).json(); let open = [], notice = null;
+    try { const r = await fetch('/public/shelters'); if (r.ok) open = (await r.json()).map(s => ({ name: s.name, x: (s.x - P.x0) / 1000, y: (s.y - P.y0) / 1000 })); const n = await fetch('/public/notice'); if (n.ok) notice = await n.json(); } catch { }
+    Awam.draw(el, P, open, notice, 0);
+  } catch { el.innerHTML = '<h1>معلومات نہیں کھل سکیں</h1><p>دوبارہ کوشش کریں۔ مدد کے لیے 1122 یا 1736 پر فون کریں۔</p>'; }
+})();
+</script></body></html>
