@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in: flood dashboard</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#24307a;font:17px/1.5 system-ui,sans-serif;color:#161a3a}form{background:#fff;border-radius:22px;padding:28px;width:min(380px,calc(100% - 32px));display:grid;gap:14px;box-sizing:border-box}h1{font-size:26px;margin:0;line-height:1.2}label{display:grid;gap:4px}input,button{font:inherit;min-height:48px;border-radius:12px;border:2px solid #c3c9e6;padding:6px 12px;width:100%;box-sizing:border-box}button{background:#c9341c;border:0;color:#fff;font-weight:700;cursor:pointer}p{margin:0;min-height:1.5em;color:#b92d17}</style></head>
+<body><form id="f"><h1>Pakistan flood dashboard</h1><label>Name<input id="n" autocomplete="username" required></label><label>Password<input id="p" type="password" autocomplete="current-password" required></label><button>Log in</button><p id="m" role="alert"></p><a href="urdu.html">عوام کا صفحہ (اردو)</a></form>
+<script>
+const $ = i => document.getElementById(i);
+$('f').onsubmit = async e => { e.preventDefault(); $('m').textContent = ''; try { const r = await fetch('/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: $('n').value, password: $('p').value }) }); if (r.ok) return location.href = '/'; $('m').textContent = (await r.json()).detail; } catch { $('m').textContent = 'The server does not answer'; } $('p').value = ''; };
+</script></body></html>

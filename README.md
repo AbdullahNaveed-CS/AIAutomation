@@ -2,9 +2,9 @@
 
 [![Checks](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml)
 
-**AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, booking clinic visits, handling customer emails and turning raw data into reports. The automations are [n8n](https://n8n.io) workflows you can import and run.
+**AIAutomation** is where I build automation that does real work: finding where smoke comes from in Lahore, planning flood relief, booking clinic visits, handling customer emails and turning raw data into reports. Most of the automations are [n8n](https://n8n.io) workflows you can import and run.
 
-[Lahore Smoke Watch](#lahore-smoke-watch) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+[Lahore Smoke Watch](#lahore-smoke-watch) · [Flood Decision System](#pakistan-flood-decision-system) · [Skill Up Youth](#skill-up-youth) · [Other systems](#other-systems) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
 
 ## Lahore Smoke Watch
 
@@ -38,6 +38,16 @@ The error was **26% lower than the best simple method**. This is one saved run f
 <b>The pipeline</b> collects, ranks, stores and alerts. If one source fails, it writes that down and carries on.<br><br>
 See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
 </tr></table>
+
+## Pakistan Flood Decision System
+
+<p align="center"><a href="flood-decision-system"><img src="flood-decision-system/pictures/home.webp" alt="A 3D model of Dadu district turns while flood water spreads over it day by day" width="100%"></a></p>
+
+A flood forecast says that water is coming. This system answers the next question: **who needs help first, and how do we reach them?** It finds the people in danger, the roads and hospitals that may be cut off, and plans camps, boats and supplies. Officials get an animated dashboard, and the public gets a simple Urdu page.
+
+It is a prototype for Dadu, Sindh. **The flood shown here is invented for practice.** The borders, the river line and the total number of people are real.
+
+**[See it move, and see the code](flood-decision-system)**
 
 ## Skill Up Youth
 
@@ -89,6 +99,8 @@ To see results without running anything, open the [saved Lahore data](lahore-smo
 | Part | Written as | Place |
 |---|---|---|
 | Automations | n8n workflows (JSON) with JavaScript steps | [`lahore-smoke-watch/workflows`](lahore-smoke-watch/workflows), [`business-automation`](business-automation), [`data-and-messaging-agents`](data-and-messaging-agents), [`healthcare-ai`](healthcare-ai) |
+| Flood model, planner and server | Python | [`flood-decision-system/flood`](flood-decision-system/flood) |
+| Flood dashboard | HTML, CSS and JavaScript | [`flood-decision-system/website`](flood-decision-system/website) |
 | Learning website | HTML, CSS and JavaScript | [`skill-up-youth/src`](skill-up-youth/src) |
 | Student accounts | PostgreSQL rules for Supabase | [`supabase-setup.sql`](skill-up-youth/supabase-setup.sql) |
 | Site builder and checks | Python | [`build.py`](skill-up-youth/build.py), [`tools/check.py`](tools/check.py) |
@@ -99,6 +111,7 @@ GitHub does not count JSON as code, so the language bar does not show the 15 wor
 
 - Causes are **estimates from rules**. In the briefing shown here, 22 of 25 hotspots were "not clear yet". A person must check the place before anyone acts.
 - The forecast result comes from one saved run. It needs a full winter of testing.
+- The flood system has run only with practice data. It must not be used in a real flood.
 - Lahore Smoke Watch is an independent student project, not a government service.
 - The healthcare workflows are prototypes. They do not diagnose, and they need privacy and safety checks before real patients use them.
 

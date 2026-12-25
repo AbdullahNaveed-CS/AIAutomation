@@ -12,7 +12,8 @@ problems = []
 files = [ROOT / f for f in subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if f and (ROOT / f).is_file()]
 name = lambda f: f.relative_to(ROOT).as_posix()
 
-workflows = [f for f in files if f.suffix == '.json']
+# the flood project keeps map data, not workflows, in its JSON files
+workflows = [f for f in files if f.suffix == '.json' and not name(f).startswith('flood-decision-system/')]
 for f in workflows:
     try:
         flow = json.loads(f.read_text(encoding='utf-8'))

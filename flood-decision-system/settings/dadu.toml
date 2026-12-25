@@ -1,0 +1,64 @@
+# Everything that is special about one district. To add a district, copy this file and change it.
+name = "Dadu"
+name_ur = "دادو"
+epsg = 32642                    # map system in metres (UTM zone 42 North)
+borders = "data/base/dadu_tehsils.geojson"
+river = "data/base/dadu_river.geojson"
+test_year = 2022                # this flood year is never shown to the model before the test
+
+[[tehsil]]
+id = "9618217B7115873754530"
+key = "dadu"
+name = "Dadu"
+ur = "دادو"
+people = 508607                 # census 2023
+
+[[tehsil]]
+id = "9618217B70790113171892"
+key = "johi"
+name = "Johi"
+ur = "جوہی"
+people = 333179
+
+[[tehsil]]
+id = "9618217B45890743743061"
+key = "knshah"
+name = "Khairpur Nathan Shah"
+ur = "خیرپور ناتھن شاہ"
+people = 379975
+
+[[tehsil]]
+id = "9618217B39967878013350"
+key = "mehar"
+name = "Mehar"
+ur = "میہڑ"
+people = 520559
+
+[[river_point]]                 # collect.py looks at the squares around it and keeps the one with the most water
+name = "Indus near Dadu"
+lat = 26.80
+lon = 67.98
+
+[help]                          # planning numbers. Water, food and toilets follow the Sphere minimum standards
+water_litres = 15               # per person per day
+food_kcal = 2100
+people_per_toilet = 20
+people_per_tent = 5
+camp_minutes = 90               # longest road trip to a camp
+boat_km = 25                    # longest boat trip
+boat_seats = 20
+boat_kmh = 12
+boat_hours = 10                 # working hours in a day
+move_days = 3                   # days to move everybody
+small_village = 3000            # people
+far_minutes = 30                # from the nearest town with a hospital
+vulnerable_share = 0.19         # children under 5 and people over 65. An estimate: check it with the census
+road_kmh = 25
+main_road_kmh = 50
+fair_share = 0.6                # small, far villages must get at least this share of their fair part of the places
+
+[resources]                     # the starting numbers. The official changes them on the plan screen
+camps = 25
+boats = 150
+tents = 30000
+teams = 30
