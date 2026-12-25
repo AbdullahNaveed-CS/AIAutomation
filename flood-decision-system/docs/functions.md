@@ -13,7 +13,7 @@ Done = built and tested with practice data. Untested = written, but never run wi
 | 7 Field reports | 7.1 report, 7.2 human check, 7.3 join repeats, 7.4 checked road changes the plan | | |
 | 8 Control and safety | 8.1 roles, 8.2 record of actions, 8.3 privacy, 8.4 errors are written down, 8.5 accuracy page | | 8.6 backup |
 
-On claude.ai the login is your claude.ai account: the owner and editors can approve. On your own server the three roles are admin, official and volunteer, and the person who sent a report cannot check it.
+On the shared online dashboard, only the owner and editors can approve. On your own server the three roles are admin, official and volunteer, and the person who sent a report cannot check it.
 
 ## Not proved yet
 - The scores for a real flood year. Practice scores mean nothing for Dadu.

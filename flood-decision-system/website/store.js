@@ -1,4 +1,4 @@
-/* Keeps approvals, reports and the record. On claude.ai they are shared; opened from a folder they stay on this device. */
+/* Keeps approvals, reports and the record. On the shared online dashboard everyone sees them; opened from a folder they stay on this device. */
 const Store = {
   db: null, server: false, edit: false, local: false, me: null, subs: {}, L: {},
   async start() {
