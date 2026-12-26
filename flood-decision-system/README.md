@@ -28,7 +28,7 @@ It turns a river forecast into a relief plan with camps, routes, boats and suppl
 <td width="50%" valign="top"><img src="pictures/losses.webp" alt="Roads, hospitals, schools and farms in danger, with a map"><br><b>What we may lose</b><br>Roads, hospitals, schools and farms, and the places that are cut off.</td>
 </tr><tr>
 <td valign="top"><img src="pictures/trust.webp" alt="Test scores and a map of right and wrong squares"><br><b>Can we trust it</b><br>Floods it found, false alarms, and how old the data is.</td>
-<td valign="top" align="center"><img src="pictures/urdu.webp" alt="The Urdu page on a phone, with a danger level and steps" width="270"><br><b>The Urdu page</b><br>Big words, few choices, and only camps that an official opened.</td>
+<td valign="top"><img src="pictures/water.webp" alt="A map of the district with the places where flood water may go" width="100%"><br><b>Where the water goes</b><br>Seven days on one map, with the land and the people in danger. The public also gets a simple page in their own language.</td>
 </tr></table>
 
 ## How it works

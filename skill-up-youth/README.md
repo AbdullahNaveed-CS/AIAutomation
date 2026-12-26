@@ -28,7 +28,7 @@ The first four courses go from beginner to advanced.
 - **Questions page:** for questions about the courses only.
 - **Offline copy:** one file with all the courses. It works with no internet, but gives no ticks or certificates.
 
-<p align="center"><img src="pictures/phone.jpg" alt="The home page on a phone" width="260"></p>
+<p align="center"><img src="pictures/phone.webp" alt="The website on a phone, moving from the first page to the courses" width="260"></p>
 
 ## How far we are
 

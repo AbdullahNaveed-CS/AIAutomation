@@ -9,7 +9,7 @@ A person gets an EEG report and cannot understand one word of it. This project h
 
 ## See it move
 
-<p align="center"><img src="pictures/tour.webp" alt="A tour: four doors, a turning 3D brain with a result in English and Urdu, brain waves for the doctor, a lesson about neurons, an EEG game and the office" width="100%"></p>
+<p align="center"><img src="pictures/tour.webp" alt="A tour: four doors, a turning 3D brain with the result in simple words, brain waves for the doctor, a lesson about neurons, an EEG game and the office" width="100%"></p>
 
 ## Four doors, one question: who are you?
 

@@ -35,7 +35,7 @@ This is one saved run, from 18 November 2026. You can check it in the [data file
 
 <table><tr>
 <td width="50%" valign="top"><img src="pictures/email.webp" alt="A slow look through the email briefing: air quality now, ranked hotspots, likely causes and a map"></td>
-<td width="50%" valign="top"><img src="email-dashboard-2.png" alt="Second part of the email briefing"></td>
+<td width="50%" valign="top"><img src="pictures/email-2.webp" alt="Second part of the email briefing"></td>
 </tr></table>
 
 ## Set it up

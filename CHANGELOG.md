@@ -5,7 +5,7 @@
 - Added the Seizure finder, with a moving tour. Its code is locked in one encrypted file
 - Redrew the project banners as full scenes, with a brain lab in the city
 - Added rolling numbers, a picture of how every project works, and signals that travel through the diagrams
-- Turned the still flood and email screenshots into moving recordings
+- Turned every still screenshot into a moving recording, all in English
 - Added a live website with every project, and a new moving banner
 - Renamed business automation to solar automation, and gave the study abroad system its own folder
 - Gave the clinic workflow files clearer names
