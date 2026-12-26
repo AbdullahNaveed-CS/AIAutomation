@@ -4,17 +4,21 @@
 <a href="https://shiny-gaufre-6596f3.netlify.app/"><img src="pictures/button-website.svg" alt="Open the live website"></a>
 <a href="https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html"><img src="pictures/button-flood.svg" alt="Try the flood demo"></a>
 <a href="https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html"><img src="pictures/button-course.svg" alt="Start a free course"></a>
+<a href="seizure-finder"><img src="pictures/button-brain.svg" alt="See the brain project"></a>
 </p>
+
+<p align="center"><img src="pictures/numbers.svg" alt="8 projects, 15 automations to import and run, 120 free chapters that work offline, 26 percent less error in one saved smoke forecast test" width="100%"></p>
 
 <p align="center"><a href="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml"><img src="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg" alt="Checks"></a></p>
 
-I build tools that answer a real question in Pakistan. Where is the smoke coming from? Who needs help first in a flood? How can someone learn when the power is off?
+I build tools that answer a real question in Pakistan. Where is the smoke coming from? Who needs help first in a flood? How can someone learn when the power is off? What does this brain test mean?
 
-The flood and smoke tools show how sure they are, and they leave the last decision to a person.
+<p align="center"><img src="pictures/how.svg" alt="Ask a real question, collect open data, test against a simple rule, say how sure it is, and let a person decide" width="100%"></p>
 
 ## Projects
 
 <table>
+<tr><td colspan="2" align="center"><b>New</b><br><a href="seizure-finder"><img src="seizure-finder/pictures/tour.webp" alt="A tour of the Seizure finder: four doors, a turning 3D brain, brain waves and lessons" width="100%"></a><br><b>Seizure finder:</b> explains brain waves in simple Urdu and English, after a doctor has signed. Research with invented data. <b><a href="seizure-finder">See the project</a></b></td></tr>
 <tr><td width="50%" valign="top"><a href="flood-decision-system"><img src="flood-decision-system/pictures/banner.svg" alt="Pakistan Flood Decision System" width="100%"></a><br>Turns a river forecast into a relief plan with camps, routes and boats. <b><a href="https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html">Live demo</a></b></td>
 <td width="50%" valign="top"><a href="lahore-smoke-watch"><img src="lahore-smoke-watch/pictures/banner.svg" alt="Lahore Smoke Watch" width="100%"></a><br>Finds where the smoke in Lahore may come from, every hour. <b><a href="https://shiny-gaufre-6596f3.netlify.app/lahore-smoke-watch/index.html">Results</a></b></td></tr>
 <tr><td valign="top"><a href="solar-automation"><img src="solar-automation/pictures/banner.svg" alt="Solar automation" width="100%"></a><br>Reads customer emails, estimates solar output and books visits.</td>
@@ -24,7 +28,19 @@ The flood and smoke tools show how sure they are, and they leave the last decisi
 <tr><td colspan="2" align="center"><a href="skill-up-youth"><img src="skill-up-youth/pictures/tour.webp" alt="Skill Up Youth: two students learn on a rooftop at night" width="70%"></a><br><b>Skill Up Youth:</b> five free courses that also work in a power cut. <b><a href="https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html">Open the website</a></b></td></tr>
 </table>
 
-[Flood system](#pakistan-flood-decision-system) · [Smoke Watch](#lahore-smoke-watch) · [Agents](#ai-agents) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+[Seizure finder](#seizure-finder) · [Flood system](#pakistan-flood-decision-system) · [Smoke Watch](#lahore-smoke-watch) · [Agents](#ai-agents) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+
+<p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
+
+## Seizure finder
+
+<p align="center"><a href="seizure-finder"><img src="seizure-finder/pictures/banner.svg" alt="Seizure finder: brain waves in simple words, checked by a doctor" width="100%"></a></p>
+
+An EEG is a test of the brain, and its report is hard to read. This website has four doors: patient and family, doctor, student, and office. The software suggests, **the doctor signs, and only then the patient reads the result** in Urdu or English.
+
+<p align="center"><img src="seizure-finder/pictures/flow.svg" alt="File, software, doctor, signature, then patient and family" width="100%"></p>
+
+All waves and people in it are invented. In our own practice test the false-alarm limit held in one group and failed in a new one, and the page says so. The code is locked for now. **[See the project](seizure-finder)**
 
 ## Pakistan Flood Decision System
 
@@ -35,6 +51,8 @@ A flood forecast says that water is coming. This system answers the next questio
 It is a prototype for Dadu, Sindh. **The flood shown here is invented for practice.** The borders, the river line and the total number of people are real.
 
 **[Open the live demo](https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html)** · [See the code](flood-decision-system)
+
+<p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
 
 ## Lahore Smoke Watch
 
@@ -62,12 +80,14 @@ The error was **26% lower than the best simple method**. This is one saved run f
 | 6. Sheets and email | 07:00 and 18:00 | Saves six tables and sends a plain-language summary |
 
 <table><tr>
-<td width="36%" valign="top"><img src="lahore-smoke-watch/email-dashboard-1.png" alt="Email briefing with ranked smoke hotspots, likely causes and a map of the Lahore grid"></td>
-<td valign="top"><img src="lahore-smoke-watch/n8n-workflow.png" alt="The hourly pipeline in n8n: collect open data, rank hotspots, store results and send an alert"><br><br>
+<td width="36%" valign="top"><img src="lahore-smoke-watch/pictures/email.webp" alt="A slow look through the email briefing with ranked smoke hotspots, likely causes and a map of the Lahore grid"></td>
+<td valign="top"><img src="lahore-smoke-watch/pictures/pipeline.webp" alt="A slow look over the hourly pipeline in n8n: collect open data, rank hotspots, store results and send an alert"><br><br>
 <b>The email briefing</b> is written for people who are not scientists. It says what the air is like, where to look first, and how sure the system is.<br><br>
 <b>The pipeline</b> collects, ranks, stores and alerts. If one source fails, it writes that down and carries on.<br><br>
 See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahore-smoke-watch/Abdullah_Naveed_Research_Proposal_Final.pdf">research proposal</a>.</td>
 </tr></table>
+
+<p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
 
 ## AI agents
 
@@ -81,6 +101,8 @@ See the <a href="lahore-smoke-watch">full project page</a> or the <a href="lahor
 | [**Study abroad consultancy**](study-abroad-consultancy) | Checks a student's details, then finds matching universities, scholarships and visa steps | Forms, US government data, AI agents |
 | [**Data analyst**](data-and-messaging-agents) | Send a CSV on Telegram and get cleaning, statistics, outliers, a forecast and a report | Telegram, Gmail, JavaScript |
 | [**Chat agent**](data-and-messaging-agents) | Answers questions about a sales sheet. A learning example from a public tutorial. | OpenAI, Sheets |
+
+<p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
 
 ## Quick start
 
@@ -113,10 +135,11 @@ To see results without running anything, open the [saved Lahore data](lahore-smo
 | Automations | n8n workflows (JSON) with JavaScript steps | [`lahore-smoke-watch/workflows`](lahore-smoke-watch/workflows), [`solar-automation`](solar-automation), [`study-abroad-consultancy`](study-abroad-consultancy), [`data-and-messaging-agents`](data-and-messaging-agents), [`healthcare-ai`](healthcare-ai) |
 | Flood model, planner and server | Python | [`flood-decision-system/flood`](flood-decision-system/flood) |
 | Flood dashboard | HTML, CSS and JavaScript | [`flood-decision-system/website`](flood-decision-system/website) |
+| Seizure finder | HTML, CSS, JavaScript and Python, locked | [`seizure-finder`](seizure-finder) |
 | Learning website | HTML, CSS and JavaScript | [`skill-up-youth/src`](skill-up-youth/src) |
 | Student accounts | PostgreSQL rules for Supabase | [`supabase-setup.sql`](skill-up-youth/supabase-setup.sql) |
 | Portfolio website | HTML and CSS | [`index.html`](index.html) |
-| Site builder and checks | Python | [`build.py`](skill-up-youth/build.py), [`tools/check.py`](tools/check.py) |
+| Site builder, pictures and checks | Python | [`build.py`](skill-up-youth/build.py), [`tools/pictures.py`](tools/pictures.py), [`tools/check.py`](tools/check.py) |
 
 GitHub does not count JSON as code, so the language bar does not show the 15 workflows. They are most of the automation work here.
 
@@ -125,6 +148,7 @@ GitHub does not count JSON as code, so the language bar does not show the 15 wor
 - Causes are **estimates from rules**. In the briefing shown here, 22 of 25 hotspots were "not clear yet". A person must check the place before anyone acts.
 - The forecast result comes from one saved run. It needs a full winter of testing.
 - The flood system has run only with practice data. It must not be used in a real flood.
+- The Seizure finder learned only from invented brain waves. It must not be used for a patient.
 - Lahore Smoke Watch is an independent student project, not a government service.
 - The healthcare workflows are prototypes. They do not diagnose, and they need privacy and safety checks before real patients use them.
 
@@ -133,3 +157,5 @@ GitHub does not count JSON as code, so the language bar does not show the 15 wor
 I am **Abdullah Naveed**, a computer science student from Gujranwala, Pakistan, and the founder of [Skill Up Youth](skill-up-youth), an NGO that gives free courses to young people without steady internet or electricity.
 
 Have an idea, or found a mistake? [Open an issue](https://github.com/AbdullahNaveed-CS/AIAutomation/issues). You can also read [how to help](CONTRIBUTING.md), the [security notes](SECURITY.md) and the [list of changes](CHANGELOG.md).
+
+<p align="center"><img src="pictures/end.svg" alt="The last decision is always yours. Abdullah Naveed, Gujranwala, Pakistan" width="100%"></p>
