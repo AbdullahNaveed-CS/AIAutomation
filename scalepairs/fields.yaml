@@ -1,0 +1,113 @@
+# ScaleCheck - ScalePairs standard record format, version 0.1
+# One agreed set of fields, so that entries from different papers can be compared.
+#
+# evidence: required  -> the value may only be stored with a quote from the source.
+#                        No quote means the field stays empty. Never guessed.
+# evidence: derived   -> computed by us from other fields; the computation is recorded.
+# evidence: none      -> bookkeeping, not a scientific claim.
+
+record_version: 0.1
+
+paper:
+  doi:            {type: string,  evidence: none,     required: false, note: "Empty for a thesis or a direct submission."}
+  identifier:     {type: string,  evidence: none,     required: true,  note: "PMID:..., PMC..., a patent number, a thesis handle, or a URL. Always present, so every entry can be traced."}
+  title:          {type: string,  evidence: none,     required: true}
+  year:           {type: integer, evidence: none,     required: true}
+  source_type:    {type: enum,    evidence: none,     required: true,
+                   values: [journal, preprint, thesis, patent, direct_submission, database]}
+  open_access:    {type: boolean, evidence: none,     required: false}
+  licence:        {type: string,  evidence: none,     required: false, note: "As printed by the publisher, e.g. CC BY, CC BY-NC-ND, or 'all rights reserved'."}
+  text_mining_ok: {type: boolean, evidence: none,     required: true,
+                   note: "False means we store extracted facts and a citation only, never the article text."}
+
+strain:
+  strain_name:      {type: string, evidence: required, required: true}
+  host_species:     {type: enum,   evidence: required, required: true,
+                     values: [Saccharomyces_cerevisiae, Yarrowia_lipolytica, Kluyveromyces_marxianus,
+                              Pichia_pastoris, Rhodotorula_toruloides, other_yeast]}
+  parent_strain:    {type: string, evidence: required, required: false}
+  background:       {type: string, evidence: required, required: false, note: "Genotype of the parent, as printed."}
+
+modification:          # zero or more rows per strain
+  gene:             {type: string, evidence: required, required: true}
+  action:           {type: enum,   evidence: required, required: true,
+                     values: [added, deleted, overexpressed, downregulated, mutated, relocated, unchanged_but_named]}
+  source_organism:  {type: string, evidence: required, required: false}
+  copy_number:      {type: number, evidence: required, required: false}
+  promoter:         {type: string, evidence: required, required: false}
+  integration_site: {type: string, evidence: required, required: false}
+
+run:                   # one row per reported run or condition. A strain with flask and tank data has two rows.
+  target_molecule:      {type: string,  evidence: required, required: true, note: "Must exist in molecules.yaml."}
+  vessel_type:          {type: enum,    evidence: required, required: true,
+                         values: [shake_flask, microtiter_plate, tube, stirred_tank, airlift, bubble_column,
+                                  scale_down_reactor, unspecified]}
+  vessel_volume_l:      {type: number,  evidence: required, required: false, unit: L, note: "Nominal vessel size."}
+  working_volume_l:     {type: number,  evidence: required, required: false, unit: L}
+  scale_class:          {type: enum,    evidence: derived,  required: true,
+                         values: [flask, bench, pilot, industrial, unknown]}
+  mode:                 {type: enum,    evidence: required, required: true,
+                         values: [batch, fed_batch, continuous, repeated_batch, not_stated],
+                         note: "Required since the 28 December audit: the feeding mode is one of the two
+                                variables the whole analysis turns on. 'not_stated' is allowed and needs no
+                                quotation, but it flags the run as unusable for a clean pair."}
+  substrate:            {type: string,  evidence: required, required: false, note: "glucose, sucrose, glycerol, hydrolysate..."}
+  feed_strategy:        {type: string,  evidence: required, required: false}
+  oxygen_regime:        {type: enum,    evidence: required, required: false,
+                         values: [aerobic, microaerobic, anaerobic, oxygen_limited, unspecified]}
+  aeration_vvm:         {type: number,  evidence: required, required: false, unit: vvm}
+  stirring_rpm:         {type: number,  evidence: required, required: false, unit: rpm}
+  do_setpoint_pct:      {type: number,  evidence: required, required: false, unit: "% air saturation"}
+  temperature_c:        {type: number,  evidence: required, required: false, unit: degC}
+  ph:                   {type: number,  evidence: required, required: false}
+  ph_controlled:        {type: boolean, evidence: required, required: false}
+  run_length_h:         {type: number,  evidence: required, required: false, unit: h}
+  titre_g_l:            {type: number,  evidence: required, required: false, unit: g/L,
+                         note: "0 is a real value and must be stored. Empty means not reported."}
+  titre_not_detected:   {type: boolean, evidence: required, required: false,
+                         note: "True when the paper says the product was not detected."}
+  rate_g_l_h:           {type: number,  evidence: required, required: false, unit: g/L/h}
+  yield_g_per_g:        {type: number,  evidence: required, required: false, unit: g/g substrate}
+  yield_pct_theoretical: {type: number,  evidence: derived,  required: false, unit: "%"}
+  outcome:              {type: enum,    evidence: required, required: true,
+                         values: [reported_success, low_yield, no_product, strain_unstable,
+                                  abandoned_at_scale, contaminated_or_failed_run, not_stated]}
+  curator_note:         {type: string,  evidence: none,     required: false,
+                         note: "What the curator still needs to check: a disagreement between abstract and body, a number that exists only in a figure, a missing condition."}
+  outcome_quote:        {type: string,  evidence: required, required: true,
+                         note: "The sentence that justifies the outcome. This is what makes a failure a proper entry."}
+
+reported_value:        # FIX 5. When a paper reports the same field twice with different numbers,
+                       # both are stored. The disagreement is data about how reliable the paper is.
+  table_name:  {type: string,  evidence: none, required: true}
+  row_id:      {type: integer, evidence: none, required: true}
+  field:       {type: string,  evidence: none, required: true}
+  value:       {type: string,  evidence: none, required: true}
+  quote:       {type: string,  evidence: none, required: true}
+  locator:     {type: string,  evidence: none, required: true, note: "abstract / body / Table 2 / Conclusions"}
+
+paper_screen:          # FIX 6. Every paper looked at, kept or rejected, with the reason.
+                       # Without this there is no yield rate, and the yield rate decides the project.
+  identifier:  {type: string,  evidence: none, required: true}
+  title:       {type: string,  evidence: none, required: false}
+  decision:    {type: enum,    evidence: none, required: true,
+                values: [kept_usable_pair, kept_no_pair, rejected]}
+  reason:      {type: enum,    evidence: none, required: true,
+                values: [has_same_mode_pair, pair_but_mode_differs, no_volume_reported,
+                         single_scale_only, no_titre_reported, wrong_molecule, not_yeast,
+                         no_full_text, duplicate_of_other_paper]}
+  note:        {type: string,  evidence: none, required: false}
+
+evidence:              # one row for every value whose field says evidence: required
+  table_name:  {type: string,  evidence: none, required: true}
+  row_id:      {type: integer, evidence: none, required: true}
+  field:       {type: string,  evidence: none, required: true}
+  quote:       {type: string,  evidence: none, required: true, note: "Verbatim, from the source. Max 300 characters."}
+  locator:     {type: string,  evidence: none, required: true, note: "Table 2 / Figure 3B / page 7 / paragraph."}
+
+scale_class_rule:
+  flask:      "working volume < 0.5 L"
+  bench:      "0.5 L to 50 L"
+  pilot:      "above 50 L to 5000 L"
+  industrial: "above 5000 L"
+  unknown:    "no volume reported"

@@ -1,0 +1,321 @@
+{
+ "molecule": "farnesene",
+ "formula": "C15H24",
+ "theoretical_yield_g_per_g": 0.3241,
+ "theoretical_yield_source": "Stoichiometry \"3.5 C6H12O6 -> C15H24 + 6 CO2 + 9 H2O\", labelled \"Chemical limit\", Nature Biotechnology commentary on Meadows et al., https://www.nature.com/articles/nbt.3720.pdf",
+ "runs": [
+  {
+   "id": 1,
+   "strain": "FS18",
+   "host": "Yarrowia_lipolytica",
+   "paper": "Combinatorial engineering of enzyme and pathway for efficient \u03b2-farnesene bioproduction in Yarrowia lipolytica",
+   "identifier": "PMC12657309",
+   "doi": "10.1016/j.synbio.2025.10.016",
+   "year": 2025,
+   "vessel": "shake_flask",
+   "mode": "batch",
+   "scale": "flask",
+   "volume_l": 0.02,
+   "titre": 3.41,
+   "note": "Batch mode. Volume, substrate, temperature and run length come from a summary of Sections 2.4 and 3.5, not from text read word for word.",
+   "evidence": {
+    "mode": {
+     "quote": "batch",
+     "locator": "Section 2.4 (needs confirming)"
+    },
+    "outcome": {
+     "quote": "producing 3.41 g/L \u03b2-farnesene in shake-flask cultures",
+     "locator": "abstract"
+    },
+    "outcome_quote": {
+     "quote": "producing 3.41 g/L \u03b2-farnesene in shake-flask cultures",
+     "locator": "abstract"
+    },
+    "run_length_h": {
+     "quote": "96 h after IPM addition",
+     "locator": "Section 2.4 (needs confirming)"
+    },
+    "substrate": {
+     "quote": "20 g/L glucose",
+     "locator": "Section 2.4 (needs confirming)"
+    },
+    "target_molecule": {
+     "quote": "\u03b2-farnesene in shake-flask cultures",
+     "locator": "abstract"
+    },
+    "temperature_c": {
+     "quote": "30 \u00b0C",
+     "locator": "Section 2.4 (needs confirming)"
+    },
+    "titre_g_l": {
+     "quote": "producing 3.41 g/L \u03b2-farnesene in shake-flask cultures",
+     "locator": "abstract"
+    },
+    "vessel_type": {
+     "quote": "in shake-flask cultures",
+     "locator": "abstract"
+    },
+    "working_volume_l": {
+     "quote": "20 mL minimal salt medium",
+     "locator": "Section 2.4 (needs confirming)"
+    }
+   },
+   "reported": []
+  },
+  {
+   "id": 2,
+   "strain": "FS18",
+   "host": "Yarrowia_lipolytica",
+   "paper": "Combinatorial engineering of enzyme and pathway for efficient \u03b2-farnesene bioproduction in Yarrowia lipolytica",
+   "identifier": "PMC12657309",
+   "doi": "10.1016/j.synbio.2025.10.016",
+   "year": 2025,
+   "vessel": "stirred_tank",
+   "mode": "fed_batch",
+   "scale": "bench",
+   "volume_l": 5.0,
+   "titre": 45.69,
+   "note": "MODE CONFOUNDED with the flask run above: flask was batch, this is fed-batch, so the thirteen-fold gain measures the feeding strategy as much as the vessel. The abstract says 45.69 g/L and the body says 45.96 g/L; both are stored.",
+   "evidence": {
+    "mode": {
+     "quote": "fed-batch",
+     "locator": "Section 2.9 (needs confirming)"
+    },
+    "outcome": {
+     "quote": "the highest concentration reported in Y. lipolytica to date",
+     "locator": "abstract"
+    },
+    "outcome_quote": {
+     "quote": "scale up fermentation in 5 L bioreactors yielded a titer of 45.69 g/L",
+     "locator": "abstract"
+    },
+    "substrate": {
+     "quote": "glucose feed",
+     "locator": "Section 2.9 (needs confirming)"
+    },
+    "target_molecule": {
+     "quote": "\u03b2-farnesene",
+     "locator": "abstract"
+    },
+    "titre_g_l": {
+     "quote": "scale up fermentation in 5 L bioreactors yielded a titer of 45.69 g/L",
+     "locator": "abstract"
+    },
+    "vessel_type": {
+     "quote": "in 5 L bioreactors",
+     "locator": "abstract"
+    },
+    "vessel_volume_l": {
+     "quote": "in 5 L bioreactors",
+     "locator": "abstract"
+    }
+   },
+   "reported": [
+    {
+     "field": "titre_g_l",
+     "value": "45.69",
+     "quote": "yielded a titer of 45.69 g/L",
+     "locator": "abstract"
+    },
+    {
+     "field": "titre_g_l",
+     "value": "45.96",
+     "quote": "reported as 45.96 g/L in the body",
+     "locator": "Section 3.5 and Conclusions"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "strain": "platform strain (name not given on the record page)",
+   "host": "Saccharomyces_cerevisiae",
+   "paper": "Production of farnesene and santalene by Saccharomyces cerevisiae using fed-batch cultivations with RQ-controlled feed",
+   "identifier": "https://research.chalmers.se/en/publication/229618",
+   "doi": null,
+   "year": 2016,
+   "vessel": "shake_flask",
+   "mode": "not_stated",
+   "scale": "unknown",
+   "volume_l": null,
+   "titre": 0.004,
+   "note": "4 mg/L converted to 0.004 g/L. Mode not stated, so this run can never form a clean pair. Vessel size is not on the record page either.",
+   "evidence": {
+    "outcome": {
+     "quote": "maximal final titers of 4mg/L",
+     "locator": "record page summary"
+    },
+    "outcome_quote": {
+     "quote": "maximal final titers of 4mg/L using -farnesene synthase from Malus domestica",
+     "locator": "record page summary"
+    },
+    "target_molecule": {
+     "quote": "farnesene",
+     "locator": "title"
+    },
+    "titre_g_l": {
+     "quote": "maximal final titers of 4mg/L",
+     "locator": "record page summary; 4 mg/L = 0.004 g/L"
+    },
+    "vessel_type": {
+     "quote": "in shake flask cultivation",
+     "locator": "record page summary"
+    }
+   },
+   "reported": []
+  },
+  {
+   "id": 4,
+   "strain": "platform strain (name not given on the record page)",
+   "host": "Saccharomyces_cerevisiae",
+   "paper": "Production of farnesene and santalene by Saccharomyces cerevisiae using fed-batch cultivations with RQ-controlled feed",
+   "identifier": "https://research.chalmers.se/en/publication/229618",
+   "doi": null,
+   "year": 2016,
+   "vessel": "stirred_tank",
+   "mode": "fed_batch",
+   "scale": "unknown",
+   "volume_l": null,
+   "titre": 0.17,
+   "note": "170 mg/L converted to 0.17 g/L. No working volume is given, so the scale is unknown and no pair can be formed.",
+   "evidence": {
+    "mode": {
+     "quote": "fed-batch fermentations",
+     "locator": "record page summary"
+    },
+    "outcome": {
+     "quote": "final titers could be raised up 170mg/L",
+     "locator": "record page summary"
+    },
+    "outcome_quote": {
+     "quote": "final titers could be raised up 170mg/L in fed-batch fermentations",
+     "locator": "record page summary"
+    },
+    "target_molecule": {
+     "quote": "farnesene",
+     "locator": "title"
+    },
+    "titre_g_l": {
+     "quote": "final titers could be raised up 170mg/L",
+     "locator": "record page summary; 170 mg/L = 0.17 g/L"
+    },
+    "vessel_type": {
+     "quote": "fed-batch fermentations with RQ-controlled exponential feeding",
+     "locator": "record page summary"
+    }
+   },
+   "reported": []
+  },
+  {
+   "id": 5,
+   "strain": "Amyris commercial farnesene strain (not named)",
+   "host": "Saccharomyces_cerevisiae",
+   "paper": "From laboratory to wings: Biobased production of farnesene",
+   "identifier": "https://sim.confex.com/sim/2016/webprogram/Paper32910.html",
+   "doi": null,
+   "year": 2016,
+   "vessel": "bubble_column",
+   "mode": "not_stated",
+   "scale": "industrial",
+   "volume_l": 200000.0,
+   "titre": null,
+   "note": "Industrial scale, recorded with NO titre, because this abstract gives none. A 2025 paper's introduction reports 130 g/L for S. cerevisiae farnesene, and the primary source (Meadows et al., Nature 2016) states '>15% farnesene by volume' instead, which cannot be converted to g/L without a density. Both are stored as reported values and neither is used as this run's titre.",
+   "evidence": {
+    "outcome_quote": {
+     "quote": "commercial production scale of 200 m3 bubble column reactors",
+     "locator": "abstract"
+    },
+    "target_molecule": {
+     "quote": "farnesene",
+     "locator": "abstract"
+    },
+    "vessel_type": {
+     "quote": "200 m3 bubble column reactors",
+     "locator": "abstract"
+    },
+    "vessel_volume_l": {
+     "quote": "commercial production scale of 200 m3 bubble column reactors",
+     "locator": "abstract; 200 m3 = 200,000 L"
+    }
+   },
+   "reported": [
+    {
+     "field": "titre_g_l",
+     "value": "130",
+     "quote": "enabled a \u03b2-farnesene titer of 130 g/L after two weeks fermentation",
+     "locator": "PMC12657309 introduction, citing its ref 7 (second-hand)"
+    },
+    {
+     "field": "titre_g_l",
+     "value": ">15% by volume",
+     "quote": "broth that reaches >15% farnesene by volume",
+     "locator": "Meadows et al., Nature 2016, abstract (primary, different unit)"
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "paper_id": 1,
+   "strain_name": "FS18",
+   "target_molecule": "farnesene",
+   "small_run": 1,
+   "large_run": 2,
+   "small_volume_l": 0.02,
+   "large_volume_l": 5.0,
+   "small_vessel": "shake_flask",
+   "large_vessel": "stirred_tank",
+   "small_mode": "batch",
+   "large_mode": "fed_batch",
+   "small_titre": 3.41,
+   "large_titre": 45.69,
+   "small_scale": "flask",
+   "large_scale": "bench",
+   "mode_status": "mode_confounded",
+   "titre_ratio": 13.399
+  }
+ ],
+ "screening": {
+  "papers_examined": 5,
+  "papers_with_usable_pair": 0,
+  "rate": 0.0,
+  "papers_per_pair": null,
+  "by_reason": [
+   {
+    "decision": "rejected",
+    "reason": "no_full_text",
+    "n": 2
+   },
+   {
+    "decision": "kept_no_pair",
+    "reason": "no_titre_reported",
+    "n": 1
+   },
+   {
+    "decision": "kept_no_pair",
+    "reason": "no_volume_reported",
+    "n": 1
+   },
+   {
+    "decision": "kept_no_pair",
+    "reason": "pair_but_mode_differs",
+    "n": 1
+   }
+  ]
+ },
+ "disagreements": [
+  {
+   "table_name": "run",
+   "row_id": 2,
+   "field": "titre_g_l",
+   "n": 2,
+   "vals": "45.69 (abstract) vs 45.96 (Section 3.5 and Conclusions)"
+  },
+  {
+   "table_name": "run",
+   "row_id": 5,
+   "field": "titre_g_l",
+   "n": 2,
+   "vals": "130 (PMC12657309 introduction, citing its ref 7 (second-hand)) vs >15% by volume (Meadows et al., Nature 2016, abstract (primary, different unit))"
+  }
+ ]
+}

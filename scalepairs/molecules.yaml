@@ -1,0 +1,63 @@
+# Target molecules. theoretical_yield_g_per_g is left empty until a source is recorded,
+# because an unsourced number here would silently change every percent-of-maximum in the database.
+molecules:
+  farnesene:
+    formula: C15H24
+    molar_mass_g_per_mol: 204.35
+    # Chemical limit, from the published stoichiometry "3.5 C6H12O6 -> C15H24 + 6 CO2 + 9 H2O":
+    #   204.35 / (3.5 x 180.156) = 0.3241 g farnesene per g glucose.
+    theoretical_yield_g_per_g_glucose: 0.3241
+    theoretical_yield_source: >-
+      Stoichiometry "3.5 C6H12O6 -> C15H24 + 6 CO2 + 9 H2O", labelled "Chemical limit",
+      Nature Biotechnology commentary on Meadows et al., https://www.nature.com/articles/nbt.3720.pdf
+    # The same figure gives a pathway-constrained value for rewired yeast,
+    #   "3.81 C6H12O6 + 1.85 O2 -> C15H24 + 7.85 CO2 + 10.8 H2O" = 0.2977 g/g.
+    # A percent of the chemical limit is therefore optimistic; report which one is used.
+    pathway_yield_g_per_g_glucose: 0.2977
+    pathway_yield_source: >-
+      Same source, equation for rewired yeast.
+  bisabolene:
+    formula: C15H24
+    molar_mass_g_per_mol: 204.35
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  limonene:
+    formula: C10H16
+    molar_mass_g_per_mol: 136.23
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  isoprenol:
+    formula: C5H10O
+    molar_mass_g_per_mol: 86.13
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  isobutanol:
+    formula: C4H10O
+    molar_mass_g_per_mol: 74.12
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  n_butanol:
+    formula: C4H10O
+    molar_mass_g_per_mol: 74.12
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  fatty_alcohols:
+    formula: variable
+    molar_mass_g_per_mol: null
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  free_fatty_acids:
+    formula: variable
+    molar_mass_g_per_mol: null
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  squalene:
+    formula: C30H50
+    molar_mass_g_per_mol: 410.72
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null
+  ethanol:
+    formula: C2H6O
+    molar_mass_g_per_mol: 46.07
+    theoretical_yield_g_per_g_glucose: null
+    theoretical_yield_source: null

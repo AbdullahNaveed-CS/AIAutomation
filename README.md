@@ -18,6 +18,7 @@ I build tools that answer a real question in Pakistan. Where is the smoke coming
 ## Projects
 
 <table>
+<tr><td colspan="2" align="center"><a href="scalepairs"><img src="scalepairs/.github/banner.svg" alt="ScalePairs: a flask is evenly mixed, a 5 litre tank is not" width="100%"></a><br><b>ScalePairs:</b> will a yeast strain that works in a flask still work in a factory tank? Every number one click from the sentence it came from. <b><a href="scalepairs">See the project</a></b></td></tr>
 <tr><td colspan="2" align="center"><b>New</b><br><a href="seizure-finder"><img src="seizure-finder/pictures/tour.webp" alt="A tour of the Seizure finder: four doors, a turning 3D brain, brain waves and lessons" width="100%"></a><br><b>Seizure finder:</b> explains brain waves in simple Urdu and English, after a doctor has signed. Research with invented data. <b><a href="seizure-finder">See the project</a></b></td></tr>
 <tr><td width="50%" valign="top"><a href="flood-decision-system"><img src="flood-decision-system/pictures/banner.svg" alt="Pakistan Flood Decision System" width="100%"></a><br>Turns a river forecast into a relief plan with camps, routes and boats. <b><a href="https://shiny-gaufre-6596f3.netlify.app/flood-decision-system/website/index.html">Live demo</a></b></td>
 <td width="50%" valign="top"><a href="lahore-smoke-watch"><img src="lahore-smoke-watch/pictures/banner.svg" alt="Lahore Smoke Watch" width="100%"></a><br>Finds where the smoke in Lahore may come from, every hour. <b><a href="https://shiny-gaufre-6596f3.netlify.app/lahore-smoke-watch/index.html">Results</a></b></td></tr>
@@ -28,9 +29,21 @@ I build tools that answer a real question in Pakistan. Where is the smoke coming
 <tr><td colspan="2" align="center"><a href="skill-up-youth"><img src="skill-up-youth/pictures/tour.webp" alt="Skill Up Youth: two students learn on a rooftop at night" width="70%"></a><br><b>Skill Up Youth:</b> five free courses that also work in a power cut. <b><a href="https://shiny-gaufre-6596f3.netlify.app/skill-up-youth/website/index.html">Open the website</a></b></td></tr>
 </table>
 
-[Seizure finder](#seizure-finder) · [Flood system](#pakistan-flood-decision-system) · [Smoke Watch](#lahore-smoke-watch) · [Agents](#ai-agents) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
+[ScalePairs](#scalepairs) · [Seizure finder](#seizure-finder) · [Flood system](#pakistan-flood-decision-system) · [Smoke Watch](#lahore-smoke-watch) · [Agents](#ai-agents) · [Quick start](#quick-start) · [Limits](#what-it-cannot-do) · [About me](#about-me)
 
 <p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
+
+<p align="center"><img src="pictures/river.svg" alt="" width="100%"></p>
+
+## ScalePairs
+
+<p align="center"><a href="scalepairs"><img src="scalepairs/.github/banner.svg" alt="A flask is evenly mixed, a 5 litre tank is not" width="100%"></a></p>
+
+A yeast strain is designed in a flask of 20 millilitres, where every cell meets the same sugar. Production happens in a tank where mixing takes minutes, so cells travel through zones of plenty and scarcity, and the fuel-making machinery is often the first thing they abandon. Teams find this out only after the scale-up run.
+
+ScalePairs asks a narrower question than the field usually asks: **do the published pairs even exist?** One rule holds the whole thing together — **a value may only be stored with a quotation from its source.** No quotation, no value, enforced in code.
+
+Of the first five papers read, **none gave a usable pair**, because the feeding strategy changed at the same time as the vessel. That is recorded rather than hidden. **[See the project](scalepairs)**
 
 ## Seizure finder
 

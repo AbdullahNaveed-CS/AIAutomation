@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farnesene — ScalePairs</title>
+<meta name="description" content="Every published farnesene result we can quote, with the sentence it came from.">
+<style>
+@font-face{font-family:Onest;src:url(onest.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#fbfaf7; --panel:#fff; --ink:#15181d; --soft:#5d6472; --line:#e5e3dc;
+  --accent:#0f6f5c; --accent-soft:#e3f1ed; --warn:#8a4b12; --warn-soft:#fbeedd;
+  --mark:#fff2bf; --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101216; --panel:#171a20; --ink:#eef0f3; --soft:#9aa3b2; --line:#272c35;
+  --accent:#5fd0bb; --accent-soft:#12302b; --warn:#f0b878; --warn-soft:#30220f;
+  --mark:#4a3f12;}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font:400 17px/1.6 Onest,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  font-variant-numeric:tabular-nums}
+.w{width:min(760px,100% - 40px);margin-inline:auto}
+header{padding:52px 0 26px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin:10px 0 6px}
+h1 span{color:var(--soft);font-weight:400;font-size:.44em;letter-spacing:0}
+.lede{font-size:19px;color:var(--soft);max-width:54ch}
+.honest{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);
+  border-radius:var(--radius);padding:13px 16px;margin-top:22px;font-size:15px;line-height:1.45}
+.honest b{font-weight:700}
+.stage{margin:26px 0 0;position:relative}
+.stage canvas{width:100%;height:auto;display:block;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line)}
+.stage-cap{display:flex;gap:12px;align-items:baseline;justify-content:space-between;
+  margin-top:10px;color:var(--soft);font-size:14.5px;min-height:1.5em}
+#replay{appearance:none;background:none;border:0;color:var(--accent);font:inherit;font-weight:700;
+  cursor:pointer;padding:2px 0;border-bottom:2px solid transparent}
+#replay:hover{border-bottom-color:var(--accent)}
+#replay:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .34s ease,transform .34s ease}
+.reveal.in{opacity:1;transform:none}
+.track.none .fill{position:absolute;inset:0;width:0;background:var(--accent);opacity:.18;
+  border-radius:8px}
+.track.none{position:relative;overflow:hidden}
+h2{font-size:24px;letter-spacing:-.015em;font-weight:800;margin:46px 0 4px}
+h2+.sub{color:var(--soft);font-size:15.5px;margin-bottom:18px;max-width:58ch}
+section{padding-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.big{font-size:clamp(44px,11vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.unit{font-size:.36em;color:var(--soft);font-weight:600;margin-left:.15em}
+.who{color:var(--soft);font-size:15px;margin-top:8px}
+/* the signature interaction */
+.q{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
+  border-bottom:2px dotted var(--accent);line-height:1.1}
+.q:hover{background:var(--accent-soft)}
+.q:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+.q::after{content:"";display:inline-block;width:.44em;height:.44em;margin-left:.42em;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  transform:translateY(-.18em) rotate(45deg);transition:transform .22s ease}
+.q[aria-expanded=true]::after{transform:translateY(.05em) rotate(-135deg)}
+.ev{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,opacity .3s ease;opacity:0}
+.ev.open{grid-template-rows:1fr;opacity:1}
+.ev>*{overflow:hidden;min-height:0}
+.ev{font-size:16px;letter-spacing:normal;line-height:1.55;font-weight:400;display:block}
+.ev .inner{margin-top:14px;border-left:3px solid var(--accent);padding:12px 0 12px 15px;
+  font-size:15.5px;color:var(--ink)}
+.ev{display:grid}
+.ev mark{background:var(--mark);color:inherit;padding:1px 3px;border-radius:3px;font-weight:700}
+.ev .cite{display:block;margin-top:9px;color:var(--soft);font-size:13.5px}
+.ev .cite a{color:var(--accent)}
+/* ladder */
+.rung{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:9px 0;
+  border-top:1px solid var(--line)}
+.rung:first-of-type{border-top:0}
+.rung .lab{font-size:13.5px;color:var(--soft);font-weight:600}
+.rung .lab b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.track{position:relative;height:38px;border-radius:8px;background:
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100%;
+  border-bottom:1px solid var(--line)}
+.track.none{background:repeating-linear-gradient(135deg,var(--line),var(--line) 5px,transparent 5px,transparent 11px);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:var(--soft);font-size:13.5px;font-weight:600}
+.dot{position:absolute;top:50%;left:var(--x);width:15px;height:15px;border-radius:50%;
+  background:var(--accent);transform:translate(-50%,-50%);opacity:0;
+  animation:pop .3s ease forwards;box-shadow:0 0 0 4px var(--bg)}
+.dot b{position:absolute;left:21px;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font-size:14.5px;font-weight:700;color:var(--ink)}
+.dot.right b{left:auto;right:21px}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.axis{position:relative;height:19px;margin-top:4px;font-size:12px;color:var(--soft)}
+.axis span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
+.axis-note{color:var(--soft);font-size:13px;margin-top:10px}
+@media (prefers-color-scheme:dark){.bar{color:#06100e}}
+.bar-wrap{display:flex;align-items:center;gap:10px}
+.bar.empty{background:repeating-linear-gradient(135deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px);
+  border:2px dashed var(--soft);color:var(--soft);padding:0 9px;font-weight:600}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.bad{background:var(--warn-soft);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);
+  padding:0 10px 8px 0;font-weight:700}
+td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.stat .t{color:var(--soft);font-size:14px;margin-top:2px}
+footer{margin:60px 0 40px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--soft);font-size:14.5px}
+footer a{color:var(--accent)}
+.dl{display:inline-block;margin-top:10px;background:var(--accent);color:var(--bg);font-weight:700;
+  padding:11px 18px;border-radius:11px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+  .dot{opacity:1!important;transform:translate(-50%,-50%)!important}}
+</style></head><body>
+<header class="w">
+  <p class="eyebrow">ScalePairs · molecule</p>
+  <h1>Farnesene <span id="formula"></span></h1>
+  <p class="lede">Every published result we could quote, at every scale, with the sentence it came
+    from. Click any number to see that sentence.</p>
+  <figure class="stage" id="stage">
+    <canvas id="sky" width="1480" height="740" role="img"
+      aria-label="A flask is stirred evenly, so every cell meets the same conditions. The view
+      pulls back and the vessel becomes a 5 litre tank, where the contents break into drifting
+      zones of plenty and scarcity and one cell travels through all of them."></canvas>
+    <figcaption class="stage-cap"><span id="capA"></span><button id="replay" hidden>Play again</button></figcaption>
+  </figure>
+  <p class="honest"><b>!</b><span><b>Read this first.</b> Published results favour successes. A strain
+    that failed in a large tank is rarely written up, so these numbers describe what winning looks
+    like, not what losing looks like.</span></p>
+</header>
+<main class="w">
+  <section><h2>The highest titre we can quote</h2>
+    <p class="sub">Not the highest ever claimed — the highest with a sentence behind it.</p>
+    <div class="card" id="best"></div></section>
+
+  <section><h2>The scale ladder</h2>
+    <p class="sub">Each run is a dot on a logarithmic axis. Drawn as bars, 0.004 g/L would
+      look like a fifth of 3.41 g/L instead of about one eight-hundredth, which would hide the
+      very gap this page exists to show.</p>
+    <div class="card" id="ladder"></div></section>
+
+  <section><h2>The pair, and why it proves less than it looks</h2>
+    <p class="sub">A scale pair is the same strain, the same product, measured small and large.
+      It only measures the vessel if everything else was held still.</p>
+    <div id="pairs"></div></section>
+
+  <section><h2>Where the paper disagrees with itself</h2>
+    <p class="sub">When a paper reports a number twice and the two do not match, both are kept.</p>
+    <div class="card" id="dis"></div></section>
+
+  <section><h2>How much we had to read</h2>
+    <p class="sub">The yield rate decides whether this project is possible. It is published here
+      whatever it says.</p>
+    <div class="grid2" id="screen"></div></section>
+</main>
+<footer class="w">
+  <p id="maxline"></p>
+  <p style="margin-top:10px">Everything on this page comes from <code>farnesene.json</code>, which is
+    generated from the database. No number on this page was typed by hand.</p>
+  <a class="dl" href="farnesene.json" target="_blank" rel="noopener">Open the data</a>
+</footer>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let uid=0;
+const fmt=v=>String(v);   // exactly as stored, so it matches its quotation
+const SCALE={flask:'Flask',bench:'Bench reactor',pilot:'Pilot',industrial:'Industrial',unknown:'Scale not stated'};
+const MODE={batch:'batch',fed_batch:'fed-batch',continuous:'continuous',
+            repeated_batch:'repeated batch',not_stated:'mode not stated'};
+
+/* the signature interaction: a number, and the sentence it came from */
+function split(text, e, run){            // {b: the button, p: the panel}
+  const html = ev(text, e, run);
+  const i = html.indexOf('<span class="ev"');
+  return i<0 ? {b: html, p: ''} : {b: html.slice(0,i), p: html.slice(i)};
+}
+function ev(text, e, run){
+  if(!e) return esc(text);
+  const id='e'+(++uid);
+  let q=esc(e.quote), n=String(text).replace(/[^0-9.]/g,'');
+  if(n && q.includes(n)) q=q.replace(n,'<mark>'+n+'</mark>');
+  const src=run? `${esc(run.paper)} (${esc(run.year)})` : '';
+  const link=run&&run.doi?`https://doi.org/${encodeURIComponent(run.doi)}`
+            :(run&&/^https?:/.test(run.identifier||'')?run.identifier:null);
+  return `<button class="q" aria-expanded="false" aria-controls="${id}">${esc(text)}</button>
+   <span class="ev" id="${id}"><span><span class="inner">“${q}”
+     <span class="cite">${esc(e.locator)} · ${src}
+     ${link?` · <a href="${esc(link)}" rel="noopener">open the source</a>`:''}</span>
+   </span></span></span>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.q'); if(!b) return;
+  const p=document.getElementById(b.getAttribute('aria-controls'));
+  const open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',String(!open)); p.classList.toggle('open',!open);
+});
+
+/* ---------- 1. The opening. Eight seconds, plays once, never loops. ---------- */
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function opening(flaskTitre, tankTitre){
+  const cv=document.getElementById('sky'), g=cv.getContext('2d');
+  const W=cv.width, H=cv.height, DUR=8.0;
+  const css=getComputedStyle(document.body);
+  const INK=css.getPropertyValue('--ink').trim(), SOFT=css.getPropertyValue('--soft').trim();
+  const ACC=css.getPropertyValue('--accent').trim(), LINE=css.getPropertyValue('--line').trim();
+  const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(20261228);
+  const N=190, cells=[];
+  for(let i=0;i<N;i++) cells.push({x:rnd(),y:rnd(),a:rnd()*6.28,s:.25+rnd()*.5,p:rnd()*6.28});
+  const blobs=[]; for(let i=0;i<7;i++) blobs.push({x:rnd(),y:rnd(),r:.17+rnd()*.17,
+    dx:(rnd()-.5)*.045,dy:(rnd()-.5)*.045,rich:i%2===0});
+  const E=x=>x<0?0:x>1?1:x, ease=x=>1-Math.pow(1-E(x),3);
+  const mix=(a,b,t)=>a+(b-a)*t;
+
+  function field(x,y,t,spread){            // 1 = plenty, 0 = scarcity
+    if(spread<=0) return 1;
+    let v=0.5;
+    for(const b of blobs){
+      const bx=b.x+b.dx*t, by=b.y+b.dy*t;
+      const d=Math.hypot(x-bx,y-by)/b.r;
+      if(d<1) v+=(b.rich?1:-1)*(1-d*d)*0.85;
+    }
+    return mix(1, E(v), spread);
+  }
+  function vessel(t){                       // flask -> tank, and the camera pulls back
+    const z=ease((t-1.3)/1.5);              // 0 flask, 1 tank
+    const w=mix(W*0.30, W*0.70, z), h=mix(H*0.46, H*0.80, z);
+    return {cx:W/2, cy:H*0.56, w, h, neck:mix(1,0,z), z};
+  }
+  function drawVessel(v){
+    g.lineWidth=3.5; g.strokeStyle=SOFT; g.globalAlpha=0.55;
+    const x=v.cx-v.w/2, y=v.cy-v.h/2, r=mix(18,14,v.z);
+    g.beginPath();
+    if(v.neck>0.02){                        // a flask: shoulders and a neck
+      const nw=v.w*mix(0.26,0.9,1-v.neck);
+      g.moveTo(v.cx-nw/2, y-v.h*0.18*v.neck);
+      g.lineTo(v.cx-nw/2, y);
+      g.quadraticCurveTo(x, y+v.h*0.10, x, y+v.h*0.40);
+      g.lineTo(x, y+v.h-r); g.quadraticCurveTo(x,y+v.h,x+r,y+v.h);
+      g.lineTo(x+v.w-r,y+v.h); g.quadraticCurveTo(x+v.w,y+v.h,x+v.w,y+v.h-r);
+      g.lineTo(x+v.w, y+v.h*0.40);
+      g.quadraticCurveTo(x+v.w, y+v.h*0.10, v.cx+nw/2, y);
+      g.lineTo(v.cx+nw/2, y-v.h*0.18*v.neck);
+    } else {
+      g.moveTo(x+r,y); g.lineTo(x+v.w-r,y); g.quadraticCurveTo(x+v.w,y,x+v.w,y+r);
+      g.lineTo(x+v.w,y+v.h-r); g.quadraticCurveTo(x+v.w,y+v.h,x+v.w-r,y+v.h);
+      g.lineTo(x+r,y+v.h); g.quadraticCurveTo(x,y+v.h,x,y+v.h-r);
+      g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y);
+    }
+    g.stroke(); g.globalAlpha=1;
+  }
+  function frame(t){
+    g.clearRect(0,0,W,H);
+    const v=vessel(t);
+    const spread=ease((t-2.7)/1.5);         // the even colour breaks apart
+    const stir=Math.min(t,1.4);
+    drawVessel(v);
+    g.save();
+    g.beginPath(); g.rect(v.cx-v.w/2+2, v.cy-v.h/2+2, v.w-4, v.h-4); g.clip();
+    if(spread>0.02){                        // zones of plenty and scarcity
+      for(const b of blobs){
+        const bx=v.cx-v.w/2+(b.x+b.dx*t)*v.w, by=v.cy-v.h/2+(b.y+b.dy*t)*v.h;
+        const rr=b.r*Math.min(v.w,v.h)*1.7;
+        const grd=g.createRadialGradient(bx,by,0,bx,by,rr);
+        const c=b.rich?ACC:SOFT;
+        grd.addColorStop(0, c); grd.addColorStop(1, 'transparent');
+        g.globalAlpha=0.30*spread; g.fillStyle=grd;
+        g.beginPath(); g.arc(bx,by,rr,0,6.283); g.fill();
+      }
+      g.globalAlpha=1;
+    }
+    for(const c of cells){                  // the cells
+      const sw=0.016*Math.sin(t*0.9+c.p);
+      const nx=(c.x+sw*Math.cos(c.a)*stir+1)%1, ny=(c.y+sw*Math.sin(c.a)*stir+1)%1;
+      const f=field(nx,ny,t,spread);
+      const px=v.cx-v.w/2+nx*v.w, py=v.cy-v.h/2+ny*v.h;
+      g.globalAlpha=mix(0.85,0.45+0.5*f,spread);
+      g.fillStyle=f>0.5?ACC:SOFT;
+      g.beginPath(); g.arc(px,py,mix(5.5,4,v.z),0,6.283); g.fill();
+    }
+    g.globalAlpha=1;
+    if(t>4.3){                              // one cell's journey through the zones
+      const k=ease((t-4.3)/1.9), steps=170;
+      g.lineWidth=3; g.strokeStyle=ACC; g.globalAlpha=0.9; g.beginPath();
+      let lx,ly;
+      for(let i=0;i<=steps*k;i++){
+        const u=i/steps;
+        const nx=0.12+0.76*u, ny=0.5+0.33*Math.sin(u*7.5)*Math.cos(u*2.2);
+        const px=v.cx-v.w/2+nx*v.w, py=v.cy-v.h/2+ny*v.h;
+        i===0?g.moveTo(px,py):g.lineTo(px,py); lx=px; ly=py;
+      }
+      g.stroke(); g.globalAlpha=1;
+      if(lx!==undefined){
+        const u=Math.min(k,1), nx=0.12+0.76*u, ny=0.5+0.33*Math.sin(u*7.5)*Math.cos(u*2.2);
+        g.fillStyle=field(nx,ny,t,spread)>0.5?ACC:SOFT;
+        g.beginPath(); g.arc(lx,ly,9,0,6.283); g.fill();
+        g.lineWidth=3; g.strokeStyle=css.getPropertyValue('--panel').trim();
+        g.beginPath(); g.arc(lx,ly,9,0,6.283); g.stroke();
+      }
+    }
+    g.restore();
+    if(t>6.3){                              // end on the two real numbers
+      const a=ease((t-6.3)/0.8);
+      g.globalAlpha=a; g.textAlign='center';
+      g.fillStyle=SOFT; g.font='600 30px Onest,sans-serif';
+      g.fillText('a flask, evenly mixed', W*0.235, H*0.115);
+      g.fillText('a tank, never evenly mixed', W*0.735, H*0.115);
+      g.fillStyle=INK; g.font='800 48px Onest,sans-serif';
+      g.fillText(flaskTitre+' g/L at 0.02 L', W*0.235, H*0.175);
+      g.fillText(tankTitre+' g/L at 5 L', W*0.735, H*0.175);
+      g.globalAlpha=1;
+    }
+  }
+  const cap=document.getElementById('capA'), rp=document.getElementById('replay');
+  function play(){
+    rp.hidden=true;
+    cap.textContent='A flask is stirred evenly. A tank is not.';
+    const t0=performance.now();
+    (function loop(now){
+      const t=(now-t0)/1000;
+      frame(Math.min(t,DUR));
+      if(t<DUR) requestAnimationFrame(loop);
+      else { rp.hidden=false;
+        cap.textContent='Both numbers are real. The feeding also changed between them, which is '
+          +'why this page refuses to call them a scale effect.'; }
+    })(t0);
+  }
+  if(STILL){ frame(DUR); cap.textContent='A flask is stirred evenly. A tank is not. '
+      +'Both numbers are real, and the feeding also changed between them.'; rp.hidden=true; }
+  else play();
+  rp.onclick=play;
+}
+
+/* ---------- reveal once, on scroll ---------- */
+const seen=new WeakSet();
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting && !seen.has(e.target)){ seen.add(e.target); e.target.classList.add('in');
+    if(e.target.dataset.count) countUp(e.target);
+    e.target.querySelectorAll?.('[data-count]').forEach(countUp);
+    if(e.target.dataset.refuse) refuse(e.target);
+    io.unobserve(e.target); }
+}),{threshold:.25});
+function watch(el){ if(STILL){ el.classList.add('in'); if(el.dataset.count) el.textContent=el.dataset.count; }
+  else io.observe(el); }
+function countUp(el){                      // the data arriving, not an effect
+  const to=+el.dataset.count, t0=performance.now(), D=380;
+  (function s(n){ const k=Math.min((n-t0)/D,1);
+    el.textContent=Math.round(to*(1-Math.pow(1-k,3)));
+    if(k<1) requestAnimationFrame(s); else el.textContent=el.dataset.count; })(t0);
+}
+function refuse(el){                       // 5. the refusal: it visibly declines to fill
+  const f=el.querySelector('.fill'); if(!f) return;
+  f.animate([{width:'0%'},{width:'46%'},{width:'46%'},{width:'0%'}],
+    {duration:1100,easing:'cubic-bezier(.2,.7,.3,1)'});
+}
+
+fetch('farnesene.json').then(r=>r.json()).then(d=>{
+  $('#formula').textContent=d.formula||'';
+  const withT=d.runs.filter(r=>r.titre!=null);
+  const best=withT.reduce((a,b)=>b.titre>a.titre?b:a);
+  const flaskRun=d.runs.find(r=>r.scale==='flask'&&r.titre!=null);
+  const tankRun=d.runs.find(r=>r.scale==='bench'&&r.titre!=null);
+  if(flaskRun&&tankRun) opening(fmt(flaskRun.titre), fmt(tankRun.titre));
+
+  const B=split(fmt(best.titre),best.evidence.titre_g_l,best);
+  $('#best').innerHTML=`<div class="big">${B.b}<span class="unit">g/L</span></div>${B.p}
+    <p class="who">Strain ${esc(best.strain)} in <i>${esc(best.host.replace(/_/g,' '))}</i>,
+      ${esc(SCALE[best.scale].toLowerCase())}${best.volume_l?` of ${best.volume_l} L`:''},
+      ${esc(MODE[best.mode])}. ${esc(best.paper)} (${esc(best.year)}).</p>`;
+
+  const DEC=[-3,-2,-1,0,1,2], LO=DEC[0], SPAN=DEC[DEC.length-1]-LO;
+  const pos=v=>((Math.log10(v)-LO)/SPAN*100);
+  const tick=e=>e<0?`0.${'0'.repeat(-e-1)}1`:String(Math.pow(10,e));
+  const order={flask:0,bench:1,pilot:2,industrial:3,unknown:4};
+  $('#ladder').innerHTML=d.runs.slice().sort((a,b)=>order[a.scale]-order[b.scale]).map(r=>{
+    let track;
+    if(r.titre!=null){
+      const x=pos(r.titre);
+      track=`<div class="track"><span class="dot ${x>62?'right':''}" style="--x:${x.toFixed(1)}%">
+        <b>${fmt(r.titre)} g/L</b></span></div>`;
+    } else track='<div class="track none" data-refuse="1"><span class="fill"></span>'
+      +'no titre we could quote</div>';
+    return `<div class="rung reveal"><div class="lab"><b>${esc(SCALE[r.scale])}</b>
+        ${r.volume_l?esc(r.volume_l>=1000?(r.volume_l/1000)+' m³':r.volume_l+' L'):'volume not stated'}
+        · ${esc(MODE[r.mode])}</div>
+      <div>${track}
+        <div style="font-size:13.5px;color:var(--soft);margin-top:5px">
+          ${esc(r.strain)} · ${r.titre!=null?ev('source',r.evidence.titre_g_l,r):ev('what it does say',r.evidence.outcome_quote,r)}
+        </div></div></div>`;
+  }).join('')
+  + `<div class="rung" style="border-top:1px solid var(--line);padding-top:10px">
+       <div class="lab"></div>
+       <div><div class="axis">${DEC.map(e=>
+         `<span style="--x:${(((e-LO)/SPAN)*100).toFixed(1)}%">${tick(e)}</span>`).join('')}</div>
+       <p class="axis-note">Titre, g/L. Each step along the axis is ten times the one before it.</p>
+       </div></div>`;
+
+  $('#pairs').innerHTML=d.pairs.length? d.pairs.map(p=>{
+    const bad=p.mode_status!=='same_mode';
+    return `<div class="card reveal"><p><span class="pill ${bad?'bad':''}">${
+      p.mode_status==='same_mode'?'✓ same mode — usable':
+      p.mode_status==='mode_confounded'?'✗ mode confounded — not usable as a scale effect':
+      '? mode unknown — not usable'}</span></p>
+      <p style="margin-top:12px;font-size:18px"><b>${esc(p.strain_name)}</b>:
+        ${p.small_volume_l} L (${esc(MODE[p.small_mode])}) → ${p.large_volume_l} L
+        (${esc(MODE[p.large_mode])}), titre ×${p.titre_ratio}</p>
+      <p class="who" style="margin-top:10px">${bad?
+        'The flask ran in batch mode and the tank in fed-batch, so sugar was fed in slowly for days in '+
+        'one and not the other. This comparison measures the feeding strategy at least as much as the '+
+        'vessel size, and the database refuses to count it as evidence of a scale effect.'
+        :'Both runs used the same feeding mode, so the difference can be attributed to scale.'}</p>
+      </div>`}).join('')
+   : '<div class="card">No pairs yet.</div>';
+
+  $('#dis').innerHTML=d.disagreements.length?`<table><tr><th>What</th><th>The two reported values</th></tr>
+    ${d.disagreements.map(x=>`<tr><td>${esc(x.field)}</td><td>${esc(x.vals)}</td></tr>`).join('')}</table>`
+    :'<p class="who">None found yet.</p>';
+
+  const s=d.screening;
+  $('#screen').innerHTML=`
+    <div class="stat reveal"><div class="n" data-count="${s.papers_examined}">0</div>
+      <div class="t">papers examined</div></div>
+    <div class="stat reveal"><div class="n" data-count="${s.papers_with_usable_pair}">0</div>
+      <div class="t">gave a usable same-mode pair</div></div>
+    <div class="stat reveal"><div class="n"><span data-count="${(s.rate*100).toFixed(0)}">0</span>%</div>
+      <div class="t">yield rate so far</div></div>`
+    + `<div class="stat reveal" style="grid-column:1/-1"><div class="t" style="margin:0 0 8px">
+        Why the others could not be used</div><table>${s.by_reason.map(b=>
+        `<tr><td>${esc(b.reason.replace(/_/g,' '))}</td><td style="text-align:right">${b.n}</td></tr>`
+        ).join('')}</table></div>`;
+
+  document.querySelectorAll('.reveal').forEach(watch);
+  document.querySelectorAll('[data-count]').forEach(el=>{ if(!el.closest('.reveal')) watch(el);
+    else if(STILL) el.textContent=el.dataset.count; });
+  document.querySelectorAll('[data-refuse]').forEach(el=>{ if(!STILL) io.observe(el); });
+
+  $('#maxline').innerHTML='Theoretical maximum used on this site: '+
+    `<b>${d.theoretical_yield_g_per_g} g farnesene per g glucose</b> — `+
+    ev('where this comes from', {quote:d.theoretical_yield_source, locator:'recorded in molecules.yaml'});
+});
+</script></body></html>

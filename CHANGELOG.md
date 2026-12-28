@@ -2,6 +2,8 @@
 
 ## Next version
 
+- Added ScalePairs: a database that refuses any value without a quotation from its source, a counter for scale pairs, a curator page and an animated public page for farnesene
+- Recorded the honest finding that none of the first five papers gave a usable scale pair, because the feeding mode changed with the vessel
 - Added the Seizure finder, with a moving tour. Its code is locked in one encrypted file
 - Redrew the project banners as full scenes, with a brain lab in the city
 - Added rolling numbers, a picture of how every project works, and signals that travel through the diagrams

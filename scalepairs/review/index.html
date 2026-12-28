@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ScalePairs review</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:15px/1.5 ui-sans-serif,system-ui,sans-serif;background:#f4f6fb;color:#121a2b}
+header{background:#101a33;color:#fff;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:4}
+header b{font-size:17px}.grow{flex:1}.pill{background:#24375f;padding:5px 11px;border-radius:99px;font-size:13px}
+main{max-width:1100px;margin:18px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px #0a194208;margin-bottom:16px}
+h2{font-size:17px;margin-bottom:2px}.src{color:#5a678a;font-size:13px;margin-bottom:14px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+th{text-align:left;color:#5a678a;font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid #e3e8f2}
+td{padding:7px 8px;border-bottom:1px solid #f0f3f9;vertical-align:top}
+.note td{background:#fbfcff}.note .q{color:#5a678a}
+td.f{font-weight:600;word-break:break-word}td.v{word-break:break-word}
+td.q{color:#2d3c5e}.q i{font-style:normal;background:#fff7d6;padding:1px 3px;border-radius:3px}
+.loc{color:#8a94ab;font-size:12px;word-break:break-word}
+.noq{color:#b23a2b;font-weight:600}
+.derived{color:#5a678a;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.ok{background:#0d6b5f;color:#fff}.fix{background:#d9a400;color:#121a2b}.no{background:#b23a2b;color:#fff}
+.ghost{background:#e7ecf7;color:#121a2b}
+.done{opacity:.45}.badge{font-size:12px;padding:3px 9px;border-radius:99px;background:#e7ecf7;color:#36446a}
+.warn{background:#fff3f1;border-left:4px solid #b23a2b;padding:10px 12px;border-radius:8px;margin-top:12px;font-size:13.5px}
+input[type=text]{font:inherit;padding:8px 10px;border:1px solid #c7d0e3;border-radius:8px;width:160px}
+footer{color:#5a678a;font-size:13px;text-align:center;padding:24px}
+</style></head><body>
+<header><b>ScalePairs review</b>
+<span class="pill" id="left">loading…</span>
+<span class="pill" id="rate"></span><span class="grow"></span>
+<input type="text" id="who" placeholder="your name"><button class="ghost" id="dl">Show decisions</button><button class="ghost" id="clr">Start again</button></header>
+<main id="m"></main>
+<div id="outbox" style="display:none;max-width:1100px;margin:0 auto 24px;padding:0 16px"><div class="card"><h2>Your decisions</h2><div class="src">Copy this and give it to the pipeline, or press Copy.</div><textarea id="json" readonly style="width:100%;height:190px;font:13px ui-monospace,monospace;border:1px solid #c7d0e3;border-radius:10px;padding:10px"></textarea><div class="row"><button class="ok" id="cp">Copy</button></div></div></div>
+<footer>No machine-read entry is published until a person confirms it here.</footer>
+<script>
+const $=s=>document.querySelector(s), T={};
+const STORE='scalepairs-review-v1';
+let out=[]; try{ out=JSON.parse(localStorage.getItem(STORE)||'[]') }catch{}
+const save=()=>{ try{ localStorage.setItem(STORE, JSON.stringify(out)) }catch{} };
+let entries=[];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function markQuote(q,v){ // show where the number appears in the quote
+  if(v===null||v===undefined) return esc(q);
+  const s=String(v).replace(/\.0$/,''); const i=q.indexOf(s);
+  return i<0?esc(q):esc(q.slice(0,i))+'<i>'+esc(q.slice(i,i+s.length))+'</i>'+esc(q.slice(i+s.length));
+}
+function card(e,n){
+  const say=f=>f.quote?markQuote(f.quote,f.value)
+      :f.evidence==='derived'?'<span class="derived">computed by ScalePairs from the fields above</span>'
+      :f.evidence==='none'?'<span class="derived">a note from the curator, not a claim from the paper</span>'
+      :'<span class="noq">no quote — this value must not be published</span>';
+  const rows=e.fields.map(f=>`<tr class="${f.evidence==='none'?'note':''}"><td class="f">${esc(f.field)}</td>
+    <td class="v">${esc(f.value)}</td><td class="q">${say(f)}</td>
+    <td class="loc">${esc(f.locator||'')}</td></tr>`).join('');
+  return `<div class="card" id="c${n}"><h2>${esc(e.title)}</h2>
+   <div class="src">${esc(e.identifier)}${e.doi?' · '+esc(e.doi):''} · ${esc(e.year)} · ${esc(e.source_type)}
+     ${e.open_access?'<span class="badge">open access</span>':'<span class="badge">not open access — facts only</span>'}</div>
+   <table><colgroup><col style="width:21%"><col style="width:16%"><col style="width:45%"><col style="width:18%"></colgroup><tr><th>Field</th><th>Value</th><th>Quotation from the source</th><th>Where</th></tr>${rows}</table>
+   ${e.notes?`<div class="warn"><b>The reader said:</b> ${esc(e.notes)}</div>`:''}
+   <div class="row"><button class="ok" data-d="confirmed" data-n="${n}">Confirm</button>
+    <button class="fix" data-d="corrected" data-n="${n}">I corrected it</button>
+    <button class="no" data-d="rejected" data-n="${n}">Reject</button>
+    <span class="loc" id="t${n}"></span></div></div>`;
+}
+function tick(){ entries.forEach((_,n)=>{ if(T[n]&&!T[n].end){
+  const s=Math.round((Date.now()-T[n].start)/1000); const el=$('#t'+n); if(el) el.textContent=`open ${s}s`; }});}
+function stats(){
+  const d=out.length, mins=out.reduce((a,b)=>a+b.minutes,0);
+  $('#left').textContent=`${entries.length-d} of ${entries.length} left to check`;
+  $('#rate').textContent=d?`${(mins/d).toFixed(1)} min per entry so far`:'';
+}
+fetch('entries.json').then(r=>r.json()).then(j=>{
+  entries=j; $('#m').innerHTML=j.map(card).join(''); 
+  entries.forEach((_,n)=>T[n]={start:Date.now()});
+  // restore decisions made before a refresh
+  out.forEach(o=>{ const n=entries.findIndex(e=>e.run_key===o.run_key);
+    if(n>=0 && !T[n].end){ T[n].end=Date.now(); const c=$('#c'+n);
+      if(c){ c.classList.add('done'); $('#t'+n).textContent='decided earlier: '+o.decision; } } });
+  if(out.length) $('#who').value = out[out.length-1].reviewer||'';
+  stats(); setInterval(tick,1000);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]'); if(!b) return;
+  const n=+b.dataset.n; if(T[n].end) return;
+  T[n].end=Date.now();
+  out.push({identifier:entries[n].identifier, run_key:entries[n].run_key, decision:b.dataset.d,
+            minutes:+(((T[n].end-T[n].start)/60000).toFixed(2)), reviewer:$('#who').value||'unnamed'});
+  save();
+  $('#c'+n).classList.add('done'); $('#t'+n).textContent='decided'; stats();
+});
+$('#dl').onclick=()=>{
+  $('#outbox').style.display='block';
+  $('#json').value=JSON.stringify(out,null,1);
+  $('#outbox').scrollIntoView({behavior:'smooth'});
+};
+$('#clr').onclick=()=>{ if(confirm('Forget every decision saved on this device?')){
+  out=[]; save(); location.reload(); } };
+$('#cp').onclick=async e=>{
+  const t=$('#json'); let ok=false;
+  try{ await navigator.clipboard.writeText(t.value); ok=true }catch{ t.focus(); t.select();
+       try{ ok=document.execCommand('copy') }catch{} }
+  e.target.textContent = ok ? 'Copied' : 'Press and hold to copy';
+};
+</script></body></html>
