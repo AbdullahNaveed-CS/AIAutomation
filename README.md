@@ -13,6 +13,18 @@
 
 I build tools that answer a real question in Pakistan. Where is the smoke coming from? Who needs help first in a flood? How can someone learn when the power is off? What does this brain test mean?
 
+<p align="center"><img src="pictures/projects-city.svg" alt="Abdullah Naveed: nine projects, drawn as a city where the lights come on one by one" width="100%"></p>
+
+## How I build
+
+**Say what it cannot do.** Every project here carries its own limits in writing — which data is invented for practice, where a model failed, what a number does not prove. A tool that hides its limits is not finished, it is only confident.
+
+**A claim needs its source.** In [ScalePairs](scalepairs) this is enforced by the code itself: offer the database a measurement with no quotation from the paper and it raises an error instead of storing it.
+
+**A person decides.** The software suggests. The doctor signs the EEG report. The official chooses the relief camp. The last decision is never the machine's.
+
+**It has to work in a power cut.** [Skill Up Youth](skill-up-youth) runs offline, because that is the week a student actually has time to study.
+
 <p align="center"><img src="pictures/how.svg" alt="Ask a real question, collect open data, test against a simple rule, say how sure it is, and let a person decide" width="100%"></p>
 
 ## Projects
