@@ -49,13 +49,13 @@ I build tools that answer a real question in Pakistan. Where is the smoke coming
 
 ## ScalePairs
 
-<p align="center"><a href="scalepairs"><img src="scalepairs/.github/banner.svg" alt="A flask is evenly mixed, a 5 litre tank is not" width="100%"></a></p>
+A yeast strain is designed in a flask of 20 millilitres, where every cell meets the same sugar. Production happens in a tank where mixing takes minutes, so cells travel through zones of plenty and scarcity, and the fuel-making machinery is often the first thing they abandon. Teams find this out only after the scale-up run, which costs months.
 
-A yeast strain is designed in a flask of 20 millilitres, where every cell meets the same sugar. Production happens in a tank where mixing takes minutes, so cells travel through zones of plenty and scarcity, and the fuel-making machinery is often the first thing they abandon. Teams find this out only after the scale-up run.
+ScalePairs asks a narrower question than the field usually asks: **do the published pairs even exist?** One rule holds the whole thing together — **a value may only be stored with a quotation from its source.** No quotation, no value, refused by the code itself.
 
-ScalePairs asks a narrower question than the field usually asks: **do the published pairs even exist?** One rule holds the whole thing together — **a value may only be stored with a quotation from its source.** No quotation, no value, enforced in code.
+<p align="center"><a href="scalepairs"><img src="scalepairs/results/scale_pair_funnel.png" alt="Of 11,110 published results, 247 are candidate scale pairs on volume alone, and none records the feeding mode" width="100%"></a></p>
 
-Of the first five papers read, **none gave a usable pair**, because the feeding strategy changed at the same time as the vessel. That is recorded rather than hidden. **[See the project](scalepairs)**
+All 11,110 published results in the open ImpactDB were counted on 28 December 2026. **247** are candidate scale pairs. **None** of them records the feeding mode, so **none can be confirmed** — a flask run in batch against a tank run fed-batch measures the feeding strategy, not the vessel. That turns an open-ended project into a bounded one: 247 pairs in 179 papers, one fact to read from each. **[See the project](scalepairs)**
 
 ## Seizure finder
 
