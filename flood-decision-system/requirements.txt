@@ -10,7 +10,7 @@ rasterio
 requests
 scikit-learn
 scipy
-shapely>=2
+shapely>=2.2.0
 sqlalchemy>=2
 uvicorn
 xgboost
