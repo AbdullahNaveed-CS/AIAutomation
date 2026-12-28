@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/AbdullahNaveed-CS/AIAutomation/security/advisories/new
+    about: Please report it privately here, not as a public issue.
+  - name: See the projects running
+    url: https://shiny-gaufre-6596f3.netlify.app/
+    about: The live website, with the flood demo and the free courses.

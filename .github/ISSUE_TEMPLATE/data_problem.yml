@@ -1,0 +1,34 @@
+name: A number or a source is wrong
+description: A published value, a quotation, or a limit stated in the project does not match its source
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project's one rule is that **a value may only be stored with a quotation from its
+        source**. If a number here does not match its source, that is the most serious kind of
+        problem this repository can have. Thank you for checking.
+  - type: input
+    id: value
+    attributes:
+      label: Which value is wrong?
+      placeholder: "45.69 g/L, run 2, farnesene page"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: What does the source actually say?
+      placeholder: "The paper's body says 45.96 g/L"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is that source? (DOI, link, or page number)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else worth knowing

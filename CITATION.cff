@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "AIAutomation: open tools that answer a real question in Pakistan"
+message: "If you use this software or its data, please cite it."
+type: software
+authors:
+  - given-names: Abdullah
+    family-names: Naveed
+    affiliation: "Computer science student, Gujranwala, Pakistan"
+    orcid: ""
+repository-code: "https://github.com/AbdullahNaveed-CS/AIAutomation"
+url: "https://shiny-gaufre-6596f3.netlify.app/"
+abstract: >-
+  Nine open projects that answer a question somebody actually has: where the
+  smoke in Lahore comes from, who needs help first in a flood, what an EEG
+  report means in plain Urdu, whether a published yeast scale-up pair even
+  exists. Every project states in writing what it cannot do, which data is
+  invented for practice, and where a model failed.
+keywords:
+  - open data
+  - environmental monitoring
+  - disaster response
+  - bioproduction
+  - scale-up
+  - reproducible research
+  - Pakistan
+license: Apache-2.0
+date-released: 2026-12-28

@@ -1,0 +1,52 @@
+name: Something is wrong
+description: A number looks wrong, a page will not load, or the code stops with an error
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Please write in simple English or Urdu — both are fine.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Which project?
+      options:
+        - ScalePairs (yeast scale-up)
+        - Seizure finder (EEG)
+        - Pakistan Flood Decision System
+        - Lahore Smoke Watch
+        - Skill Up Youth
+        - Solar automation
+        - Healthcare AI
+        - Data and messaging agents
+        - Study abroad consultancy
+        - The website or this repository itself
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see? Paste the error message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it myself?
+      description: The commands you ran, or the buttons you pressed, in order.
+      placeholder: |
+        1. python3 scalepairs/data/seed_farnesene.py
+        2. Looked at the titre column
+        3. It showed ...
+  - type: input
+    id: where
+    attributes:
+      label: Where were you running it?
+      placeholder: "Windows 11, Python 3.12 — or: Chrome on an Android phone"

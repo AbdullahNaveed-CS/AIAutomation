@@ -9,7 +9,7 @@
 
 <p align="center"><img src="pictures/numbers.svg" alt="8 projects, 15 automations to import and run, 120 free chapters that work offline, 26 percent less error in one saved smoke forecast test" width="100%"></p>
 
-<p align="center"><a href="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml"><img src="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg" alt="Checks"></a></p>
+<p align="center"><a href="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml"><img src="https://github.com/AbdullahNaveed-CS/AIAutomation/actions/workflows/checks.yml/badge.svg" alt="Checks"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-0f6f5c?style=flat-square" alt="Apache 2.0 licence"></a> <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code%20of%20conduct-be%20kind-5d6472?style=flat-square" alt="Code of conduct"></a> <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-5d6472?style=flat-square" alt="How to cite"></a></p>
 
 I build tools that answer a real question in Pakistan. Where is the smoke coming from? Who needs help first in a flood? How can someone learn when the power is off? What does this brain test mean?
 
@@ -176,6 +176,26 @@ GitHub does not count JSON as code, so the language bar does not show the 15 wor
 - The Seizure finder learned only from invented brain waves. It must not be used for a patient.
 - Lahore Smoke Watch is an independent student project, not a government service.
 - The healthcare workflows are prototypes. They do not diagnose, and they need privacy and safety checks before real patients use them.
+
+## Using this work
+
+This repository is licensed under the **[Apache License 2.0](LICENSE)**. You may use,
+change and build on anything here, including commercially, as long as my name stays with
+it. There is no warranty: read [what it cannot do](#what-it-cannot-do) before trusting any
+number from it in a real decision.
+
+If this work helps your research or your report, please cite it. GitHub reads
+[`CITATION.cff`](CITATION.cff), so the **Cite this repository** button on the right of this
+page gives you a ready reference in BibTeX or APA.
+
+Open data used by these projects stays under its own terms, named in each project.
+
+| | |
+|---|---|
+| Help with the code | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| How we treat each other | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| Report something unsafe, privately | [SECURITY.md](SECURITY.md) |
+| What changed, and when | [CHANGELOG.md](CHANGELOG.md) |
 
 ## About me
 

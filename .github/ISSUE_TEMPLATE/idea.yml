@@ -1,0 +1,21 @@
+name: An idea
+description: Something this project could do, or a question it could answer
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What question would this answer?
+      description: Start with the question a real person has, not with the feature.
+      placeholder: "A relief officer cannot tell which road floods first, so ..."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you think would help?
+  - type: textarea
+    id: data
+    attributes:
+      label: Is there open data for it?
+      description: If the data does not exist, say so. That is useful to know early.

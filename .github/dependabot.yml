@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Updated"
+  - package-ecosystem: "pip"
+    directory: "/flood-decision-system"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Updated"
+    open-pull-requests-limit: 5
