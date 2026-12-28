@@ -2,6 +2,8 @@
 
 ## Next version
 
+- Counted the scale pairs in all 11,110 published results in ImpactDB: 247 candidates, 0 confirmed, because no result there records a feeding mode
+- Made the ImpactDB reader survive real data: an entry that is not a record, and a number where text belongs, are recorded instead of stopping the count
 - Added ScalePairs: a database that refuses any value without a quotation from its source, a counter for scale pairs, a curator page and an animated public page for farnesene
 - Recorded the honest finding that none of the first five papers gave a usable scale pair, because the feeding mode changed with the vessel
 - Added the Seizure finder, with a moving tour. Its code is locked in one encrypted file

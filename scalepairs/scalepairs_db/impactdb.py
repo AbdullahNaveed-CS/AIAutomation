@@ -51,15 +51,30 @@ def _num(x):
         return None
     return None if v < 0 else v          # ImpactDB uses -1 for "not known"
 
+def _text(x):
+    """Real data puts numbers where text belongs. Make it text, or empty."""
+    return "" if x is None else str(x).strip()
+
 def _key(s):
     """Normalise a strain name so ' LGA-1' and 'LGA-1 ' are the same strain."""
-    return re.sub(r"\s+", " ", (s or "").strip()).lower()
+    return re.sub(r"\s+", " ", _text(s)).lower()
+
+SKIPPED = []   # entries in the source that are not a result record at all
 
 def results(papers):
-    """Flatten to one row per fermentation result, with its paper."""
+    """Flatten to one row per fermentation result, with its paper.
+
+    ImpactDB is real data, so a few entries are not records: an empty string
+    sits where a result should be. We record each one in SKIPPED rather than
+    drop it silently or stop on it.
+    """
     rows = []
     for p in papers:
         for i, r in enumerate(p.get("experimentalData") or []):
+            if not isinstance(r, dict):
+                SKIPPED.append({"slug": p.get("slug"), "index": i,
+                                "found": type(r).__name__, "value": repr(r)[:60]})
+                continue
             rows.append({
                 "paper_title": p.get("title"), "doi": p.get("doi"), "slug": p.get("slug"),
                 "year": (p.get("date") or "")[:4], "index": i,
@@ -67,7 +82,7 @@ def results(papers):
                 "strain": _key(r.get("strain")), "strain_raw": r.get("strain"),
                 "parent": _key(r.get("parentStrain")),
                 "titer": _num(r.get("titer")), "yield": _num(r.get("yield")),
-                "volume": _num(r.get("volume")), "vessel": (r.get("vessel") or "").strip(),
+                "volume": _num(r.get("volume")), "vessel": _text(r.get("vessel")),
                 "substrate": r.get("substrate1"), "oxygen": r.get("oxygenLevel"),
                 "time": _num(r.get("time")), "temperature": _num(r.get("temperature")),
                 "mode": _mode(r),
@@ -78,7 +93,7 @@ def _mode(r):
     """The feeding mode, only if the source states it. Never guessed from the vessel name:
     ImpactDB's 'Batch reactor' describes the vessel, not the feeding strategy."""
     for f in MODE_FIELDS:
-        v = (r.get(f) or "").strip().lower().replace("-", "_").replace(" ", "_")
+        v = _text(r.get(f)).lower().replace("-", "_").replace(" ", "_")
         if v in ("batch", "fed_batch", "continuous", "repeated_batch"):
             return v
     return None

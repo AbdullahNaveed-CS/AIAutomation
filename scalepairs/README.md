@@ -74,6 +74,25 @@ confirmed same-mode pairs   THE GATE, counted in distinct strains
 Only the third counts. The gate is counted in **distinct strains**, so one well-studied strain
 measured at six volumes cannot contribute six.
 
+## The count, run on 28 December 2026
+
+All nine organism files were read from the open ImpactDB API. The three numbers:
+
+| | |
+|---|---|
+| candidate pairs | **247** |
+| candidates with the feeding mode known | **0** |
+| confirmed same-mode pairs | **0** |
+
+**Gate: 0 of 100. Fail.** Not because the pairs are bad, but because **no ImpactDB result
+records a feeding mode** — so no candidate can be confirmed from the database alone.
+
+<p align="center"><img src="results/scale_pair_funnel.png" alt="Of 11,110 published results, 247 are candidate scale pairs on volume alone, and 0 record the feeding mode" width="100%"></p>
+
+The 247 candidates come from **179 papers**, listed in
+[`results/candidate_pairs.csv`](results/candidate_pairs.csv). Each needs one fact read out
+of its paper. The full write-up is in [`results/COUNT_REPORT.md`](results/COUNT_REPORT.md).
+
 ## Honest findings so far
 
 - Of the first 5 papers examined, **0 gave a usable same-mode pair.** The reasons are recorded.
