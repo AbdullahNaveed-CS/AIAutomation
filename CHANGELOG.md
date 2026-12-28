@@ -2,6 +2,10 @@
 
 ## Next version
 
+## 2.0.0 — 28 December 2026
+
+Eight new projects, a licence, and the first honest finding from real published data.
+
 - Added the Apache 2.0 licence, so this work may legally be used and built on, with my name kept on it
 - Added a code of conduct, a citation file, issue forms, a pull request checklist, code owners and monthly dependency updates
 - Added a social preview picture, so a shared link shows the project instead of a blank box
