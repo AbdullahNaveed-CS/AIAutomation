@@ -19,7 +19,9 @@ for f in workflows:
         flow = json.loads(f.read_text(encoding='utf-8'))
     except ValueError as e:
         problems.append(f'{name(f)}: not valid JSON ({e})'); continue
-    steps = {n['name'] for n in flow.get('nodes', [])}
+    if not (isinstance(flow, dict) and 'nodes' in flow and 'connections' in flow):
+        continue  # a data file, not an automation workflow
+    steps = {n['name'] for n in flow['nodes']}
     if not steps:
         problems.append(f'{name(f)}: no steps inside')
     for start, kinds in flow.get('connections', {}).items():
