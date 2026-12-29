@@ -1,6 +1,12 @@
-# Abdullah Naveed reviews everything in this repository.
-*                       @AbdullahNaveed-CS
+# Abdullah Naveed reviews the places where a wrong change is hardest to spot.
+#
+# This deliberately does NOT claim every file. A blanket rule made the robot
+# formally request a review for every dependency bump, which is one more email
+# each time for a repository with one maintainer. The signal that matters is
+# below: the code where a quiet mistake would do real harm.
 
-# The two places where a wrong change is hardest to spot.
 /scalepairs/            @AbdullahNaveed-CS
 /seizure-finder/        @AbdullahNaveed-CS
+/obd-scanner/           @AbdullahNaveed-CS
+/flood-decision-system/ @AbdullahNaveed-CS
+/.github/workflows/     @AbdullahNaveed-CS

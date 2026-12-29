@@ -1,0 +1,4 @@
+# Do not build a preview for the security robot's own branches. Each preview
+# sent an email, and nobody needs to look at a preview of a version bump.
+[build]
+  ignore = "if [ \"${HEAD#dependabot/}\" != \"$HEAD\" ]; then exit 0; else exit 1; fi"

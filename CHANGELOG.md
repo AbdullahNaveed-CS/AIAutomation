@@ -2,6 +2,8 @@
 
 ## Next version
 
+- Grouped the security robot's monthly updates into one suggestion instead of one per library, and stopped the preview builds and review requests it was triggering: the protection is unchanged, the sixteen emails are not
+
 ## 2.0.0 — 28 December 2026
 
 Eight new projects, a licence, and the first honest finding from real published data.
